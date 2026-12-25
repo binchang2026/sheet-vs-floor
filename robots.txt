@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://binchang2026.github.io/sheet-vs-floor/sitemap.xml

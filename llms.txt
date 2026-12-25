@@ -1,0 +1,21 @@
+# Sheet vs Floor
+
+> Free factory calculators that simulate the shop floor in the browser. No sign-up, no upload. English and Traditional Chinese.
+
+## Guides
+- [How many stopwatch readings do you need?](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html): Free calculator. With 12 stations and 30% variation, one stopwatch reading per station finds the bottleneck about half the time. See how many readings you need.
+- [Turn a messy Excel report into one clean table](https://binchang2026.github.io/sheet-vs-floor/clean-messy-excel-merged-cells.html): Free, no upload. Drop an Excel report with merged cells and two header rows. Get one flat table, a CSV, or a searchable web page.
+- [What does batch size do to lead time?](https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html): 480 pieces, 5 stations, 60 seconds each. Moving 60 at a time, the first box is ready after 300 minutes. One at a time, the first piece takes 5.
+- [Same jobs, less changeover](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html): Same products, better order. In 200 random plans of 16 products, setup time fell from 580 to 215 minutes on average. Paste your own list.
+- [Which job should go first?](https://binchang2026.github.io/sheet-vs-floor/dispatching-rules-fifo-spt-edd.html): Simulated shop with one bottleneck at 85% load. Late jobs: FIFO 47%, earliest due date 36%, urgent-then-short 27%, shortest first 20%. But who waits longest?
+- [Why does safety stock run out early?](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html): The usual formula assumes stock is watched non-stop. If you count once a day, a 95% target can give 65% of order cycles without a stockout. See the fix.
+- [What delivery date is safe to promise?](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html): A job with 45 hours of work can need a 405-hour promise in a shop that is 85% busy. See how load changes a safe delivery date.
+- [How long should a moulded part cool?](https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html): Free cooling time calculator. An ABS part with a 2.5 mm wall needs 14 s on paper, but a 3.5 mm boss in a warmer mould needs 33 s. See formula, limits and shots per day.
+- [How far does a picker really walk?](https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html): Free pick path calculator. 12 items in 10 aisles: 472 m in printed order, 305 m as a snake, 242 m on the shortest route. Try your own aisles.
+- [What clamp force does this torque really give?](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html): Free metric bolt torque calculator. An M12 class 8.8 bolt at 88 N·m should clamp 36.7 kN, but dry threads can give 24 to 50 kN. See torque, range and limits.
+- [How much material does one pair really use?](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html): Drop a DXF or SVG of your shoe, garment or metal pieces and get length and cost per set. Sample shoe upper: 38 cm per pair as rectangles, 31 cm by shape. No upload.
+
+## Tools
+- [Nine calculators](https://binchang2026.github.io/sheet-vs-floor/tool.html)
+- [Material per pair, from DXF or SVG](https://binchang2026.github.io/sheet-vs-floor/nest.html)
+- [Excel cleaner](https://binchang2026.github.io/sheet-vs-floor/rescue.html)
