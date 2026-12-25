@@ -74,8 +74,5 @@ const TOOLS=[
  go:()=>({a:'38',b:'31',u:L('cm','公分'),bad:false}),A:L('Length per set, laid out as rectangles','每套用多長，當長方形排'),B:L('Length per set, real shapes nested','每套用多長，照形狀排'),
  line:L('Drop your pattern as SVG or DXF. Get length and cost per pair, for shoes, clothes or sheet metal. Nothing is uploaded.','丟進 SVG 或 DXF 的版，算出每雙、每件用多長、多少錢。鞋面、布片、鐵板都可以，不會上傳。'),cta:L('Use my pattern','用我的版算'),
  why:L(['Rectangles count the empty corners as if you cut them.','Pieces fit into each other only if they may turn. Printed or napped cloth may turn less.','Small parts fill the holes, so one mixed layout beats several single ones.'],['用長方形估，會把空的角也算進去。','片能轉，才咬得進彼此的空位。印花布、有毛向的布能轉的比較少。','小片會填進空位，所以混在一起排，比一種一種排省。']),
- fix:L(['Quote from the nested length, not from rectangles.','Nest a full order together, not one set at a time.','Before a new die or a big order, let it search longer, then test one cut.'],['報價用排好的長度，不要用長方形估。','整張單一起排，不要一套一套排。','開新刀模或大單之前，讓它多排一會，再試裁一次。'])},
-{id:'rescue',page:'rescue.html',n:L('Clean up Excel','亂 Excel 變乾淨'),sn:L('Excel','亂表格'),ic:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M9 4v16M14 15l2 2 4-5"/>',key:null,P:[],sub:[L('Data','表格'),L('Diff','差異'),L('Web','網頁')],
- go:()=>({a:'160',b:'160',bad:false}),A:L('Messy test reports in','丟進去的混亂日報'),B:L('Came out right, every cell checked','轉出來全對，逐格核對'),
- line:L('Merged cells, double headers, “1,200 pcs”, subtotals. Drop the file, get one clean table. Nothing is uploaded.','合併格、兩層表頭、「1,200 雙」、小計。檔案丟進來，變成一張乾淨的表，不會上傳。'),cta:L('Clean my Excel','整理我的 Excel')}
+ fix:L(['Quote from the nested length, not from rectangles.','Nest a full order together, not one set at a time.','Before a new die or a big order, let it search longer, then test one cut.'],['報價用排好的長度，不要用長方形估。','整張單一起排，不要一套一套排。','開新刀模或大單之前，讓它多排一會，再試裁一次。'])}
 ];

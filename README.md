@@ -1,6 +1,6 @@
 # Sheet vs Floor
 
-What Excel plans. What the factory does.
+What the sheet plans. What the floor does.
 
 https://binchang2026.github.io/sheet-vs-floor/
 
@@ -9,7 +9,6 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 | Tool | Question it answers |
 |---|---|
 | [Time study sample size calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p5-1) | How many stopwatch readings do you need? |
-| [Clean a messy Excel report](https://binchang2026.github.io/sheet-vs-floor/rescue.html#r1) | Turn a messy Excel report into one clean table |
 | [Batch size vs one-piece flow calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p4-1) | What does batch size do to lead time? |
 | [Changeover sequence optimization](https://binchang2026.github.io/sheet-vs-floor/tool.html#p2-1) | Same jobs, less changeover |
 | [Dispatching rules compared](https://binchang2026.github.io/sheet-vs-floor/tool.html#p3-1) | Which job should go first? |
@@ -26,7 +25,6 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 - Changeover order: 60 random cases match brute force.
 - Mould cooling: matches Covestro's worked examples (18 s and 24 s) and a step-by-step heat calculation.
 - Bolt torque: stress areas and proof loads match ISO 898-1 tables.
-- Excel cleaner: 160 generated reports, 26,369 cells, all correct.
 - Material per pair: saved layouts were re-measured with a separate geometry library. No overlaps.
 
 The models are simple on purpose. Each guide page lists its limits. Check with your own data before you change a line.

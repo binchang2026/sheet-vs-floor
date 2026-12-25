@@ -4,7 +4,6 @@
 
 ## Guides
 - [How many stopwatch readings do you need?](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html): Free calculator. With 12 stations and 30% variation, one stopwatch reading per station finds the bottleneck about half the time. See how many readings you need.
-- [Turn a messy Excel report into one clean table](https://binchang2026.github.io/sheet-vs-floor/clean-messy-excel-merged-cells.html): Free, no upload. Drop an Excel report with merged cells and two header rows. Get one flat table, a CSV, or a searchable web page.
 - [What does batch size do to lead time?](https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html): 480 pieces, 5 stations, 60 seconds each. Moving 60 at a time, the first box is ready after 300 minutes. One at a time, the first piece takes 5.
 - [Same jobs, less changeover](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html): Same products, better order. In 200 random plans of 16 products, setup time fell from 580 to 215 minutes on average. Paste your own list.
 - [Which job should go first?](https://binchang2026.github.io/sheet-vs-floor/dispatching-rules-fifo-spt-edd.html): Simulated shop with one bottleneck at 85% load. Late jobs: FIFO 47%, earliest due date 36%, urgent-then-short 27%, shortest first 20%. But who waits longest?
@@ -18,4 +17,3 @@
 ## Tools
 - [Nine calculators](https://binchang2026.github.io/sheet-vs-floor/tool.html)
 - [Material per pair, from DXF or SVG](https://binchang2026.github.io/sheet-vs-floor/nest.html)
-- [Excel cleaner](https://binchang2026.github.io/sheet-vs-floor/rescue.html)
