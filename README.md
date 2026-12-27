@@ -2,23 +2,31 @@
 
 What the sheet plans. What the floor does.
 
-https://binchang2026.github.io/sheet-vs-floor/
+**[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
+
+Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面「拿你的產線來問我」。
 
 Free factory calculators that simulate the shop floor in the browser. No sign-up, no upload, no library. English and Traditional Chinese.
 
 | Tool | Question it answers |
 |---|---|
-| [Time study sample size calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p5-1) | How many stopwatch readings do you need? |
-| [Batch size vs one-piece flow calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p4-1) | What does batch size do to lead time? |
-| [Changeover sequence optimization](https://binchang2026.github.io/sheet-vs-floor/tool.html#p2-1) | Same jobs, less changeover |
-| [Dispatching rules compared](https://binchang2026.github.io/sheet-vs-floor/tool.html#p3-1) | Which job should go first? |
-| [Safety stock calculator for periodic review (daily or weekly counts)](https://binchang2026.github.io/sheet-vs-floor/tool.html#p1-1) | Why does safety stock run out early? |
+| [Time study sample size calculator](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html) | How many stopwatch readings do you need? |
+| [Batch size vs one-piece flow calculator](https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html) | What does batch size do to lead time? |
+| [Changeover sequence optimization](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html) | Same jobs, less changeover |
+| [Dispatching rules compared](https://binchang2026.github.io/sheet-vs-floor/dispatching-rules-fifo-spt-edd.html) | Which job should go first? |
+| [Safety stock calculator for periodic review (daily or weekly counts)](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html) | Why does safety stock run out early? |
 | [Delivery date calculator](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html) | When can this new order ship without making another one late? |
-| [Injection molding cooling time calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p8-1) | How long should a moulded part cool? |
-| [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p7-1) | How far does a picker really walk? |
-| [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p9-1) | What clamp force does this torque really give? |
-| [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/nest.html#r1) | How much material does one pair really use? |
+| [Injection molding cooling time calculator](https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html) | How long should a moulded part cool? |
+| [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html) | How far does a picker really walk? |
+| [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? |
+| [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
 | [Bar cutting calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? |
+
+Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. A line that can mean two things is named, never guessed.
+
+## 中文
+
+[切料計算：一支 6 米怎麼切最省，算進鋸片厚度](https://binchang2026.github.io/sheet-vs-floor/zh/bar-cutting-calculator.html) · [批量大小和一件流計算：交期差幾分鐘](https://binchang2026.github.io/sheet-vs-floor/zh/batch-size-vs-one-piece-flow-calculator.html) · [螺絲扭力計算：扭力、夾緊力和實際誤差](https://binchang2026.github.io/sheet-vs-floor/zh/bolt-torque-calculator-clamp-force.html) · [換模順序最佳化：同樣的貨，換個順序少換模](https://binchang2026.github.io/sheet-vs-floor/zh/changeover-sequence-optimization.html) · [派工規則比較：先到先做、短單先做、交期早先做](https://binchang2026.github.io/sheet-vs-floor/zh/dispatching-rules-fifo-spt-edd.html) · [射出冷卻時間計算：要看最厚的地方，不是圖面肉厚](https://binchang2026.github.io/sheet-vs-floor/zh/injection-molding-cooling-time-calculator.html) · [製造業 MCP 伺服器：給 AI 用的 11 個工廠計算工具](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html) · [交期計算：貼上排隊的單，算新單最快哪天能交](https://binchang2026.github.io/sheet-vs-floor/zh/production-lead-time-calculator-shop-load.html) · [安全庫存計算：每天或每週才盤點一次怎麼算](https://binchang2026.github.io/sheet-vs-floor/zh/safety-stock-periodic-review-calculator.html) · [每雙用料計算：用真的版算鞋面、布片、鈑金件](https://binchang2026.github.io/sheet-vs-floor/zh/shoe-material-consumption-per-pair-calculator.html) · [時間研究要量幾次？找瓶頸的取樣次數計算](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html) · [倉庫撿貨路線計算：蛇形走法跟最短路線差多少](https://binchang2026.github.io/sheet-vs-floor/zh/warehouse-picking-route-calculator.html)
 
 ## For AI agents
 
@@ -29,6 +37,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). E
 - Picking routes: 1,500 random cases match brute force.
 - Changeover order: 60 random cases match brute force.
 - Mould cooling: matches Covestro's worked examples (18 s and 24 s) and a step-by-step heat calculation.
+- Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
 - Bolt torque: stress areas and proof loads match ISO 898-1 tables.
 - Material per pair: saved layouts were re-measured with a separate geometry library. No overlaps.
 
