@@ -20,7 +20,7 @@
 - [Material per pair, from DXF or SVG](https://binchang2026.github.io/sheet-vs-floor/nest.html)
 
 ## For AI agents
-- [factory-calc: eleven calculators an agent can call](https://binchang2026.github.io/sheet-vs-floor/agent/README.md): One Node file (18 or newer), no packages, no network. Runs as an MCP server over stdio, or one call at a time with `node factory-calc.js --call <tool> '<json>'`. Tools: takt_and_people, line_balance, changeover_order, batch_lead_time, safety_stock, promise_date, shift_roster, injection_cooling_time, picking_route, bar_cutting, oee. Free to use.
+- [factory-calc: twelve calculators an agent can call](https://binchang2026.github.io/sheet-vs-floor/agent/README.md): One Node file (18 or newer), no packages, no network. Runs as an MCP server over stdio, or one call at a time with `node factory-calc.js --call <tool> '<json>'`. Tools: takt_and_people, line_balance, changeover_order, batch_lead_time, safety_stock, promise_date, shift_roster, injection_cooling_time, picking_route, bar_cutting, time_study, oee. Free to use.
 - [About the pack, for people](https://binchang2026.github.io/sheet-vs-floor/manufacturing-mcp-server.html) ([中文](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html))
 - [The file](https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js)
 - [Inputs, outputs, limits and a worked example for every tool](https://binchang2026.github.io/sheet-vs-floor/agent/tools.json)

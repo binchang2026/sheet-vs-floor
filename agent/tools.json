@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.3.0",
+ "version": "1.4.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -1963,6 +1963,269 @@
      "proven_best": true,
      "used_percent": 98.9,
      "bars_first_fit_decreasing": 8
+    }
+   }
+  },
+  {
+   "name": "time_study",
+   "title": "Stopwatch time study: slowest station",
+   "description": "Which station is really the slowest, given stopwatch readings of each station, how sure that is, and which stations to time again and how often. Use it before anyone says \"station X is the bottleneck\" from a few readings: the highest average is partly luck.",
+   "limits": "sure_percent is the chance that the station is the slowest or within 5 percent of it. Readings taken in one run look alike and make it too sure: spread them over the shift. readings_each_in_total is 0 when no more timing is needed or when it would not help. odd_readings are more than twice or under half the middle reading: ask what happened, they are not removed. Breakdowns and rework are not seen.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "stations": {
+      "type": "array",
+      "description": "The stations of one line, all making the same product",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Station name",
+         "minLength": 1,
+         "maxLength": 60
+        },
+        "readings": {
+         "type": "array",
+         "description": "Every single reading, not averages",
+         "items": {
+          "type": "number",
+          "description": "One reading. Same unit everywhere, for example seconds",
+          "minimum": 0.001,
+          "maximum": 1000000
+         },
+         "minItems": 3,
+         "maxItems": 300
+        }
+       },
+       "required": [
+        "name",
+        "readings"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 60
+     },
+     "confidence_percent": {
+      "type": "number",
+      "description": "How sure you want to be",
+      "minimum": 80,
+      "maximum": 99,
+      "default": 95
+     },
+     "error_percent": {
+      "type": "number",
+      "description": "Allowed error of one station time, plus or minus percent",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 5
+     }
+    },
+    "required": [
+     "stations"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "looks_slowest": {
+      "type": "string"
+     },
+     "sure_percent": {
+      "type": "number"
+     },
+     "sure_enough": {
+      "type": "boolean"
+     },
+     "about_equally_slow": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "time_again": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "readings_each_in_total": {
+      "type": "integer"
+     },
+     "more_timing_will_not_help": {
+      "type": "boolean"
+     },
+     "stations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "readings": {
+         "type": "integer"
+        },
+        "average": {
+         "type": "number"
+        },
+        "plus_minus": {
+         "type": "number"
+        },
+        "slowest_or_within_5_percent": {
+         "type": "number"
+        },
+        "more_readings_for_its_own_time": {
+         "type": "integer"
+        },
+        "odd_readings": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       },
+       "required": [
+        "name",
+        "readings",
+        "average",
+        "plus_minus",
+        "slowest_or_within_5_percent",
+        "more_readings_for_its_own_time",
+        "odd_readings"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "looks_slowest",
+     "sure_percent",
+     "sure_enough",
+     "about_equally_slow",
+     "time_again",
+     "readings_each_in_total",
+     "more_timing_will_not_help",
+     "stations"
+    ]
+   },
+   "example": {
+    "input": {
+     "stations": [
+      {
+       "name": "cut",
+       "readings": [
+        41,
+        44,
+        39,
+        43,
+        42
+       ]
+      },
+      {
+       "name": "sew",
+       "readings": [
+        52,
+        58,
+        49,
+        61,
+        54
+       ]
+      },
+      {
+       "name": "glue",
+       "readings": [
+        47,
+        45,
+        50,
+        46,
+        48
+       ]
+      },
+      {
+       "name": "press",
+       "readings": [
+        55,
+        51,
+        57,
+        50,
+        53
+       ]
+      },
+      {
+       "name": "pack",
+       "readings": [
+        38,
+        36,
+        41,
+        37,
+        39
+       ]
+      }
+     ]
+    },
+    "output": {
+     "looks_slowest": "sew",
+     "sure_percent": 90,
+     "sure_enough": false,
+     "about_equally_slow": [],
+     "time_again": [
+      "sew",
+      "press"
+     ],
+     "readings_each_in_total": 8,
+     "more_timing_will_not_help": false,
+     "stations": [
+      {
+       "name": "sew",
+       "readings": 5,
+       "average": 54.8,
+       "plus_minus": 5.92,
+       "slowest_or_within_5_percent": 90,
+       "more_readings_for_its_own_time": 10,
+       "odd_readings": []
+      },
+      {
+       "name": "press",
+       "readings": 5,
+       "average": 53.2,
+       "plus_minus": 3.56,
+       "slowest_or_within_5_percent": 71.8,
+       "more_readings_for_its_own_time": 2,
+       "odd_readings": []
+      },
+      {
+       "name": "glue",
+       "readings": 5,
+       "average": 47.2,
+       "plus_minus": 2.39,
+       "slowest_or_within_5_percent": 0.8,
+       "more_readings_for_its_own_time": 1,
+       "odd_readings": []
+      },
+      {
+       "name": "cut",
+       "readings": 5,
+       "average": 41.8,
+       "plus_minus": 2.39,
+       "slowest_or_within_5_percent": 0,
+       "more_readings_for_its_own_time": 1,
+       "odd_readings": []
+      },
+      {
+       "name": "pack",
+       "readings": 5,
+       "average": 38.2,
+       "plus_minus": 2.39,
+       "slowest_or_within_5_percent": 0,
+       "more_readings_for_its_own_time": 2,
+       "odd_readings": []
+      }
+     ]
     }
    }
   },

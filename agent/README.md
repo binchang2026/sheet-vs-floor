@@ -1,6 +1,6 @@
 # factory-calc
 
-Eleven factory floor calculators that an AI agent can call. One file, Node 18 or newer, no packages, no network, nothing leaves the computer.
+Twelve factory floor calculators that an AI agent can call. One file, Node 18 or newer, no packages, no network, nothing leaves the computer.
 
 | Tool | Question it answers |
 |---|---|
@@ -14,6 +14,7 @@ Eleven factory floor calculators that an AI agent can call. One file, Node 18 or
 | `injection_cooling_time` | How long must this moulded wall cool? |
 | `picking_route` | What is the shortest walk for this pick list? |
 | `bar_cutting` | How many stock bars, how to cut them, which leftovers to use first, and which mix of stock lengths to buy? |
+| `time_study` | Which station is really the slowest, how sure is that, and what should be timed again? |
 | `oee` | What is the OEE, and which loss is largest? |
 
 ## Use it
