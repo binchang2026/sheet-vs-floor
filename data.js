@@ -1,5 +1,7 @@
 const L=(en,zh)=>({en,zh}),f0=x=>Math.round(x).toLocaleString('en-US'),pc=x=>Math.round(x)+'%';
 const mi=()=>G==='zh'?' 分':' min',hr=()=>G==='zh'?' 小時':' h',mt=()=>G==='zh'?' 公尺':' m',se=()=>G==='zh'?' 秒':' s',sc=x=>x<10?x.toFixed(1):f0(x),kn=x=>x<100?x.toFixed(1):f0(x);
+const mixName=z=>z[2]||(z[0].length>1?z[0]+' / ':z[0])+z[1];
+const mixRun=(r,all)=>{const q=r.seq.map(i=>mixName(r.items[i]));if(all)return'\n'+q.map((x,i)=>i+1+'. '+x).join('\n')+'\n';let s='',k=0;while(k<q.length&&(s+q[k]).length<(q.length>12?78:120))s+=(k?' → ':'')+q[k++];return[s,q.length-k]};
 const rl=(n,fam,seed)=>{const r=SIM.rng(seed);return[...Array(n)].map(()=>['ABCDEFGH'[r()*fam|0],1+(r()*8|0)])};
 const TOOLS=[
 {id:'stock',n:L('Safety stock','安全庫存'),sn:L('Stock','安全庫存'),ic:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',key:'z',
@@ -16,7 +18,7 @@ const TOOLS=[
  A:L('Your plan, as listed','照原本排的'),B:L('Same jobs, best order found','同樣的貨，換個順序'),
  rows:(r)=>[[L('Changeover time now','現在換模'),f0(r.now)+mi()],[L('Best order found','找到的最好順序'),f0(r.best)+mi()],[L('Time won back','省下'),f0(r.now-r.best)+mi()],[L('Less changeover','換模減少'),pc(100*(1-r.best/Math.max(1,r.now)))]],
  why:L(['Changeover time depends on what ran just before.','Dark to light needs a full clean, so it costs three times as much here.','Sorting by due date alone ignores this.'],['換模多久，要看前一個跑什麼。','深色換淺色要洗乾淨，這裡算三倍時間。','只照交期排，就看不到這筆浪費。']),
- fix:(r)=>L(['Run this order: '+r.seq.map(i=>r.items[i][0]+r.items[i][1]).join(' → '),'Keep one mould together, then go light to dark.','Urgent orders: insert them where the mould already matches.'],['照這個順序跑：'+r.seq.map(i=>r.items[i][0]+r.items[i][1]).join(' → '),'同一副模具排在一起，再由淺到深。','急單插在模具剛好一樣的地方。'])},
+ fix:(r,p,all)=>L(['Run this order: '+(all?mixRun(r,1):mixRun(r)[0]+(mixRun(r)[1]?` → … ${mixRun(r)[1]} more: press Copy`:'')),'Keep one mould together, then go light to dark.','Urgent orders: insert them where the mould already matches.'],['照這個順序跑：'+(all?mixRun(r,1):mixRun(r)[0]+(mixRun(r)[1]?` → … 還有 ${mixRun(r)[1]} 個，按「複製」`:'')),'同一副模具排在一起，再由淺到深。','急單插在模具剛好一樣的地方。'])},
 {id:'dispatch',n:L('Which job first','先做哪一張'),sn:L('Next job','先做哪張'),ic:'<path d="M4 6h10M4 12h16M4 18h7"/>',key:'load',
  P:[['type',L('Your shop','你的工廠'),0,4,1,2,[L('Mixed routes','接單生產'),L('Flow line','流水線'),L('One bottleneck','有一站瓶頸'),L('Long and short jobs','長短單混雜'),L('20% rush jobs','兩成急單')]],['load',L('How busy','多忙'),60,100,5,85,'%']],
  go:p=>{const r=SIM.dispatchT(p);return{r,a:pc(r.late[0]),b:pc(r.late[3]),bad:false}},
