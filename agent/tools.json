@@ -1,0 +1,1933 @@
+{
+ "name": "factory-calc",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/sheet-vs-floor/",
+ "run": {
+  "mcp": "node factory-calc.js",
+  "one_call": "node factory-calc.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "takt_and_people",
+   "title": "Takt time and people needed",
+   "description": "How fast a line must run to meet demand, and how many people that takes. Use it when someone gives a daily demand and working time.",
+   "limits": "Average demand only. Absence, training and rework are not included.",
+   "human_page": null,
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "demand_per_day": {
+      "type": "number",
+      "description": "Good pieces needed per day",
+      "minimum": 1,
+      "maximum": 10000000
+     },
+     "working_minutes_per_day": {
+      "type": "number",
+      "description": "Working minutes per day, all shifts, breaks and meetings already taken out",
+      "minimum": 1,
+      "maximum": 1440
+     },
+     "work_seconds_per_piece": {
+      "type": "number",
+      "description": "Hand-work seconds in one piece, all steps added",
+      "minimum": 0.1,
+      "maximum": 1000000
+     },
+     "efficiency_percent": {
+      "type": "number",
+      "description": "Real efficiency of the people, percent. Use last month, not the target",
+      "minimum": 10,
+      "maximum": 150,
+      "default": 100
+     }
+    },
+    "required": [
+     "demand_per_day",
+     "working_minutes_per_day",
+     "work_seconds_per_piece"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "takt_seconds": {
+      "type": "number"
+     },
+     "people_exact": {
+      "type": "number"
+     },
+     "people_needed": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "takt_seconds",
+     "people_exact",
+     "people_needed"
+    ]
+   },
+   "example": {
+    "input": {
+     "demand_per_day": 900,
+     "working_minutes_per_day": 420,
+     "work_seconds_per_piece": 360,
+     "efficiency_percent": 85
+    },
+    "output": {
+     "takt_seconds": 28,
+     "people_exact": 15.13,
+     "people_needed": 16
+    }
+   }
+  },
+  {
+   "name": "line_balance",
+   "title": "Line balancing",
+   "description": "Assign tasks to stations so every station fits the takt time and the order of work is respected. Fewest stations first, then the fastest possible slowest station.",
+   "limits": "Fixed task times, one person per station. Up to 16 tasks the answer is proven best; above that it is a good rule (largest following work first).",
+   "human_page": "https://binchang2026.github.io/factory-abacus/en/",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "takt_seconds": {
+      "type": "number",
+      "description": "Seconds allowed per station per piece",
+      "minimum": 0.1,
+      "maximum": 1000000
+     },
+     "tasks": {
+      "type": "array",
+      "description": "The tasks",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Short name",
+         "minLength": 1,
+         "maxLength": 60
+        },
+        "seconds": {
+         "type": "number",
+         "description": "Seconds this task takes",
+         "minimum": 0.01,
+         "maximum": 1000000
+        },
+        "after": {
+         "type": "array",
+         "description": "Ids of tasks that must be finished first",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 0,
+         "maxItems": 40
+        }
+       },
+       "required": [
+        "id",
+        "seconds"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 40
+     }
+    },
+    "required": [
+     "takt_seconds",
+     "tasks"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "stations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "station": {
+         "type": "integer"
+        },
+        "tasks": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "seconds": {
+         "type": "number"
+        },
+        "idle_seconds": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "station",
+        "tasks",
+        "seconds",
+        "idle_seconds"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "station_count": {
+      "type": "integer"
+     },
+     "fewest_possible_by_arithmetic": {
+      "type": "integer"
+     },
+     "slowest_station_seconds": {
+      "type": "number"
+     },
+     "balance_percent": {
+      "type": "number"
+     },
+     "pieces_per_hour": {
+      "type": "number"
+     },
+     "proven_best": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "stations",
+     "station_count",
+     "fewest_possible_by_arithmetic",
+     "slowest_station_seconds",
+     "balance_percent",
+     "pieces_per_hour",
+     "proven_best"
+    ]
+   },
+   "example": {
+    "input": {
+     "takt_seconds": 45,
+     "tasks": [
+      {
+       "id": "fold box",
+       "seconds": 12
+      },
+      {
+       "id": "liner",
+       "seconds": 22,
+       "after": [
+        "fold box"
+       ]
+      },
+      {
+       "id": "label",
+       "seconds": 16,
+       "after": [
+        "fold box"
+       ]
+      },
+      {
+       "id": "insert",
+       "seconds": 18,
+       "after": [
+        "liner"
+       ]
+      },
+      {
+       "id": "leaflet",
+       "seconds": 9,
+       "after": [
+        "label"
+       ]
+      },
+      {
+       "id": "close",
+       "seconds": 24,
+       "after": [
+        "insert",
+        "leaflet"
+       ]
+      },
+      {
+       "id": "strap",
+       "seconds": 14,
+       "after": [
+        "close"
+       ]
+      },
+      {
+       "id": "scan",
+       "seconds": 11,
+       "after": [
+        "close"
+       ]
+      }
+     ]
+    },
+    "output": {
+     "stations": [
+      {
+       "station": 1,
+       "tasks": [
+        "fold box",
+        "liner"
+       ],
+       "seconds": 34,
+       "idle_seconds": 11
+      },
+      {
+       "station": 2,
+       "tasks": [
+        "label",
+        "insert"
+       ],
+       "seconds": 34,
+       "idle_seconds": 11
+      },
+      {
+       "station": 3,
+       "tasks": [
+        "leaflet",
+        "close"
+       ],
+       "seconds": 33,
+       "idle_seconds": 12
+      },
+      {
+       "station": 4,
+       "tasks": [
+        "strap",
+        "scan"
+       ],
+       "seconds": 25,
+       "idle_seconds": 20
+      }
+     ],
+     "station_count": 4,
+     "fewest_possible_by_arithmetic": 3,
+     "slowest_station_seconds": 34,
+     "balance_percent": 92.6,
+     "pieces_per_hour": 105.9,
+     "proven_best": true
+    }
+   }
+  },
+  {
+   "name": "changeover_order",
+   "title": "Changeover sequence",
+   "description": "Order products on one machine so the total setup time is shortest. Setup time may depend on what ran before (light to dark, small to large). Optionally fix what is on the machine now.",
+   "limits": "One machine, no due dates. Up to 15 items the answer is proven best; above that it is a search, not a proof, and can be a few percent off.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "description": "Product names",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60
+      },
+      "minItems": 2,
+      "maxItems": 40
+     },
+     "minutes": {
+      "type": "array",
+      "description": "Setup minutes: minutes[i][j] is going from items[i] to items[j]. The diagonal is ignored",
+      "items": {
+       "type": "array",
+       "description": "One row",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100000
+       },
+       "minItems": 2,
+       "maxItems": 40
+      },
+      "minItems": 2,
+      "maxItems": 40
+     },
+     "start_with": {
+      "type": "string",
+      "description": "The item already on the machine, if any"
+     }
+    },
+    "required": [
+     "items",
+     "minutes"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "order": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "total_minutes": {
+      "type": "number"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "string"
+        },
+        "to": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "minutes"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "given_order_minutes": {
+      "type": "number"
+     },
+     "saved_minutes": {
+      "type": "number"
+     },
+     "proven_best": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "order",
+     "total_minutes",
+     "steps",
+     "given_order_minutes",
+     "saved_minutes",
+     "proven_best"
+    ]
+   },
+   "example": {
+    "input": {
+     "items": [
+      "white",
+      "yellow",
+      "red",
+      "black"
+     ],
+     "minutes": [
+      [
+       0,
+       10,
+       15,
+       20
+      ],
+      [
+       30,
+       0,
+       10,
+       20
+      ],
+      [
+       45,
+       30,
+       0,
+       15
+      ],
+      [
+       60,
+       60,
+       45,
+       0
+      ]
+     ],
+     "start_with": "yellow"
+    },
+    "output": {
+     "order": [
+      "yellow",
+      "white",
+      "red",
+      "black"
+     ],
+     "total_minutes": 60,
+     "steps": [
+      {
+       "from": "yellow",
+       "to": "white",
+       "minutes": 30
+      },
+      {
+       "from": "white",
+       "to": "red",
+       "minutes": 15
+      },
+      {
+       "from": "red",
+       "to": "black",
+       "minutes": 15
+      }
+     ],
+     "given_order_minutes": 60,
+     "saved_minutes": 0,
+     "proven_best": true
+    }
+   }
+  },
+  {
+   "name": "batch_lead_time",
+   "title": "Batch size, lead time and WIP",
+   "description": "What moving pieces in batches does to lead time and stock on the line, against moving one at a time.",
+   "limits": "Steady times, no breakdowns, no setup or walking time. Each batch starts at station 1 as soon as station 1 is free.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "quantity": {
+      "type": "integer",
+      "description": "Pieces in the order",
+      "minimum": 1,
+      "maximum": 100000
+     },
+     "station_seconds": {
+      "type": "array",
+      "description": "Seconds per piece at each station, in order",
+      "items": {
+       "type": "number",
+       "description": "Seconds per piece at this station",
+       "minimum": 0.1,
+       "maximum": 100000
+      },
+      "minItems": 1,
+      "maxItems": 50
+     },
+     "move_quantity": {
+      "type": "integer",
+      "description": "Pieces moved together from station to station",
+      "minimum": 1,
+      "maximum": 100000
+     }
+    },
+    "required": [
+     "quantity",
+     "station_seconds",
+     "move_quantity"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "your_batch": {
+      "type": "object",
+      "properties": {
+       "first_move_ready_minutes": {
+        "type": "number"
+       },
+       "all_done_minutes": {
+        "type": "number"
+       },
+       "average_pieces_on_the_line": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "first_move_ready_minutes",
+       "all_done_minutes",
+       "average_pieces_on_the_line"
+      ],
+      "additionalProperties": false
+     },
+     "one_at_a_time": {
+      "type": "object",
+      "properties": {
+       "first_move_ready_minutes": {
+        "type": "number"
+       },
+       "all_done_minutes": {
+        "type": "number"
+       },
+       "average_pieces_on_the_line": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "first_move_ready_minutes",
+       "all_done_minutes",
+       "average_pieces_on_the_line"
+      ],
+      "additionalProperties": false
+     },
+     "work_per_piece_minutes": {
+      "type": "number"
+     },
+     "slowest_station": {
+      "type": "integer"
+     },
+     "theoretical_pieces_per_hour": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "your_batch",
+     "one_at_a_time",
+     "work_per_piece_minutes",
+     "slowest_station",
+     "theoretical_pieces_per_hour"
+    ]
+   },
+   "example": {
+    "input": {
+     "quantity": 480,
+     "station_seconds": [
+      60,
+      60,
+      60,
+      60,
+      60
+     ],
+     "move_quantity": 60
+    },
+    "output": {
+     "your_batch": {
+      "first_move_ready_minutes": 300,
+      "all_done_minutes": 720,
+      "average_pieces_on_the_line": 200
+     },
+     "one_at_a_time": {
+      "first_move_ready_minutes": 5,
+      "all_done_minutes": 484,
+      "average_pieces_on_the_line": 5
+     },
+     "work_per_piece_minutes": 5,
+     "slowest_station": 1,
+     "theoretical_pieces_per_hour": 60
+    }
+   }
+  },
+  {
+   "name": "safety_stock",
+   "title": "Safety stock when you count stock periodically",
+   "description": "Reorder point and safety stock for a target service level, tested by simulating 40,000 days. The textbook formula assumes stock is watched all the time; this one uses how often you really look.",
+   "limits": "Lead time is fixed. Daily use is drawn from a normal curve and cut at zero. Service level counts order cycles without a stockout, not pieces.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "average_daily_use": {
+      "type": "number",
+      "description": "Average pieces used per day",
+      "minimum": 0.1,
+      "maximum": 10000000
+     },
+     "daily_use_std_dev": {
+      "type": "number",
+      "description": "Standard deviation of daily use",
+      "minimum": 0,
+      "maximum": 10000000
+     },
+     "lead_time_days": {
+      "type": "integer",
+      "description": "Days from order to arrival",
+      "minimum": 1,
+      "maximum": 120
+     },
+     "review_every_days": {
+      "type": "integer",
+      "description": "How often stock is checked, in days. 1 = once a day",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "order_quantity": {
+      "type": "number",
+      "description": "Pieces per order",
+      "minimum": 1,
+      "maximum": 100000000
+     },
+     "target_percent": {
+      "type": "number",
+      "description": "Share of order cycles that must not run out, percent",
+      "minimum": 80,
+      "maximum": 99.5
+     }
+    },
+    "required": [
+     "average_daily_use",
+     "daily_use_std_dev",
+     "lead_time_days",
+     "review_every_days",
+     "order_quantity",
+     "target_percent"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "textbook_reorder_point": {
+      "type": "number"
+     },
+     "textbook_reaches_percent": {
+      "type": "number"
+     },
+     "recommended_reorder_point": {
+      "type": "number"
+     },
+     "recommended_reaches_percent": {
+      "type": "number"
+     },
+     "recommended_safety_stock": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "textbook_reorder_point",
+     "textbook_reaches_percent",
+     "recommended_reorder_point",
+     "recommended_reaches_percent",
+     "recommended_safety_stock"
+    ]
+   },
+   "example": {
+    "input": {
+     "average_daily_use": 100,
+     "daily_use_std_dev": 30,
+     "lead_time_days": 5,
+     "review_every_days": 1,
+     "order_quantity": 1000,
+     "target_percent": 95
+    },
+    "output": {
+     "textbook_reorder_point": 610.3,
+     "textbook_reaches_percent": 77.6,
+     "recommended_reorder_point": 680,
+     "recommended_reaches_percent": 95,
+     "recommended_safety_stock": 180
+    }
+   }
+  },
+  {
+   "name": "promise_date",
+   "title": "Earliest delivery date for a new order",
+   "description": "Given the orders already waiting for one machine or line, when can a new order finish? Returns the date at the end of the queue, the earliest date that makes no other order late, and who gets hurt if it goes first.",
+   "limits": "One machine or one line, no overlap, material is there. An order finishing on its due date is on time. The queue order is kept; only the new order is slotted in.",
+   "human_page": null,
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "description": "First day counted, YYYY-MM-DD",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "hours_per_day": {
+      "type": "number",
+      "description": "Hours the machine is staffed per working day",
+      "minimum": 0.5,
+      "maximum": 24
+     },
+     "efficiency_percent": {
+      "type": "number",
+      "description": "Share of those hours that really produce, percent",
+      "minimum": 5,
+      "maximum": 100
+     },
+     "work_saturday": {
+      "type": "boolean",
+      "default": false
+     },
+     "work_sunday": {
+      "type": "boolean",
+      "default": false
+     },
+     "days_off": {
+      "type": "array",
+      "description": "Holidays",
+      "items": {
+       "type": "string",
+       "description": "A day off",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "minItems": 0,
+      "maxItems": 200
+     },
+     "queue": {
+      "type": "array",
+      "description": "Orders already waiting, in the order they will run. Put the rest of the running job first",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "maxLength": 60
+        },
+        "hours": {
+         "type": "number",
+         "description": "Hours of work, setup included",
+         "minimum": 0.01,
+         "maximum": 100000
+        },
+        "due": {
+         "type": "string",
+         "description": "Promised date, YYYY-MM-DD. Leave out if none",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+       },
+       "required": [
+        "hours"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 300
+     },
+     "new_job_hours": {
+      "type": "number",
+      "description": "Hours of work in the new order, setup included",
+      "minimum": 0.01,
+      "maximum": 100000
+     }
+    },
+    "required": [
+     "start_date",
+     "hours_per_day",
+     "efficiency_percent",
+     "queue",
+     "new_job_hours"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "at_the_end_of_the_queue": {
+      "type": "string"
+     },
+     "earliest_without_making_another_order_late": {
+      "type": "string"
+     },
+     "insert_at_position": {
+      "type": "integer"
+     },
+     "already_late_orders_pushed_further": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "if_it_goes_first": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "orders_that_become_late": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "date",
+       "orders_that_become_late"
+      ],
+      "additionalProperties": false
+     },
+     "already_late_before_this_order": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hours_in_queue": {
+      "type": "number"
+     },
+     "real_hours_per_day": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "at_the_end_of_the_queue",
+     "earliest_without_making_another_order_late",
+     "insert_at_position",
+     "already_late_orders_pushed_further",
+     "if_it_goes_first",
+     "already_late_before_this_order",
+     "hours_in_queue",
+     "real_hours_per_day"
+    ]
+   },
+   "example": {
+    "input": {
+     "start_date": "2027-01-04",
+     "hours_per_day": 8,
+     "efficiency_percent": 85,
+     "queue": [
+      {
+       "id": "A101",
+       "hours": 14.4,
+       "due": "2027-01-08"
+      },
+      {
+       "id": "A102",
+       "hours": 12.7,
+       "due": "2027-01-08"
+      },
+      {
+       "id": "A104",
+       "hours": 10,
+       "due": "2027-01-20"
+      }
+     ],
+     "new_job_hours": 12
+    },
+    "output": {
+     "at_the_end_of_the_queue": "2027-01-13",
+     "earliest_without_making_another_order_late": "2027-01-11",
+     "insert_at_position": 3,
+     "already_late_orders_pushed_further": [],
+     "if_it_goes_first": {
+      "date": "2027-01-05",
+      "orders_that_become_late": [
+       "A102"
+      ]
+     },
+     "already_late_before_this_order": [],
+     "hours_in_queue": 37.1,
+     "real_hours_per_day": 6.8
+    }
+   }
+  },
+  {
+   "name": "shift_roster",
+   "title": "Shift roster",
+   "description": "Make a roster: who works which shift on which day. Keeps to days off, shifts each person can do, most days in a row, most days per week and least rest between shifts, and spreads the days evenly. Says exactly which places stay empty when there are not enough people.",
+   "limits": "It keeps the numbers you give; it does not know your labour law, so check breaks, overtime and holiday rules yourself. When places stay empty it is a search, not a proof that nobody could fill them. Night shifts are not spread evenly on purpose.",
+   "human_page": null,
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "description": "First day, YYYY-MM-DD",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "days": {
+      "type": "integer",
+      "description": "Number of days",
+      "minimum": 1,
+      "maximum": 35
+     },
+     "shifts": {
+      "type": "array",
+      "description": "The shifts",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 30
+        },
+        "start": {
+         "type": "string",
+         "pattern": "^\\d{2}:\\d{2}$",
+         "description": "Start time, 24 hours, such as 22:00"
+        },
+        "hours": {
+         "type": "number",
+         "description": "Length in hours, breaks included",
+         "minimum": 0.5,
+         "maximum": 24
+        },
+        "people": {
+         "type": "integer",
+         "description": "People needed on each day",
+         "minimum": 0,
+         "maximum": 60
+        },
+        "people_weekend": {
+         "type": "integer",
+         "description": "People needed on Saturday and Sunday, if different",
+         "minimum": 0,
+         "maximum": 60
+        }
+       },
+       "required": [
+        "name",
+        "start",
+        "hours",
+        "people"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 6
+     },
+     "people": {
+      "type": "array",
+      "description": "The people",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 60
+        },
+        "can_work": {
+         "type": "array",
+         "description": "Shift names this person can do. Leave out for all",
+         "items": {
+          "type": "string",
+          "maxLength": 30
+         },
+         "minItems": 1,
+         "maxItems": 6
+        },
+        "days_off": {
+         "type": "array",
+         "description": "Leave and fixed days off",
+         "items": {
+          "type": "string",
+          "description": "A day this person is off",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         "minItems": 0,
+         "maxItems": 35
+        },
+        "most_days": {
+         "type": "integer",
+         "description": "Most days for this person in the whole period",
+         "minimum": 0,
+         "maximum": 35
+        },
+        "days_in_a_row_before": {
+         "type": "integer",
+         "description": "Days already worked in a row just before start_date",
+         "minimum": 0,
+         "maximum": 31
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "most_days_in_a_row": {
+      "type": "integer",
+      "description": "Most working days in a row",
+      "minimum": 1,
+      "maximum": 31,
+      "default": 6
+     },
+     "most_days_per_week": {
+      "type": "integer",
+      "description": "Most working days in a week, Monday to Sunday",
+      "minimum": 1,
+      "maximum": 7,
+      "default": 5
+     },
+     "least_rest_hours": {
+      "type": "number",
+      "description": "Least hours between two shifts",
+      "minimum": 0,
+      "maximum": 24,
+      "default": 11
+     },
+     "days_off_for_all": {
+      "type": "array",
+      "description": "Holidays",
+      "items": {
+       "type": "string",
+       "description": "A day nobody works",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "minItems": 0,
+      "maxItems": 35
+     }
+    },
+    "required": [
+     "start_date",
+     "days",
+     "shifts",
+     "people"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "everything_filled": {
+      "type": "boolean"
+     },
+     "places_to_fill": {
+      "type": "integer"
+     },
+     "places_empty": {
+      "type": "integer"
+     },
+     "empty": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string"
+        },
+        "shift": {
+         "type": "string"
+        },
+        "short": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "date",
+        "shift",
+        "short"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "most_places_these_people_could_ever_fill": {
+      "type": "integer"
+     },
+     "roster": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "days_worked": {
+         "type": "integer"
+        },
+        "shifts": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "name",
+        "days_worked",
+        "shifts"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "dates": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "everything_filled",
+     "places_to_fill",
+     "places_empty",
+     "empty",
+     "most_places_these_people_could_ever_fill",
+     "roster",
+     "dates"
+    ]
+   },
+   "example": {
+    "input": {
+     "start_date": "2027-01-04",
+     "days": 7,
+     "shifts": [
+      {
+       "name": "day",
+       "start": "08:00",
+       "hours": 8,
+       "people": 2,
+       "people_weekend": 1
+      },
+      {
+       "name": "night",
+       "start": "20:00",
+       "hours": 8,
+       "people": 1
+      }
+     ],
+     "people": [
+      {
+       "name": "Ann"
+      },
+      {
+       "name": "Ben",
+       "can_work": [
+        "day"
+       ]
+      },
+      {
+       "name": "Chen",
+       "days_off": [
+        "2027-01-06"
+       ]
+      },
+      {
+       "name": "Dee"
+      },
+      {
+       "name": "Eli",
+       "can_work": [
+        "night"
+       ]
+      }
+     ]
+    },
+    "output": {
+     "everything_filled": true,
+     "places_to_fill": 19,
+     "places_empty": 0,
+     "empty": [],
+     "most_places_these_people_could_ever_fill": 25,
+     "roster": [
+      {
+       "name": "Ann",
+       "days_worked": 4,
+       "shifts": [
+        "",
+        "day",
+        "",
+        "day",
+        "night",
+        "night",
+        ""
+       ]
+      },
+      {
+       "name": "Ben",
+       "days_worked": 4,
+       "shifts": [
+        "day",
+        "day",
+        "day",
+        "",
+        "day",
+        "",
+        ""
+       ]
+      },
+      {
+       "name": "Chen",
+       "days_worked": 4,
+       "shifts": [
+        "day",
+        "",
+        "",
+        "",
+        "day",
+        "day",
+        "day"
+       ]
+      },
+      {
+       "name": "Dee",
+       "days_worked": 4,
+       "shifts": [
+        "night",
+        "",
+        "day",
+        "day",
+        "",
+        "",
+        "night"
+       ]
+      },
+      {
+       "name": "Eli",
+       "days_worked": 3,
+       "shifts": [
+        "",
+        "night",
+        "night",
+        "night",
+        "",
+        "",
+        ""
+       ]
+      }
+     ],
+     "dates": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10"
+     ]
+    }
+   }
+  },
+  {
+   "name": "injection_cooling_time",
+   "title": "Injection moulding cooling time",
+   "description": "Seconds a moulded wall must cool before it can be ejected, and shots per day. The thickest section decides.",
+   "limits": "Flat wall cooled from both sides, centre of the wall must reach the ejection temperature. Material values are typical, not your grade: use your data sheet before cutting steel. Round bosses and runners cool differently.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "material": {
+      "type": "string",
+      "enum": [
+       "ABS",
+       "PP",
+       "PC",
+       "PE-HD",
+       "PA 6.6"
+      ],
+      "description": "Plastic"
+     },
+     "thickest_wall_mm": {
+      "type": "number",
+      "description": "Thickest wall or boss, mm",
+      "minimum": 0.3,
+      "maximum": 15
+     },
+     "mould_temp_c": {
+      "type": "number",
+      "description": "Mould surface temperature, C",
+      "minimum": 5,
+      "maximum": 200
+     },
+     "other_seconds_per_shot": {
+      "type": "number",
+      "description": "Everything else in one shot: close, fill, pack, open, eject",
+      "minimum": 0,
+      "maximum": 600,
+      "default": 10
+     },
+     "cavities": {
+      "type": "integer",
+      "description": "Parts per shot",
+      "minimum": 1,
+      "maximum": 256,
+      "default": 1
+     }
+    },
+    "required": [
+     "material",
+     "thickest_wall_mm",
+     "mould_temp_c"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "cooling_seconds": {
+      "type": "number"
+     },
+     "step_by_step_check_seconds": {
+      "type": "number"
+     },
+     "shot_seconds": {
+      "type": "number"
+     },
+     "parts_per_24_h": {
+      "type": "integer"
+     },
+     "melt_temp_c": {
+      "type": "number"
+     },
+     "eject_temp_c": {
+      "type": "number"
+     },
+     "thermal_diffusivity_mm2_per_s": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "cooling_seconds",
+     "step_by_step_check_seconds",
+     "shot_seconds",
+     "parts_per_24_h",
+     "melt_temp_c",
+     "eject_temp_c",
+     "thermal_diffusivity_mm2_per_s"
+    ]
+   },
+   "example": {
+    "input": {
+     "material": "ABS",
+     "thickest_wall_mm": 2.5,
+     "mould_temp_c": 50,
+     "other_seconds_per_shot": 10,
+     "cavities": 2
+    },
+    "output": {
+     "cooling_seconds": 14.5,
+     "step_by_step_check_seconds": 14.5,
+     "shot_seconds": 24.5,
+     "parts_per_24_h": 7060,
+     "melt_temp_c": 226,
+     "eject_temp_c": 86,
+     "thermal_diffusivity_mm2_per_s": 0.08
+    }
+   }
+  },
+  {
+   "name": "picking_route",
+   "title": "Shortest picking walk",
+   "description": "Shortest walk to collect items from parallel aisles, starting and ending at the front of aisle 1, with a cross aisle at the front and at the back.",
+   "limits": "One block, two cross aisles, walking across an aisle costs nothing. visit_order numbers the picks as you sent them, from 1.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "aisles": {
+      "type": "integer",
+      "description": "Number of aisles",
+      "minimum": 1,
+      "maximum": 60
+     },
+     "aisle_length_m": {
+      "type": "number",
+      "description": "Aisle length in metres",
+      "minimum": 1,
+      "maximum": 300
+     },
+     "aisle_spacing_m": {
+      "type": "number",
+      "description": "Metres from one aisle to the next, centre to centre",
+      "minimum": 0.5,
+      "maximum": 30
+     },
+     "picks": {
+      "type": "array",
+      "description": "Where the items are, in the order printed",
+      "items": {
+       "type": "object",
+       "properties": {
+        "aisle": {
+         "type": "integer",
+         "description": "Aisle number, 1 = where you start",
+         "minimum": 1,
+         "maximum": 60
+        },
+        "metres_from_front": {
+         "type": "number",
+         "description": "Metres in from the front",
+         "minimum": 0,
+         "maximum": 300
+        }
+       },
+       "required": [
+        "aisle",
+        "metres_from_front"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 200
+     }
+    },
+    "required": [
+     "aisles",
+     "aisle_length_m",
+     "aisle_spacing_m",
+     "picks"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "visit_order": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "shortest_m": {
+      "type": "number"
+     },
+     "given_order_m": {
+      "type": "number"
+     },
+     "snake_m": {
+      "type": "number"
+     },
+     "saved_vs_given_order_m": {
+      "type": "number"
+     },
+     "turns": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "aisle": {
+         "type": "integer"
+        },
+        "metres_from_front": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "aisle",
+        "metres_from_front"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "proven_best": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "visit_order",
+     "shortest_m",
+     "given_order_m",
+     "snake_m",
+     "saved_vs_given_order_m",
+     "turns",
+     "proven_best"
+    ]
+   },
+   "example": {
+    "input": {
+     "aisles": 6,
+     "aisle_length_m": 20,
+     "aisle_spacing_m": 4,
+     "picks": [
+      {
+       "aisle": 5,
+       "metres_from_front": 3
+      },
+      {
+       "aisle": 2,
+       "metres_from_front": 18
+      },
+      {
+       "aisle": 1,
+       "metres_from_front": 6
+      },
+      {
+       "aisle": 5,
+       "metres_from_front": 16
+      },
+      {
+       "aisle": 3,
+       "metres_from_front": 4
+      }
+     ]
+    },
+    "output": {
+     "visit_order": [
+      3,
+      2,
+      4,
+      1,
+      5
+     ],
+     "shortest_m": 84,
+     "given_order_m": 144,
+     "snake_m": 112,
+     "saved_vs_given_order_m": 60,
+     "turns": [
+      {
+       "aisle": 1,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 2,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 2,
+       "metres_from_front": 18
+      },
+      {
+       "aisle": 2,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 3,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 4,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 5,
+       "metres_from_front": 20
+      },
+      {
+       "aisle": 5,
+       "metres_from_front": 0
+      },
+      {
+       "aisle": 4,
+       "metres_from_front": 0
+      },
+      {
+       "aisle": 3,
+       "metres_from_front": 0
+      },
+      {
+       "aisle": 3,
+       "metres_from_front": 4
+      },
+      {
+       "aisle": 3,
+       "metres_from_front": 0
+      },
+      {
+       "aisle": 2,
+       "metres_from_front": 0
+      },
+      {
+       "aisle": 1,
+       "metres_from_front": 0
+      }
+     ],
+     "proven_best": true
+    }
+   }
+  },
+  {
+   "name": "bar_cutting",
+   "title": "Cut bars from stock lengths",
+   "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Returns the cutting patterns and a lower limit that shows whether it can be beaten.",
+   "limits": "One stock length, up to 600 pieces. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it.",
+   "human_page": null,
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "stock_length": {
+      "type": "number",
+      "description": "Length of one stock bar, any unit",
+      "minimum": 0.01,
+      "maximum": 1000000
+     },
+     "saw_cut": {
+      "type": "number",
+      "description": "Width lost per cut, same unit",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "pieces": {
+      "type": "array",
+      "description": "What to cut",
+      "items": {
+       "type": "object",
+       "properties": {
+        "length": {
+         "type": "number",
+         "description": "Length of the piece, same unit",
+         "minimum": 0.001,
+         "maximum": 1000000
+        },
+        "quantity": {
+         "type": "integer",
+         "description": "How many",
+         "minimum": 1,
+         "maximum": 600
+        }
+       },
+       "required": [
+        "length",
+        "quantity"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 60
+     }
+    },
+    "required": [
+     "stock_length",
+     "saw_cut",
+     "pieces"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "bars_needed": {
+      "type": "integer"
+     },
+     "patterns": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "bars": {
+         "type": "integer"
+        },
+        "cut": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "left_over": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "bars",
+        "cut",
+        "left_over"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "cannot_be_fewer_than": {
+      "type": "integer"
+     },
+     "proven_best": {
+      "type": "boolean"
+     },
+     "used_percent": {
+      "type": "number"
+     },
+     "bars_first_fit_decreasing": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "bars_needed",
+     "patterns",
+     "cannot_be_fewer_than",
+     "proven_best",
+     "used_percent",
+     "bars_first_fit_decreasing"
+    ]
+   },
+   "example": {
+    "input": {
+     "stock_length": 6000,
+     "saw_cut": 3,
+     "pieces": [
+      {
+       "length": 2100,
+       "quantity": 7
+      },
+      {
+       "length": 1450,
+       "quantity": 9
+      },
+      {
+       "length": 890,
+       "quantity": 12
+      },
+      {
+       "length": 620,
+       "quantity": 5
+      }
+     ]
+    },
+    "output": {
+     "bars_needed": 7,
+     "patterns": [
+      {
+       "bars": 3,
+       "cut": [
+        2100,
+        2100,
+        890,
+        890
+       ],
+       "left_over": 8
+      },
+      {
+       "bars": 1,
+       "cut": [
+        2100,
+        1450,
+        890,
+        890,
+        620
+       ],
+       "left_over": 35
+      },
+      {
+       "bars": 1,
+       "cut": [
+        1450,
+        890,
+        890,
+        890,
+        620,
+        620,
+        620
+       ],
+       "left_over": 0
+      },
+      {
+       "bars": 1,
+       "cut": [
+        1450,
+        1450,
+        1450,
+        890,
+        620
+       ],
+       "left_over": 125
+      },
+      {
+       "bars": 1,
+       "cut": [
+        1450,
+        1450,
+        1450,
+        1450
+       ],
+       "left_over": 188
+      }
+     ],
+     "cannot_be_fewer_than": 7,
+     "proven_best": true,
+     "used_percent": 98.9,
+     "bars_first_fit_decreasing": 8
+    }
+   }
+  },
+  {
+   "name": "oee",
+   "title": "OEE",
+   "description": "Overall equipment effectiveness of one machine and which of the three losses is largest.",
+   "limits": "Rework counts as defective. Performance above 100 percent means the ideal cycle is set too slow.",
+   "human_page": null,
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "planned_minutes": {
+      "type": "number",
+      "description": "Planned production time, minutes",
+      "minimum": 1,
+      "maximum": 1000000
+     },
+     "downtime_minutes": {
+      "type": "number",
+      "description": "Stops inside the planned time, setups included",
+      "minimum": 0,
+      "maximum": 1000000
+     },
+     "ideal_seconds_per_piece": {
+      "type": "number",
+      "description": "Best proven cycle time, seconds",
+      "minimum": 0.01,
+      "maximum": 100000
+     },
+     "total_pieces": {
+      "type": "integer",
+      "description": "All pieces made",
+      "minimum": 0,
+      "maximum": 100000000
+     },
+     "defect_pieces": {
+      "type": "integer",
+      "description": "Scrap and rework",
+      "minimum": 0,
+      "maximum": 100000000
+     }
+    },
+    "required": [
+     "planned_minutes",
+     "downtime_minutes",
+     "ideal_seconds_per_piece",
+     "total_pieces",
+     "defect_pieces"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "oee_percent": {
+      "type": "number"
+     },
+     "availability_percent": {
+      "type": "number"
+     },
+     "performance_percent": {
+      "type": "number"
+     },
+     "quality_percent": {
+      "type": "number"
+     },
+     "lost_minutes": {
+      "type": "object",
+      "properties": {
+       "downtime": {
+        "type": "number"
+       },
+       "slow_running_and_short_stops": {
+        "type": "number"
+       },
+       "defects": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "downtime",
+       "slow_running_and_short_stops",
+       "defects"
+      ],
+      "additionalProperties": false
+     },
+     "largest_loss": {
+      "type": "string"
+     },
+     "warning": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "oee_percent",
+     "availability_percent",
+     "performance_percent",
+     "quality_percent",
+     "lost_minutes",
+     "largest_loss"
+    ]
+   },
+   "example": {
+    "input": {
+     "planned_minutes": 480,
+     "downtime_minutes": 60,
+     "ideal_seconds_per_piece": 24,
+     "total_pieces": 900,
+     "defect_pieces": 18
+    },
+    "output": {
+     "oee_percent": 73.5,
+     "availability_percent": 87.5,
+     "performance_percent": 85.7,
+     "quality_percent": 98,
+     "lost_minutes": {
+      "downtime": 60,
+      "slow_running_and_short_stops": 60,
+      "defects": 7.2
+     },
+     "largest_loss": "downtime"
+    }
+   }
+  }
+ ]
+}

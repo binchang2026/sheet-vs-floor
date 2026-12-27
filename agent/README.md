@@ -1,0 +1,50 @@
+# factory-calc
+
+Eleven factory floor calculators that an AI agent can call. One file, Node 18 or newer, no packages, no network, nothing leaves the computer.
+
+| Tool | Question it answers |
+|---|---|
+| `takt_and_people` | How fast must the line run, and how many people? |
+| `line_balance` | Which task goes to which station? |
+| `changeover_order` | Which order of products wastes the least setup time? |
+| `batch_lead_time` | What does the batch size do to lead time and stock on the line? |
+| `safety_stock` | What reorder point holds, if stock is counted once a day or once a week? |
+| `promise_date` | When can this new order finish without making another one late? |
+| `shift_roster` | Who works which shift, and which places stay empty? |
+| `injection_cooling_time` | How long must this moulded wall cool? |
+| `picking_route` | What is the shortest walk for this pick list? |
+| `bar_cutting` | How many stock bars, and how to cut them? |
+| `oee` | What is the OEE, and which loss is largest? |
+
+## Use it
+
+Get the file: `https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js`
+
+As an MCP server (stdio; protocol 2026-07-28, and 2025-11-25 and older):
+
+```json
+{"mcpServers":{"factory-calc":{"command":"node","args":["/path/to/factory-calc.js"]}}}
+```
+
+Without MCP, one call at a time:
+
+```
+node factory-calc.js --list
+node factory-calc.js --example oee
+node factory-calc.js --call oee '{"planned_minutes":480,"downtime_minutes":60,"ideal_seconds_per_piece":24,"total_pieces":900,"defect_pieces":18}'
+```
+
+Every tool's inputs, outputs, limits and a worked example: `https://binchang2026.github.io/sheet-vs-floor/agent/tools.json`
+
+## How it was checked
+
+Each tool is compared with a second method written separately in Python: a constraint solver for line balance, changeovers, bar cutting and rosters, full search for picking, a day-by-day machine for promise dates, another simulation for safety stock, another heat equation for cooling. `python test/independent.py 11` runs about 990 random problems. Of 320 rosters, all kept every rule; 317 filled as many places as possible and 3 left one to three places empty that could have been filled. 
+
+`proven_best: true` means no better answer exists for the numbers you gave. `false` means a good search, not a proof.
+
+All tests use made-up problems. Compare with your own floor before you rely on a number.
+
+Calculators for people: https://binchang2026.github.io/sheet-vs-floor/
+
+Free to use. © Bin Chang
+
