@@ -9,14 +9,14 @@ function table(t){const L=tidy(t).split(/\r\n|\r|\n/).map((l,i)=>[l,i+1]).filter
  for(const[r,ln]of R){const i=low.indexOf(r[0].toLowerCase());if(i<0||got.has(i))return{err:'name',line:ln,name:r[0]};got.add(i);for(let j=0;j<n;j++)if(i!==j){const v=num(r[j+1]??'');if(!(v>=0))return{err:'cell',line:ln,name:N[j]};M[i][j]=v}}
  return{names:N,M}}
 const cost=(q,M)=>{let s=0;for(let i=1;i<q.length;i++)s+=M[q[i-1]][q[i]];return s};
-/* up to 12: every order is covered. More: many starts, move blocks and swap until nothing helps */
-function best(M,first=-1,ms=350){const n=M.length;if(n<=12){const F=1<<n,D=new Float64Array(F*n).fill(1e15),P=new Int8Array(F*n).fill(-1);for(let i=0;i<n;i++)if(first<0||i===first)D[(1<<i)*n+i]=0;for(let s=1;s<F;s++)for(let i=0;i<n;i++){const d=D[s*n+i];if(d<1e15)for(let j=0;j<n;j++)if(!(s>>j&1)){const k=(s|1<<j)*n+j,v=d+M[i][j];if(v<D[k]-1e-9){D[k]=v;P[k]=i}}}
+/* up to 15: every order is covered. More: many starts, move blocks and swap until nothing helps */
+function best(M,first=-1,ms=350){const n=M.length;if(n<=15){const F=1<<n,D=new Float64Array(F*n).fill(1e15),P=new Int8Array(F*n).fill(-1);for(let i=0;i<n;i++)if(first<0||i===first)D[(1<<i)*n+i]=0;for(let s=1;s<F;s++)for(let i=0;i<n;i++){const d=D[s*n+i];if(d<1e15)for(let j=0;j<n;j++)if(!(s>>j&1)){const k=(s|1<<j)*n+j,v=d+M[i][j];if(v<D[k]-1e-9){D[k]=v;P[k]=i}}}
   let s=F-1,e=0;for(let i=1;i<n;i++)if(D[s*n+i]<D[s*n+e])e=i;const q=[];while(e>=0){q.unshift(e);const p=P[s*n+e];s^=1<<e;e=p}return{q,v:cost(q,M),sure:true}}
  const lo=first>=0?1:0,R=S.rng(7);let B=null,bv=1e15;const up=q=>{let v=cost(q,M),go=true;while(go){go=false;for(let l=1;l<=Math.min(6,n-1)&&!go;l++)for(let i=lo;i+l<=n&&!go;i++){const a=i?q[i-1]:-1,b=i+l<n?q[i+l]:-1,h=q[i],t=q[i+l-1],out=(a>=0?M[a][h]:0)+(b>=0?M[t][b]:0)-(a>=0&&b>=0?M[a][b]:0);if(out<=1e-9)continue;for(let j=lo;j<=n;j++){if(j>=i&&j<=i+l)continue;const c=j?q[j-1]:-1,d=j<n?q[j]:-1,inn=(c>=0?M[c][h]:0)+(d>=0?M[t][d]:0)-(c>=0&&d>=0?M[c][d]:0);if(inn<out-1e-9){const z=q.splice(i,l);q.splice(j>i?j-l:j,0,...z);v+=inn-out;go=true;break}}}
    if(!go)for(let i=lo;i<n-1&&!go;i++)for(let j=i+1;j<n;j++){[q[i],q[j]]=[q[j],q[i]];const w=cost(q,M);if(w<v-1e-9){v=w;go=true;break}[q[i],q[j]]=[q[j],q[i]]}}return v};
  const near=s=>{const q=[s],u=new Set(M.keys());u.delete(s);while(u.size){const a=q[q.length-1];let b=-1;for(const j of u)if(b<0||M[a][j]<M[a][b])b=j;q.push(b);u.delete(b)}return q};
- const keep=q=>{const v=up(q);if(v<bv-1e-9){bv=v;B=q.slice()}};for(let s=0;s<n;s++)if(first<0||s===first)keep(near(s));
- const T=Date.now();for(let k=0;k<4000&&Date.now()-T<ms;k++){const q=B.slice(),c=[0,0,0].map(()=>lo+1+(R()*(n-lo-1)|0)).sort((a,b)=>a-b),w=[...q.slice(0,c[0]),...q.slice(c[1],c[2]),...q.slice(c[0],c[1]),...q.slice(c[2])];keep(w)}
+ let C=null;const keep=q=>{const v=up(q);if(v<bv-1e-9){bv=v;B=q.slice()}return v};for(let s=0;s<n;s++)if(first<0||s===first)keep(near(s));
+ const T=Date.now();let cv=bv;C=B;for(let k=0;k<20000&&Date.now()-T<ms;k++){if(k%60===59){C=B;cv=bv}const q=C,c=[0,0,0].map(()=>lo+(R()*(n-lo+1)|0)).sort((a,b)=>a-b),w=[...q.slice(0,c[0]),...q.slice(c[1],c[2]),...q.slice(c[0],c[1]),...q.slice(c[2])],v=keep(w);if(v<=cv*1.015){C=w;cv=v}}
  return{q:B,v:cost(B,M),sure:false}}
 /* list: same mould costs nothing extra, lighter to darker costs up, darker to lighter costs down */
 const grid=(I,m,up,dn)=>I.map((a,i)=>I.map((b,j)=>i===j?0:(a[0]!==b[0]?m:0)+(b[1]>a[1]?up:b[1]<a[1]?dn:0)));
