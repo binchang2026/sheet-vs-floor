@@ -6,7 +6,7 @@ What the sheet plans. What the floor does.
 
 Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面「拿你的產線來問我」。
 
-Free factory calculators that simulate the shop floor in the browser. No sign-up, no upload, no library. English and Traditional Chinese.
+Free factory calculators that simulate the shop floor in the browser. Type or paste your own numbers on each calculator page and the answer changes at once. No sign-up, no upload, no library. English and Traditional Chinese.
 
 | Tool | Question it answers |
 |---|---|
