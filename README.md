@@ -20,7 +20,7 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 | [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html) | How far does a picker really walk? |
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
-| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? |
+| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? One or several stock lengths, leftovers first |
 
 Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. A line that can mean two things is named, never guessed.
 
@@ -38,6 +38,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). E
 - Changeover order: 60 random cases match brute force.
 - Mould cooling: matches Covestro's worked examples (18 s and 24 s) and a step-by-step heat calculation.
 - Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
+- Mixed stock lengths: on 460 small random orders a CP-SAT solver, given 3 seconds each, found nothing shorter. 0 plans were wrong.
 - Bolt torque: stress areas and proof loads match ISO 898-1 tables.
 - Material per pair: saved layouts were re-measured with a separate geometry library. No overlaps.
 
