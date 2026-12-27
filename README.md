@@ -37,6 +37,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). T
 - Picking routes: 1,500 random cases match brute force.
 - Changeover order: 60 random cases match brute force.
 - Mould cooling: matches Covestro's worked examples (18 s and 24 s) and a step-by-step heat calculation.
+- Safety stock: “add the counting gap to the lead time” was simulated on 972 settings. It came within 1 point of the target, or above it, in 960. The other 12 all had a daily swing as large as the average; the worst fell 3.5 points short.
 - Job sequencing: on 600 random lists every order was tried by a second program. 0 differences.
 - Slowest station: on 2,400 made-up 12-station lines with known answers, “95% sure” was said 550 times and was right (slowest, or within 5% of it) 542 times. The t values match SciPy.
 - Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
