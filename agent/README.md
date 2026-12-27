@@ -13,7 +13,7 @@ Eleven factory floor calculators that an AI agent can call. One file, Node 18 or
 | `shift_roster` | Who works which shift, and which places stay empty? |
 | `injection_cooling_time` | How long must this moulded wall cool? |
 | `picking_route` | What is the shortest walk for this pick list? |
-| `bar_cutting` | How many stock bars, and how to cut them? |
+| `bar_cutting` | How many stock bars, how to cut them, and which leftovers to use first? |
 | `oee` | What is the OEE, and which loss is largest? |
 
 ## Use it

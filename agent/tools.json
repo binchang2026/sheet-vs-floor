@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.0.0",
+ "version": "1.1.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -1611,8 +1611,8 @@
    "name": "bar_cutting",
    "title": "Cut bars from stock lengths",
    "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Returns the cutting patterns and a lower limit that shows whether it can be beaten.",
-   "limits": "One stock length, up to 600 pieces. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it.",
-   "human_page": null,
+   "limits": "One stock length, up to 600 pieces. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -1655,6 +1655,34 @@
       },
       "minItems": 1,
       "maxItems": 60
+     },
+     "leftovers": {
+      "type": "array",
+      "description": "Leftover bars on the rack. They are used first and are not counted in bars_needed",
+      "items": {
+       "type": "object",
+       "properties": {
+        "length": {
+         "type": "number",
+         "description": "Length of the leftover, same unit",
+         "minimum": 0.001,
+         "maximum": 1000000
+        },
+        "quantity": {
+         "type": "integer",
+         "description": "How many",
+         "minimum": 1,
+         "maximum": 60
+        }
+       },
+       "required": [
+        "length",
+        "quantity"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 60
      }
     },
     "required": [
@@ -1675,6 +1703,9 @@
       "items": {
        "type": "object",
        "properties": {
+        "from_leftover": {
+         "type": "number"
+        },
         "bars": {
          "type": "integer"
         },
@@ -1689,6 +1720,7 @@
         }
        },
        "required": [
+        "from_leftover",
         "bars",
         "cut",
         "left_over"
@@ -1745,6 +1777,7 @@
      "bars_needed": 7,
      "patterns": [
       {
+       "from_leftover": 0,
        "bars": 3,
        "cut": [
         2100,
@@ -1755,6 +1788,7 @@
        "left_over": 8
       },
       {
+       "from_leftover": 0,
        "bars": 1,
        "cut": [
         2100,
@@ -1766,6 +1800,7 @@
        "left_over": 35
       },
       {
+       "from_leftover": 0,
        "bars": 1,
        "cut": [
         1450,
@@ -1779,6 +1814,7 @@
        "left_over": 0
       },
       {
+       "from_leftover": 0,
        "bars": 1,
        "cut": [
         1450,
@@ -1790,6 +1826,7 @@
        "left_over": 125
       },
       {
+       "from_leftover": 0,
        "bars": 1,
        "cut": [
         1450,
