@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.2.0",
+ "version": "1.3.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -1654,8 +1654,8 @@
   {
    "name": "bar_cutting",
    "title": "Cut bars from stock lengths",
-   "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Returns the cutting patterns and a lower limit that shows whether it can be beaten.",
-   "limits": "One stock length, up to 600 pieces. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
+   "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Uses leftovers first and can mix up to four stock lengths, then it buys the least total length. Returns what to buy, the cutting patterns and a lower limit that shows whether it can be beaten.",
+   "limits": "Up to four stock lengths and 600 pieces. With several lengths it is a search, so proven_best is false, and one_length_only shows the best plan with a single length. stock_length is 0 in a pattern cut from a leftover. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html",
    "inputSchema": {
     "type": "object",
@@ -1665,6 +1665,18 @@
       "description": "Length of one stock bar, any unit",
       "minimum": 0.01,
       "maximum": 1000000
+     },
+     "other_stock_lengths": {
+      "type": "array",
+      "description": "Give these only if more than one length is sold. Then the plan buys the least total length, not the fewest bars",
+      "items": {
+       "type": "number",
+       "description": "Another stock length you can buy, same unit",
+       "minimum": 0.01,
+       "maximum": 1000000
+      },
+      "minItems": 0,
+      "maxItems": 3
      },
      "saw_cut": {
       "type": "number",
@@ -1742,12 +1754,57 @@
      "bars_needed": {
       "type": "integer"
      },
+     "buy": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "stock_length": {
+         "type": "number"
+        },
+        "bars": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "stock_length",
+        "bars"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "total_length": {
+      "type": "number"
+     },
+     "one_length_only": {
+      "type": "object",
+      "properties": {
+       "stock_length": {
+        "type": "number"
+       },
+       "bars": {
+        "type": "integer"
+       },
+       "total_length": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "stock_length",
+       "bars",
+       "total_length"
+      ],
+      "additionalProperties": false
+     },
      "patterns": {
       "type": "array",
       "items": {
        "type": "object",
        "properties": {
         "from_leftover": {
+         "type": "number"
+        },
+        "stock_length": {
          "type": "number"
         },
         "bars": {
@@ -1765,6 +1822,7 @@
        },
        "required": [
         "from_leftover",
+        "stock_length",
         "bars",
         "cut",
         "left_over"
@@ -1787,6 +1845,9 @@
     },
     "required": [
      "bars_needed",
+     "buy",
+     "total_length",
+     "one_length_only",
      "patterns",
      "cannot_be_fewer_than",
      "proven_best",
@@ -1819,9 +1880,22 @@
     },
     "output": {
      "bars_needed": 7,
+     "buy": [
+      {
+       "stock_length": 6000,
+       "bars": 7
+      }
+     ],
+     "total_length": 42000,
+     "one_length_only": {
+      "stock_length": 6000,
+      "bars": 7,
+      "total_length": 42000
+     },
      "patterns": [
       {
        "from_leftover": 0,
+       "stock_length": 6000,
        "bars": 3,
        "cut": [
         2100,
@@ -1833,6 +1907,7 @@
       },
       {
        "from_leftover": 0,
+       "stock_length": 6000,
        "bars": 1,
        "cut": [
         2100,
@@ -1845,6 +1920,7 @@
       },
       {
        "from_leftover": 0,
+       "stock_length": 6000,
        "bars": 1,
        "cut": [
         1450,
@@ -1859,6 +1935,7 @@
       },
       {
        "from_leftover": 0,
+       "stock_length": 6000,
        "bars": 1,
        "cut": [
         1450,
@@ -1871,6 +1948,7 @@
       },
       {
        "from_leftover": 0,
+       "stock_length": 6000,
        "bars": 1,
        "cut": [
         1450,
