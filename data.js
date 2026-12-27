@@ -14,7 +14,7 @@ const TOOLS=[
  fix:(r,p)=>L([`Raise the reorder point to ${f0(r.need)}.`,p.rev>1?'Or count more often: slide “Count stock every” down.':'Or trigger the order the moment stock is taken out.','Check again when demand or lead time changes.'],[`把訂貨點改成 ${f0(r.need)}。`,p.rev>1?'或是更常盤點：把「每幾天盤一次」往左拉。':'或是領料當下就觸發訂貨。','用量或交期變了，再算一次。'])},
 {id:'changeover',n:L('Changeover order','換模順序'),sn:L('Setups','換模順序'),ic:'<path d="M4 7h12l-3-3M20 17H8l3 3"/>',key:'mold',
  P:[['n',L('Products to run','要排幾種產品'),4,24,1,16,''],['fam',L('Different moulds','幾種模具'),2,8,1,5,''],['mold',L('Mould change','換模具'),5,120,5,35,L('min','分')],['color',L('Light to dark colour','淺色換深色'),0,30,1,6,L('min','分')],['mix',L('Shuffle the plan','換一份排程'),1,30,1,4,'']],
- go:(p,x)=>{const items=x&&x.length>2?x:rl(p.n,p.fam,p.mix);const r=SIM.order({items,mold:p.mold,color:p.color});r.items=items;return{r,a:f0(r.now),b:f0(r.best),u:L('min','分'),bad:false}},
+ go:(p,x)=>{const items=x&&x.length>2?x:rl(p.n,p.fam,p.mix);const r=SIM.order({items,mold:p.mold,color:p.color});if(window.SETUP){const b=SETUP.best(r.c,-1,40);if(b.v<r.best-1e-6){r.best=b.v;r.seq=b.q}}r.items=items;return{r,a:f0(r.now),b:f0(r.best),u:L('min','分'),bad:false}},
  A:L('Your plan, as listed','照原本排的'),B:L('Same jobs, best order found','同樣的貨，換個順序'),
  rows:(r)=>[[L('Changeover time now','現在換模'),f0(r.now)+mi()],[L('Best order found','找到的最好順序'),f0(r.best)+mi()],[L('Time won back','省下'),f0(r.now-r.best)+mi()],[L('Less changeover','換模減少'),pc(100*(1-r.best/Math.max(1,r.now)))]],
  why:L(['Changeover time depends on what ran just before.','Dark to light needs a full clean, so it costs three times as much here.','Sorting by due date alone ignores this.'],['換模多久，要看前一個跑什麼。','深色換淺色要洗乾淨，這裡算三倍時間。','只照交期排，就看不到這筆浪費。']),
