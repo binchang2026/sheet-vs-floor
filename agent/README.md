@@ -9,7 +9,7 @@ Eleven factory floor calculators that an AI agent can call. One file, Node 18 or
 | `changeover_order` | Which order of products wastes the least setup time? |
 | `batch_lead_time` | What does the batch size do to lead time and stock on the line? |
 | `safety_stock` | What reorder point holds, if stock is counted once a day or once a week? |
-| `promise_date` | When can this new order finish without making another one late? |
+| `promise_date` | When can this new order finish without making another one late: with the queue as it is, and with the waiting orders sorted again? |
 | `shift_roster` | Who works which shift, and which places stay empty? |
 | `injection_cooling_time` | How long must this moulded wall cool? |
 | `picking_route` | What is the shortest walk for this pick list? |
@@ -39,6 +39,8 @@ Every tool's inputs, outputs, limits and a worked example: `https://binchang2026
 ## How it was checked
 
 Each tool is compared with a second method written separately in Python: a constraint solver for line balance, changeovers, bar cutting and rosters, full search for picking, a day-by-day machine for promise dates, another simulation for safety stock, another heat equation for cooling. `python test/independent.py 11` runs about 990 random problems. Of 320 rosters, all kept every rule; 317 filled as many places as possible and 3 left one to three places empty that could have been filled. 
+
+An AI agent was also asked five of these questions without the pack, writing its own code (27 December 2026, one or two tries each, a small model). It found the same best answer for bar cutting, changeovers and picking. For a reorder point with a weekly count it said 2,083 where 1,872 already reaches the 95% target. For a promise date it beat version 1.1.0, by sorting the waiting orders again; version 1.2.0 does that too. So expect a faster and repeatable answer, not one an agent could never reach.
 
 `proven_best: true` means no better answer exists for the numbers you gave. `false` means a good search, not a proof.
 
