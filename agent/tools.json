@@ -88,7 +88,7 @@
    "name": "line_balance",
    "title": "Line balancing",
    "description": "Assign tasks to stations so every station fits the takt time and the order of work is respected. Fewest stations first, then the fastest possible slowest station.",
-   "limits": "Fixed task times, one person per station. Up to 16 tasks the answer is proven best; above that it is a good rule (largest following work first).",
+   "limits": "Fixed task times, one person per station. Up to 16 tasks the answer is proven best; above that a step-by-step search goes on until it has proven the answer or used up its steps; proven_best says which.",
    "human_page": "https://binchang2026.github.io/factory-abacus/en/",
    "inputSchema": {
     "type": "object",
