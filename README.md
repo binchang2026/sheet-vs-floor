@@ -19,6 +19,10 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p9-1) | What clamp force does this torque really give? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/nest.html#r1) | How much material does one pair really use? |
 
+## For AI agents
+
+The same calculators as one file an agent can call: [agent/](agent/README.md). Eleven tools (takt, line balance, changeover order, batch lead time, safety stock, promise date, shift roster, mould cooling, picking route, bar cutting, OEE). Node 18 or newer, no packages, no network. MCP Registry name: `io.github.binchang2026/factory-calc`.
+
 ## How it is checked
 
 - Picking routes: 1,500 random cases match brute force.
