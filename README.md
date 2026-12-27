@@ -13,7 +13,7 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 | [Changeover sequence optimization](https://binchang2026.github.io/sheet-vs-floor/tool.html#p2-1) | Same jobs, less changeover |
 | [Dispatching rules compared](https://binchang2026.github.io/sheet-vs-floor/tool.html#p3-1) | Which job should go first? |
 | [Safety stock calculator for periodic review (daily or weekly counts)](https://binchang2026.github.io/sheet-vs-floor/tool.html#p1-1) | Why does safety stock run out early? |
-| [Production lead time calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p6-1) | What delivery date is safe to promise? |
+| [Delivery date calculator](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html) | When can this new order ship without making another one late? |
 | [Injection molding cooling time calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p8-1) | How long should a moulded part cool? |
 | [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p7-1) | How far does a picker really walk? |
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p9-1) | What clamp force does this torque really give? |

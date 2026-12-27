@@ -719,7 +719,7 @@
    "title": "Earliest delivery date for a new order",
    "description": "Given the orders already waiting for one machine or line, when can a new order finish? Returns the date at the end of the queue, the earliest date that makes no other order late, first with the queue kept as it is and then with the waiting orders sorted again, and who gets hurt if it goes first.",
    "limits": "One machine or one line, no overlap, material is there. An order finishing on its due date is on time. earliest_without_making_another_order_late keeps the queue order and only slots the new order in. earliest_if_waiting_orders_may_be_resorted may move every waiting order: no promised date is broken and no late order gets later, but orders without a date can finish later.",
-   "human_page": null,
+   "human_page": "https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html",
    "inputSchema": {
     "type": "object",
     "properties": {

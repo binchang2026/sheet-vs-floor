@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/sheet-vs-floor/releases/download/factory-calc-v1.2.0/factory-calc.mcpb",
-   "fileSha256": "db25c54cbc971c244182aff39e6960174ba832c8a43c3973138006da7f968139",
+   "fileSha256": "549a06c4a4ac19d8249150e97a981441b6a677b398da2a8f5fddea1c4b99cad4",
    "transport": {
     "type": "stdio"
    }
