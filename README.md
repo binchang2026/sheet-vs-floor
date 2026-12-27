@@ -18,6 +18,7 @@ Free factory calculators that simulate the shop floor in the browser. No sign-up
 | [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p7-1) | How far does a picker really walk? |
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/tool.html#p9-1) | What clamp force does this torque really give? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/nest.html#r1) | How much material does one pair really use? |
+| [Bar cutting calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? |
 
 ## For AI agents
 
