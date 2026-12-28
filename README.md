@@ -21,7 +21,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
-| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? One or several stock lengths, leftovers first |
+| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
 
 Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. A line that can mean two things is named, never guessed.
 
