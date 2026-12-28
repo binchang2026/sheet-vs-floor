@@ -1,4 +1,4 @@
-# Sheet vs Floor
+# Sheet vs Floor: free factory calculators
 
 What the sheet plans. What the floor does.
 
