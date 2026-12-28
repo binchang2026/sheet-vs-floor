@@ -33,4 +33,4 @@ D.addEventListener('keydown',v=>{if(d&&d.open)v.stopPropagation()},true)})();
 (()=>{const S=[...document.querySelectorAll('.bd section')].filter(s=>!s.querySelector('svg,canvas'));if(!S.length)return;
 const over=s=>s.scrollHeight>s.clientHeight+1||(s.firstElementChild&&[...s.children].some(c=>c.offsetHeight&&(c.getBoundingClientRect().top<s.getBoundingClientRect().top-1)));
 const fit=()=>S.forEach(s=>{const C=[...s.children];C.forEach(c=>c.style.zoom='');for(let z=.97;z>.79&&over(s);z-=.03)C.forEach(c=>c.style.zoom=z)});
-let t;const go=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit)};addEventListener('resize',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);fit()})();
+let t;const go=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit)};addEventListener('resize',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);let d;addEventListener('input',()=>{clearTimeout(d);d=setTimeout(()=>{if(S.some(over))fit()},400)});fit()})();
