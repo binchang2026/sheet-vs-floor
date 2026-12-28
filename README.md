@@ -4,7 +4,7 @@ What the sheet plans. What the floor does.
 
 **[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
 
-Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面「拿你的產線來問我」。
+Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面右邊、有箭頭的那一句。
 
 Free factory calculators that simulate the shop floor in the browser. Type or paste your own numbers on each calculator page and the answer changes at once. No sign-up, no upload, no library. English and Traditional Chinese.
 
@@ -20,13 +20,14 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html) | How far does a picker really walk? |
 | [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
+| [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
 | [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? One or several stock lengths, leftovers first |
 
 Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. A line that can mean two things is named, never guessed.
 
 ## 中文
 
-[切料、排料計算：一支 6 米怎麼切最省，算進鋸片厚度](https://binchang2026.github.io/sheet-vs-floor/zh/bar-cutting-calculator.html) · [批量大小和一件流計算：交期差幾分鐘](https://binchang2026.github.io/sheet-vs-floor/zh/batch-size-vs-one-piece-flow-calculator.html) · [螺絲（螺栓）扭力計算：幾 N·m、幾公斤，實際夾多緊](https://binchang2026.github.io/sheet-vs-floor/zh/bolt-torque-calculator-clamp-force.html) · [換線順序計算：貼上換模、換色時間，排出最短的順序](https://binchang2026.github.io/sheet-vs-floor/zh/changeover-sequence-optimization.html) · [派工計算：貼今天的單，哪種排法遲最少](https://binchang2026.github.io/sheet-vs-floor/zh/dispatching-rules-fifo-spt-edd.html) · [射出冷卻時間計算：要看最厚的地方，不是圖面肉厚](https://binchang2026.github.io/sheet-vs-floor/zh/injection-molding-cooling-time-calculator.html) · [製造業 MCP 伺服器：給 AI 用的 12 個工廠計算工具](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html) · [交期計算：貼上排隊的單，算新單最快哪天能交](https://binchang2026.github.io/sheet-vs-floor/zh/production-lead-time-calculator-shop-load.html) · [安全庫存計算：每天或每週才盤點一次怎麼算](https://binchang2026.github.io/sheet-vs-floor/zh/safety-stock-periodic-review-calculator.html) · [每雙用料計算：鞋面、布片、鈑金件照版排，看利用率和損耗](https://binchang2026.github.io/sheet-vs-floor/zh/shoe-material-consumption-per-pair-calculator.html) · [時間研究計算：碼表要量幾次、哪一站最慢](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html) · [倉庫撿貨路線計算：蛇形走法跟最短路線差多少](https://binchang2026.github.io/sheet-vs-floor/zh/warehouse-picking-route-calculator.html)
+[切料、排料計算：一支 6 米怎麼切最省，算進鋸片厚度](https://binchang2026.github.io/sheet-vs-floor/zh/bar-cutting-calculator.html) · [批量大小和一件流計算：交期差幾分鐘](https://binchang2026.github.io/sheet-vs-floor/zh/batch-size-vs-one-piece-flow-calculator.html) · [螺絲（螺栓）扭力計算：幾 N·m、幾公斤，實際夾多緊](https://binchang2026.github.io/sheet-vs-floor/zh/bolt-torque-calculator-clamp-force.html) · [換線順序計算：貼上換模、換色時間，排出最短的順序](https://binchang2026.github.io/sheet-vs-floor/zh/changeover-sequence-optimization.html) · [派工計算：貼今天的單，哪種排法遲最少](https://binchang2026.github.io/sheet-vs-floor/zh/dispatching-rules-fifo-spt-edd.html) · [射出冷卻時間計算：要看最厚的地方，不是圖面肉厚](https://binchang2026.github.io/sheet-vs-floor/zh/injection-molding-cooling-time-calculator.html) · [製造業 MCP 伺服器：給 AI 用的 12 個工廠計算工具](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html) · [交期計算：貼上排隊的單，算新單最快哪天能交](https://binchang2026.github.io/sheet-vs-floor/zh/production-lead-time-calculator-shop-load.html) · [安全庫存計算：每天或每週才盤點一次怎麼算](https://binchang2026.github.io/sheet-vs-floor/zh/safety-stock-periodic-review-calculator.html) · [每雙用料計算：DXF 線上自動排版，看利用率和損耗](https://binchang2026.github.io/sheet-vs-floor/zh/shoe-material-consumption-per-pair-calculator.html) · [時間研究計算：碼表要量幾次、哪一站最慢](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html) · [倉庫撿貨路線計算：蛇形走法跟最短路線差多少](https://binchang2026.github.io/sheet-vs-floor/zh/warehouse-picking-route-calculator.html)
 
 ## For AI agents
 
