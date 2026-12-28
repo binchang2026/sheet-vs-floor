@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.4.0",
+ "version": "1.4.1",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -87,7 +87,7 @@
   {
    "name": "line_balance",
    "title": "Line balancing",
-   "description": "Assign tasks to stations so every station fits the takt time and the order of work is respected. Fewest stations first, then the fastest possible slowest station.",
+   "description": "Assign tasks to stations so every station fits the takt time and the order of work is respected. Fewest stations first, then the fastest possible slowest station. Use it when tasks have an order and must be shared between stations. If the stations are fixed and you only have stopwatch readings, use time_study.",
    "limits": "Fixed task times, one person per station. Up to 16 tasks the answer is proven best; above that a step-by-step search goes on until it has proven the answer or used up its steps; proven_best says which.",
    "human_page": "https://binchang2026.github.io/factory-abacus/en/",
    "inputSchema": {
@@ -316,7 +316,7 @@
   {
    "name": "changeover_order",
    "title": "Changeover sequence",
-   "description": "Order products on one machine so the total setup time is shortest. Setup time may depend on what ran before (light to dark, small to large). Optionally fix what is on the machine now.",
+   "description": "Order products on one machine so the total setup time is shortest. Setup time may depend on what ran before (light to dark, small to large). Optionally fix what is on the machine now. Use it when setup time is the problem. It ignores due dates: for those use promise_date.",
    "limits": "One machine, no due dates. Up to 15 items the answer is proven best; above that it is a search, not a proof, and can be a few percent off.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html",
    "inputSchema": {
@@ -485,7 +485,7 @@
   {
    "name": "batch_lead_time",
    "title": "Batch size, lead time and WIP",
-   "description": "What moving pieces in batches does to lead time and stock on the line, against moving one at a time.",
+   "description": "What moving pieces in batches does to lead time and stock on the line, against moving one at a time. Use it when someone asks why an order takes so long, or whether to move smaller boxes.",
    "limits": "Steady times, no breakdowns, no setup or walking time. Each batch starts at station 1 as soon as station 1 is free.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html",
    "inputSchema": {
@@ -616,7 +616,7 @@
   {
    "name": "safety_stock",
    "title": "Safety stock when you count stock periodically",
-   "description": "Reorder point and safety stock for a target service level, tested by simulating 40,000 days. The textbook formula assumes stock is watched all the time; this one uses how often you really look.",
+   "description": "Reorder point and safety stock for a target service level, tested by simulating 40,000 days. The textbook formula assumes stock is watched all the time; this one uses how often you really look. Use it when stock is counted by day or week and still runs out.",
    "limits": "Lead time is fixed. Daily use is drawn from a normal curve and cut at zero. Service level counts order cycles without a stockout, not pieces.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html",
    "inputSchema": {
@@ -717,7 +717,7 @@
   {
    "name": "promise_date",
    "title": "Earliest delivery date for a new order",
-   "description": "Given the orders already waiting for one machine or line, when can a new order finish? Returns the date at the end of the queue, the earliest date that makes no other order late, first with the queue kept as it is and then with the waiting orders sorted again, and who gets hurt if it goes first.",
+   "description": "Given the orders already waiting for one machine or line, when can a new order finish? Returns the date at the end of the queue, the earliest date that makes no other order late, first with the queue kept as it is and then with the waiting orders sorted again, and who gets hurt if it goes first. Use it when a customer asks for a date or a rush order comes in.",
    "limits": "One machine or one line, no overlap, material is there. An order finishing on its due date is on time. earliest_without_making_another_order_late keeps the queue order and only slots the new order in. earliest_if_waiting_orders_may_be_resorted may move every waiting order: no promised date is broken and no late order gets later, but orders without a date can finish later.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html",
    "inputSchema": {
@@ -742,11 +742,13 @@
      },
      "work_saturday": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "True if the machine also runs on Saturdays"
      },
      "work_sunday": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "True if the machine also runs on Sundays"
      },
      "days_off": {
       "type": "array",
@@ -954,7 +956,7 @@
   {
    "name": "shift_roster",
    "title": "Shift roster",
-   "description": "Make a roster: who works which shift on which day. Keeps to days off, shifts each person can do, most days in a row, most days per week and least rest between shifts, and spreads the days evenly. Says exactly which places stay empty when there are not enough people.",
+   "description": "Make a roster: who works which shift on which day. Keeps to days off, shifts each person can do, most days in a row, most days per week and least rest between shifts, and spreads the days evenly. Says exactly which places stay empty when there are not enough people. Use it for one team over days or weeks, not for minutes within a day.",
    "limits": "It keeps the numbers you give; it does not know your labour law, so check breaks, overtime and holiday rules yourself. When places stay empty it is a search, not a proof that nobody could fill them. Night shifts are not spread evenly on purpose.",
    "human_page": null,
    "inputSchema": {
@@ -1326,7 +1328,7 @@
   {
    "name": "injection_cooling_time",
    "title": "Injection moulding cooling time",
-   "description": "Seconds a moulded wall must cool before it can be ejected, and shots per day. The thickest section decides.",
+   "description": "Seconds a moulded wall must cool before it can be ejected, and shots per day. The thickest section decides. Use it to check a cycle time or a quote before the mould exists.",
    "limits": "Flat wall cooled from both sides, centre of the wall must reach the ejection temperature. Material values are typical, not your grade: use your data sheet before cutting steel. Round bosses and runners cool differently.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html",
    "inputSchema": {
@@ -1434,7 +1436,7 @@
   {
    "name": "picking_route",
    "title": "Shortest picking walk",
-   "description": "Shortest walk to collect items from parallel aisles, starting and ending at the front of aisle 1, with a cross aisle at the front and at the back.",
+   "description": "Shortest walk to collect items from parallel aisles, starting and ending at the front of aisle 1, with a cross aisle at the front and at the back. Use it for one pick list in one block of aisles.",
    "limits": "One block, two cross aisles, walking across an aisle costs nothing. visit_order numbers the picks as you sent them, from 1.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html",
    "inputSchema": {
@@ -1654,7 +1656,7 @@
   {
    "name": "bar_cutting",
    "title": "Cut bars from stock lengths",
-   "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Uses leftovers first and can mix up to four stock lengths, then it buys the least total length. Returns what to buy, the cutting patterns and a lower limit that shows whether it can be beaten.",
+   "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Uses leftovers first and can mix up to four stock lengths, then it buys the least total length. Returns what to buy, the cutting patterns and a lower limit that shows whether it can be beaten. Use it for lengths only, not for sheets or plates.",
    "limits": "Up to four stock lengths and 600 pieces. With several lengths it is a search, so proven_best is false, and one_length_only shows the best plan with a single length. stock_length is 0 in a pattern cut from a leftover. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html",
    "inputSchema": {
@@ -2232,7 +2234,7 @@
   {
    "name": "oee",
    "title": "OEE",
-   "description": "Overall equipment effectiveness of one machine and which of the three losses is largest.",
+   "description": "Overall equipment effectiveness of one machine and which of the three losses is largest. Use it when you have planned time, stops, output and defects for one period.",
    "limits": "Rework counts as defective. Performance above 100 percent means the ideal cycle is set too slow.",
    "human_page": null,
    "inputSchema": {
