@@ -47,7 +47,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). T
 - Slowest station: on 2,400 made-up 12-station lines with known answers, “95% sure” was said 550 times and was right (slowest, or within 5% of it) 542 times. The t values match SciPy.
 - Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
 - Cut list, one stock length: on 400 random lists of 2 to 12 lengths every plan used the lowest number of bars possible. A separate program worked out that number again. 0 differences.
-- Mixed stock lengths: on 460 small random orders a CP-SAT solver, given 3 seconds each, found nothing shorter. 0 plans were wrong.
+- Mixed stock lengths: on 240 random lists of 2 to 12 lengths, 217 plans were proven to buy the least length. A separate program worked out the lowest total again: 0 differences. In 6 of the other 23 it found a shorter plan, by 0.5% at most.
 - Bolt torque: stress areas and proof loads match ISO 898-1 tables.
 - Material per pair: saved layouts were re-measured with a separate geometry library. No overlaps.
 

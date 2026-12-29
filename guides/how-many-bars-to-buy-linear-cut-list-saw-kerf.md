@@ -44,6 +44,19 @@ A rebar schedule already has the two columns you need: **Total No.** and **Lengt
 
 Cut each mark from its own 12 m bars and you need 8 + 10 + 8 + 4 = **30 bars**. Mix the marks and **29** is enough. No plan can do it with 28 (checked with a second solver). Bars cut on a shear lose no kerf, so the saw cut is 0 here.
 
+## Should I buy 6 m, 9 m or 12 m bars?
+
+Same schedule, no kerf. Least length you have to buy:
+
+| Stock you can get | Buy | Total length |
+|---|---|---:|
+| 12 m only | 29 x 12 m | 348 m |
+| 9 m only | 38 x 9 m | 342 m |
+| 6 m only | 58 x 6 m | 348 m |
+| 9 m and 12 m | 20 x 12 m, 11 x 9 m | **339 m** |
+
+The pieces themselves add up to 333.8 m. Adding 6 m bars as a third choice does not get below 339 m. A second solver gave the same five totals. Shorter bars mean more bars to handle, and the price per metre may differ by length, so compare that too. To run your own list, type all the lengths in the stock box: `6 m or 9 m or 12 m`.
+
 ## What people get wrong
 
 - **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
@@ -55,7 +68,9 @@ Cut each mark from its own 12 m bars and you need 8 + 10 + 8 + 4 = **30 bars**. 
 
 **Can Excel do this?** A sheet can do step 1. Step 3 is a cutting stock problem: Excel needs the Solver add-in and a list of cutting patterns. The calculator above does it in the browser.
 
-**Can I buy two or three stock lengths?** Yes, up to four. Type 6000 5500 4000 and it says how many of each to buy.
+**Can I buy two or three stock lengths?** Yes, up to four. Type 6000 5500 4000 and it says how many of each to buy, and whether that is proven to be the least.
+
+**My list has lengths only, no quantities.** Paste the column as it is. Each length counts as one piece.
 
 **Is my list uploaded?** No.
 
