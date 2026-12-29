@@ -1,5 +1,7 @@
 # factory-calc
 
+**Not using an AI agent? You do not need this file.** [The same calculators as web pages](https://binchang2026.github.io/sheet-vs-floor/guides.html), or **[ask Bin](https://binchang2026.github.io/sheet-vs-floor/guides.html#ask-gh)** about a real case: free, no account.
+
 Twelve factory floor calculators that an AI agent can call. One file, Node 18 or newer, no packages, no network, nothing leaves the computer.
 
 | Tool | Question it answers |
