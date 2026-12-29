@@ -17,7 +17,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Time study calculator](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html) | Paste stopwatch readings: which station is slowest, how sure is that, and how many more readings? |
 | [Batch size vs one-piece flow calculator](https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html) | What does batch size do to lead time? |
 | [Changeover sequence calculator](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html) | Paste setup times or a mould and colour list, get the order with the least changeover |
-| [Job sequencing calculator](https://binchang2026.github.io/sheet-vs-floor/dispatching-rules-fifo-spt-edd.html) | Paste jobs, hours and due dates: late jobs under FIFO, SPT, EDD and the order with the fewest late jobs |
+| [Job sequencing calculator](https://binchang2026.github.io/sheet-vs-floor/dispatching-rules-fifo-spt-edd.html) | Paste jobs, hours and due dates (or a textbook table: Job, Days, Due): late jobs under FIFO, SPT, EDD and the order with the fewest late jobs |
 | [Safety stock calculator for periodic review (daily or weekly counts)](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html) | Why does safety stock run out early? |
 | [Job shop lead time calculator](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html) | When can this new order ship without making another one late? |
 | [Injection molding cooling time calculator](https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html) | How long should a moulded part cool? |
