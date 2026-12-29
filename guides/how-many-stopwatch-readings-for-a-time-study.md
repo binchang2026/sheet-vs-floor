@@ -11,6 +11,8 @@ It depends on what you want to know. To quote one time within ±5%, you need doz
 | 15% | about 38 |
 | 30% | about 141 |
 
+To get the number for your own element, paste its readings alone, one per line. The page gives the average and how many more to take. Six readings of 45, 47, 44, 46, 95, 45 need 216 more: check the 95 first, it may be a stop.
+
 Halve the allowed error and you need about four times as many.
 
 ## To find the bottleneck

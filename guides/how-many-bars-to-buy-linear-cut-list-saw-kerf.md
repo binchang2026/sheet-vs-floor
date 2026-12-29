@@ -57,6 +57,16 @@ Same schedule, no kerf. Least length you have to buy:
 
 The pieces themselves add up to 333.8 m. Adding 6 m bars as a third choice does not get below 339 m. A second solver gave the same five totals. Shorter bars mean more bars to handle, and the price per metre may differ by length, so compare that too. To run your own list, type all the lengths in the stock box: `6 m or 9 m or 12 m`.
 
+## The textbook example: 13 widths from 5600 mm rolls
+
+This is the cutting stock problem shown on [Wikipedia](https://en.wikipedia.org/wiki/Cutting_stock_problem): 219 pieces in 13 widths, no kerf. Paste the two columns, type 5600 as the stock and 0 as the saw cut.
+
+| Way of cutting | Rolls of 5600 mm |
+|---|---:|
+| In the order of the list | 93 |
+| The calculator's plan | **73** |
+| Lowest possible | 73 |
+
 ## What people get wrong
 
 - **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
