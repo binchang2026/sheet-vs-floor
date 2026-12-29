@@ -2,7 +2,7 @@
 
 A customer asks when a new order can ship. At the end of the queue the answer is 17 February. With the same machine and the same orders, it can also be 25 January, with nobody late.
 
-**[Paste your queue and see the earliest date](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html)**. Free, nothing is uploaded.
+**[Paste your queue and see the earliest date](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html)**. Free, nothing is uploaded. Paste an ERP export as it is: with headings such as Order, Qty, Min/pc, Setup and Due Date, the hours are worked out for you.
 
 ## Worked example
 
