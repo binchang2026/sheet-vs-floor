@@ -1,0 +1,59 @@
+# Which job order gives the least changeover time? A worked example
+
+The same six jobs on the same machine can cost 211 minutes of changeover or 106. Only the order is different.
+
+**[Paste your own jobs or setup time matrix in the free calculator](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html)**. Injection moulding, printing, coating, food packing and CNC all work the same way.
+
+## The jobs
+
+| Order | Mould | Shade (1 light, 8 dark) |
+|---|---|---:|
+| WO-101 | M12 | 3 |
+| WO-102 | M07 | 1 |
+| WO-103 | M12 | 1 |
+| WO-104 | M30 | 2 |
+| WO-105 | M07 | 5 |
+| WO-106 | M12 | 8 |
+
+Changing the mould takes 35 minutes. Going to a darker colour adds 6 minutes. Going to a lighter one adds 18, because the old colour has to be cleaned out.
+
+## As listed: 211 minutes
+
+| Change | Minutes |
+|---|---:|
+| 101 → 102: mould, lighter | 53 |
+| 102 → 103: mould | 35 |
+| 103 → 104: mould, darker | 41 |
+| 104 → 105: mould, darker | 41 |
+| 105 → 106: mould, darker | 41 |
+| **Total** | **211** |
+
+## In a better order: 106 minutes
+
+| Run | Change | Minutes |
+|---|---|---:|
+| WO-104 | start | 0 |
+| WO-101 | mould, darker | 41 |
+| WO-106 | darker | 6 |
+| WO-103 | lighter | 18 |
+| WO-102 | mould | 35 |
+| WO-105 | darker | 6 |
+| **Total** | | **106** |
+
+All 720 orders were tried. None is shorter.
+
+## Rules of thumb, and where they fail
+
+- **Run all jobs of one mould together.** Three moulds need at least two mould changes. The listed order has five.
+- **Go from light to dark.** Usually right. But here WO-106 (8) runs before WO-103 (1): one 18 minute clean lets the next mould change start from the same shade.
+- **Always take the cheapest next change.** Easy to do by hand, but it depends on where you start. From WO-104 it finds 106 minutes. From WO-106 it ends at 130.
+
+## Before you use it
+
+- It looks at one machine and **not at due dates**. Use it inside one shift or one day, then check which orders would be late.
+- Setup times are often different each way. White to black is quick, black to white is not. A setup time matrix handles that: rows are what just ran, columns are what comes next.
+- SMED makes each change shorter. Sequencing makes fewer long ones. Use both.
+
+Have a real list with due dates or several machines? Open the calculator and use the **Ask** link at the bottom.
+
+[More factory guides](README.md)

@@ -1,0 +1,51 @@
+# How many bars do I need to buy? A linear cut list with the saw kerf counted
+
+You have a cut list for steel tube, angle, rebar, aluminium extrusion or lumber, and stock bars of one length. Two numbers matter before you order: the fewest bars any plan could need, and a plan that reaches it.
+
+**[Paste your own list in the free calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html)**. It reads mm, or feet, inches and fractions such as 7' 6 1/2".
+
+## Worked example
+
+Stock bars of 6000 mm. The saw removes 3 mm per cut.
+
+| Length, mm | Pieces |
+|---:|---:|
+| 2100 | 7 |
+| 1450 | 9 |
+| 890 | 12 |
+| 620 | 5 |
+
+**Step 1: the lowest number possible.** Add up the pieces: 41,530 mm. Add 33 cuts of 3 mm: 41,629 mm. Divide by 6000: 6.94. So 6 bars can never be enough, and 7 is the best anyone can do.
+
+**Step 2: cut in the order of the list.** Take the pieces from top to bottom and put each one on the first bar with room for it. This list then needs **8 bars**. If you never go back to an earlier bar, it is 9.
+
+**Step 3: mix long and short pieces.** This plan needs **7 bars**, so it cannot be beaten:
+
+| Bars | Cut from each bar, mm | Left over, mm |
+|---:|---|---:|
+| 3 | 2100, 2100, 890, 890 | 8 |
+| 1 | 2100, 1450, 890, 890, 620 | 35 |
+| 1 | 1450, 890, 890, 890, 620, 620, 620 | 0 (2 mm trimmed) |
+| 1 | 1450, 1450, 1450, 890, 620 | 125 |
+| 1 | 1450, 1450, 1450, 1450 | 188 |
+
+One bar in eight is saved, on a list of only 33 pieces.
+
+## What people get wrong
+
+- **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
+- **Forgetting the end the clamp holds.** Shorten the stock length by that much before you plan.
+- **Mixing sizes in one list.** Plan each size of tube or bar on its own.
+- **Ignoring the rack.** Leftovers from the last job should be used first.
+
+## Questions
+
+**Can Excel do this?** A sheet can do step 1. Step 3 is a cutting stock problem: Excel needs the Solver add-in and a list of cutting patterns. The calculator above does it in the browser.
+
+**Can I buy two or three stock lengths?** Yes, up to four. Type 6000 5500 4000 and it says how many of each to buy.
+
+**Is my list uploaded?** No.
+
+Have a real list that will not fit? Open the calculator and use the **Ask** link at the bottom.
+
+[More factory guides](README.md) · [中文：鋼筋、鋁擠型怎麼切最省料](切料計算-鋼筋鋁擠型怎麼切最省料.md)

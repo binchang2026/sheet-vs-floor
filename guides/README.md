@@ -1,0 +1,10 @@
+# Factory guides with worked examples
+
+Each guide shows one real shop-floor question, solved by hand, with a free calculator for your own numbers.
+
+- [How many bars do I need to buy? Linear cut list with the saw kerf](how-many-bars-to-buy-linear-cut-list-saw-kerf.md)
+- [Which job order gives the least changeover time?](changeover-sequence-from-setup-time-matrix-example.md)
+- [How many stopwatch readings does a time study need?](how-many-stopwatch-readings-for-a-time-study.md)
+- [鋼筋、鋁擠型怎麼切最省料？](切料計算-鋼筋鋁擠型怎麼切最省料.md)
+
+All calculators: https://binchang2026.github.io/sheet-vs-floor/ · Made by Bin Chang, about ten years in industrial engineering, quality and production.
