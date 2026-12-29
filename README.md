@@ -1,6 +1,8 @@
-# Sheet vs Floor: free factory calculators
+# Free factory calculators: cut list, changeover order, delivery date, time study, safety stock, DXF nesting
 
-What the sheet plans. What the floor does.
+工廠計算：切料排料、換線順序、交期、碼表時間研究、安全庫存、DXF 排版。免費，中英文，不用登入。
+
+**Sheet vs Floor**: what the sheet plans, and what the floor does. Paste your list from Excel, get the answer in the browser.
 
 **[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
 
