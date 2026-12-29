@@ -104,6 +104,18 @@ The quantity and the length are found by their headings and the angle columns ar
 
 **My list has lengths only, no quantities.** Paste the column as it is. Each length counts as one piece.
 
+**Can I paste the list the way I would write it in a message?** Yes. This one was asked on [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/9619122):
+
+```
+Stock length: 6500mm
+Cut sizes:    2100mm x 25
+              1800mm x 14
+              1200mm x 24
+              2400mm x 12
+```
+
+The stock length goes into its own box. With a 3 mm saw cut it takes **22 bars**, and no plan can need fewer. Cut in the order of the list it takes 24. "Kerf: 1/8"" and several pieces on one line, such as "2100mm 7 pcs, 1450mm 9 pcs", are read too.
+
 **Is my list uploaded?** No.
 
 Have a real list that will not fit? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh)**. Free, no account.
