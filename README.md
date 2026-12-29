@@ -53,6 +53,6 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). T
 
 The models are simple on purpose. Each guide page lists its limits. Check with your own data before you change a line.
 
-The site counts visits per day. It does not record who you are, and your files and numbers stay in your browser.
+The site counts visits per day, the kind of place they came from (search, GitHub, an AI assistant, another site), and whether a calculator or the message window was used. It does not record who you are, and your files and numbers stay in your browser.
 
 Found a wrong number? Open an issue with the inputs you used. Issues are public, so leave out customer names.
