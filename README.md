@@ -27,7 +27,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
 | [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
 
-Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. Copy the whole sheet if you like: a title above, a “To” row over a changeover matrix, a number column and notes below are skipped, and changeover times in hours become minutes. Weekly or monthly usage pasted as daily is pointed out. The cut list takes 3500 x 10 or 10 x 3500, and messages like “7 @ 2100, 9 @ 1450”; the delivery date page takes “A101 12h due Jan 8”. LINE 上的單直接貼：「2100*7、1450*9」「長2100 要7支」「A101 12小時 1/8交」「白換黑 15分」都讀得懂。 Job lists, stopwatch tables and demand history can keep the column order of your ERP export: the headings are used. 有抬頭的表，欄位順序不拘。 A line that can mean two things is named, never guessed.
+Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. Copy the whole sheet if you like: a title above, a “To” row over a changeover matrix, a number column and notes below are skipped, and changeover times in hours become minutes. Safety stock takes daily, weekly or monthly usage: paste the column, or type 700/wk and 50/wk. The cut list takes 3500 x 10 or 10 x 3500, and messages like “7 @ 2100, 9 @ 1450”; the delivery date page takes “A101 12h due Jan 8”. LINE 上的單直接貼：「2100*7、1450*9」「長2100 要7支」「A101 12小時 1/8交」「白換黑 15分」都讀得懂。 Job lists, stopwatch tables and demand history can keep the column order of your ERP export: the headings are used. 有抬頭的表，欄位順序不拘。 A line that can mean two things is named, never guessed.
 
 ## 中文
 
@@ -43,6 +43,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). T
 - Changeover order: 60 random cases match brute force.
 - Mould cooling: matches Covestro's worked examples (18 s and 24 s) and a step-by-step heat calculation.
 - Safety stock: “add the counting gap to the lead time” was simulated on 972 settings. It came within 1 point of the target, or above it, in 960. The other 12 all had a daily swing as large as the average; the worst fell 3.5 points short.
+- Safety stock, textbook example: bird feeders, 18 a week, swing 5, lead time 2 weeks, reviewed every 4 weeks, 90% ([course slides](https://zamnolence.github.io/scmo_book/2025/08_Stochastic_InventoryModel.pdf), example 6). Same answer: order up to 124, safety stock 16.
 - Job sequencing: on 600 random lists every order was tried by a second program. 0 differences.
 - Slowest station: on 2,400 made-up 12-station lines with known answers, “95% sure” was said 550 times and was right (slowest, or within 5% of it) 542 times. The t values match SciPy.
 - Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
