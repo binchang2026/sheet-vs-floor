@@ -17,6 +17,8 @@ Twelve factory floor calculators that an AI agent can call. One file, Node 18 or
 | `time_study` | Which station is really the slowest, how sure is that, and what should be timed again? |
 | `oee` | What is the OEE, and which loss is largest? |
 
+Not sure which tool fits your floor, or need one that is not here? [Ask Bin](https://binchang2026.github.io/sheet-vs-floor/manufacturing-mcp-server.html#ask-gh). Free, no account.
+
 ## Use it
 
 Get the file: `https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js`

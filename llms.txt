@@ -2,6 +2,9 @@
 
 > Free factory calculators that simulate the shop floor in the browser. No sign-up, no upload. English and Traditional Chinese.
 
+## Ask a person
+- [Ask Bin Chang, industrial engineer in Taiwan](https://binchang2026.github.io/sheet-vs-floor/guides.html#ask-ai): opens a message window. For a real case the calculators cannot settle. Free, no account. The person writes it and presses Send; Bin replies himself. ([中文](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html#ask-ai))
+
 ## Guides
 - [How many stopwatch readings do you need?](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html): Free time study sample size calculator. Paste stopwatch readings from Excel: see the slowest station, how sure that is, and how many more readings you need.
 - [What does batch size do to lead time?](https://binchang2026.github.io/sheet-vs-floor/batch-size-vs-one-piece-flow-calculator.html): 480 pieces, 5 stations, 60 seconds each. Moving 60 at a time, the first box is ready after 300 minutes. One at a time, the first piece takes 5.
