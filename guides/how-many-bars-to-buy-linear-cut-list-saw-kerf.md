@@ -67,6 +67,17 @@ This is the cutting stock problem shown on [Wikipedia](https://en.wikipedia.org/
 | The calculator's plan | **73** |
 | Lowest possible | 73 |
 
+## A published rebar cutting list: 1,184 bars of DB16
+
+[This engineering paper](https://ph02.tci-thaijo.org/index.php/eit-researchjournal/article/download/260829/173450/1013612) prints a cutting list of ten lengths from 12.000 m down to 1.500 m, 8,018.1 m in all. Pasted with its headings, no kerf:
+
+| Stock bought | In the paper | The calculator | Lowest possible |
+|---|---:|---:|---:|
+| 12 m only | 720 bars, 7.2% scrap | 720 bars, 7.2% | 720 bars |
+| 12 m and 10 m | 8,254 m, 2.9% scrap | **8,082 m, 0.8%** (416 x 12 m, 309 x 10 m) | 8,080 m |
+
+A second program worked out the last column. The paper may have had site rules that are not in its table, so read the gap as what is worth checking on your own list, not as a mistake in the paper.
+
 ## What people get wrong
 
 - **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
