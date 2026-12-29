@@ -49,7 +49,14 @@ An AI agent was also asked seven of these questions without the pack, writing it
 
 `proven_best: true` means no better answer exists for the numbers you gave. `false` means a good search, not a proof.
 
-All tests use made-up problems. Compare with your own floor before you rely on a number.
+Published examples with printed answers, run through the tools on 30 December 2026:
+
+- `oee`: the worked example on [oee.com](https://www.oee.com/calculating-oee/) (420 planned minutes, 47 down, 1.0 second ideal, 19,271 made, 423 rejected). Printed 74.79%, tool 74.8%.
+- `line_balance`: the six-task call centre example from [East Carolina University](https://myweb.ecu.edu/krosj/LineBalancingOMGT6213Ex1.pdf). Printed 3 stations, 87.5%; same here, same tasks in each station.
+- `takt_and_people`: the work cell example in this [open operations textbook](https://ecampusontario.pressbooks.pub/opsmgmt/?p=1689). Printed takt 5 minutes, 3.8, so 4 people; same here.
+- `line_balance`, one that does not match: the ten-task example in the same book prints 5 stations. With the order of tasks in its own table (D after B) the tool says 6, and a second program that tries every order also says 6. If D only waits for A, both say 5, with the printed 90.7%. The table and the drawing in the book seem to disagree.
+
+The other tests use made-up problems. Compare with your own floor before you rely on a number.
 
 Calculators for people: https://binchang2026.github.io/sheet-vs-floor/
 
