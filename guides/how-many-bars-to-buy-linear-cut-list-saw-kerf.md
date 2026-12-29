@@ -116,6 +116,8 @@ Cut sizes:    2100mm x 25
 
 The stock length goes into its own box. With a 3 mm saw cut it takes **22 bars**, and no plan can need fewer. Cut in the order of the list it takes 24. "Kerf: 1/8"" and several pieces on one line, such as "2100mm 7 pcs, 1450mm 9 pcs", are read too.
 
+**My list is lumber: 2x4 83" x 7.** Paste it like that, or as 7 - 2x4 x 83". The size is taken off when every line has the same one. Two sizes in one list cannot share a board, so plan them one at a time.
+
 **Is my list uploaded?** No.
 
 Have a real list that will not fit? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh)**. Free, no account.
