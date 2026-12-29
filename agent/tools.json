@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.4.1",
+ "version": "1.4.2",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -752,7 +752,7 @@
      },
      "days_off": {
       "type": "array",
-      "description": "Holidays",
+      "description": "Public holidays and shutdown days. If left out, every weekday counts as a working day and the date comes out too early around long holidays, so ask or look them up first",
       "items": {
        "type": "string",
        "description": "A day off",
@@ -1095,7 +1095,7 @@
      },
      "days_off_for_all": {
       "type": "array",
-      "description": "Holidays",
+      "description": "Public holidays and shutdown days. If left out, people are scheduled on them",
       "items": {
        "type": "string",
        "description": "A day nobody works",
@@ -1657,7 +1657,7 @@
    "name": "bar_cutting",
    "title": "Cut bars from stock lengths",
    "description": "Fewest stock bars, tubes or rolls to cut a list of lengths, with the saw cut included. Uses leftovers first and can mix up to four stock lengths, then it buys the least total length. Returns what to buy, the cutting patterns and a lower limit that shows whether it can be beaten. Use it for lengths only, not for sheets or plates.",
-   "limits": "Up to four stock lengths and 600 pieces. With several lengths it is a search, so proven_best is false, and one_length_only shows the best plan with a single length. stock_length is 0 in a pattern cut from a leftover. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
+   "limits": "Up to four stock lengths and 2000 pieces. With several lengths the aim is the least total length bought (often more, shorter bars), proven_best true means no plan buys less length, and cannot_be_fewer_than still counts bars. one_length_only shows the best plan with a single length. stock_length is 0 in a pattern cut from a leftover. Lengths are rounded to 1/1000 of your unit. Clamping length is not taken off: shorten stock_length by it. from_leftover is 0 for a new bar, otherwise the length of the leftover. bars_first_fit_decreasing ignores leftovers.",
    "human_page": "https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html",
    "inputSchema": {
     "type": "object",
@@ -1702,7 +1702,7 @@
          "type": "integer",
          "description": "How many",
          "minimum": 1,
-         "maximum": 600
+         "maximum": 2000
         }
        },
        "required": [

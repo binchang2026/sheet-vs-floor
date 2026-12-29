@@ -42,6 +42,28 @@ Changing the mould takes 35 minutes. Going to a darker colour adds 6 minutes. Go
 
 All 720 orders were tried. None is shorter.
 
+## The same with a setup time matrix (from / to)
+
+Many shops keep the times in a table: rows are what just ran, columns are what comes next. Example, in hours:
+
+| From \ To | White | Yellow | Red | Blue | Black |
+|---|---:|---:|---:|---:|---:|
+| White | - | 0.25 | 0.25 | 0.25 | 0.25 |
+| Yellow | 0.75 | - | 0.25 | 0.5 | 0.25 |
+| Red | 1.5 | 1 | - | 0.75 | 0.25 |
+| Blue | 1.5 | 1.25 | 0.75 | - | 0.25 |
+| Black | 2 | 1.75 | 1.25 | 1.25 | - |
+
+| Situation | Best order | Changeover |
+|---|---|---:|
+| Free to start anywhere | White, Yellow, Red, Blue, Black | 1.5 h |
+| Red is on the machine now | Red, Yellow, White, Blue, Black | 2.25 h |
+| As the orders came in | Red, White, Black, Yellow, Blue | 4 h |
+
+With Red on the machine, going straight to White costs 1.5 hours. Through Yellow it is 1 + 0.75 = 1.75 hours, but Yellow is then done too. Every possible order was tried for both cases.
+
+Copy the table from Excel with its title and headings and paste it. Write "hours" in the title or the corner, and the calculator turns the times into minutes.
+
 ## Rules of thumb, and where they fail
 
 - **Run all jobs of one mould together.** Three moulds need at least two mould changes. The listed order has five.
