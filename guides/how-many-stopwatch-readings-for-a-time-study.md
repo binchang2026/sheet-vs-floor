@@ -34,6 +34,7 @@ Sew looks slowest. Before you spend money on it, time only **Sew and Press**, up
 - **Writing down only the average.** Without the single readings nobody can say how sure it is.
 - **Taking all readings in one run.** Ten cycles in a row look alike and make you too sure. Spread them over the shift.
 - **Timing every station equally.** Time the two or three that could be the bottleneck.
+- **Averaging a watch that was never reset.** In continuous timing each reading is the total so far, so every time is a reading minus the one before it. Cut 41, sew 96, pack 127, cut 179 means 41, 55, 31 and 52 seconds. Paste the raw readings: the calculator sees that they keep rising and subtracts. If one is missing it says so.
 - **Forgetting stops.** A stopwatch does not see breakdowns, rework or a slow day.
 
 ## How it was checked
