@@ -1,8 +1,8 @@
-# Free factory calculators: cut list, changeover order, delivery date, time study, safety stock, DXF nesting
+# Free factory calculators: linear cut list optimizer (saw kerf), changeover order, delivery date, time study, safety stock, DXF nesting
 
-工廠計算：切料排料、換線順序、交期、碼表時間研究、安全庫存、DXF 排版。免費，中英文，不用登入。
+工廠計算：切料、裁切排料（鋼筋、角鐵、鋁擠型）、換線換模順序、報交期、碼表時間研究、安全庫存、DXF 排版。免費，中英文，不用登入。
 
-**Sheet vs Floor**: what the sheet plans, and what the floor does. Paste your list from Excel, get the answer in the browser.
+**Sheet vs Floor**: what the sheet plans, and what the floor does. Paste your list from Excel or from a chat message, get the answer in the browser.
 
 **[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
 
@@ -27,7 +27,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
 | [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
 
-Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. The cut list takes 3500 x 10 or 10 x 3500. Job lists, stopwatch tables and demand history can keep the column order of your ERP export: the headings are used. 有抬頭的表，欄位順序不拘。 A line that can mean two things is named, never guessed.
+Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. The cut list takes 3500 x 10 or 10 x 3500, and messages like “7 @ 2100, 9 @ 1450”; the delivery date page takes “A101 12h due Jan 8”. LINE 上的單直接貼：「2100*7、1450*9」「長2100 要7支」「A101 12小時 1/8交」「白換黑 15分」都讀得懂。 Job lists, stopwatch tables and demand history can keep the column order of your ERP export: the headings are used. 有抬頭的表，欄位順序不拘。 A line that can mean two things is named, never guessed.
 
 ## 中文
 
