@@ -36,12 +36,14 @@ Sew looks slowest. Before you spend money on it, time only **Sew and Press**, up
 - **Writing down only the average.** Without the single readings nobody can say how sure it is.
 - **Taking all readings in one run.** Ten cycles in a row look alike and make you too sure. Spread them over the shift.
 - **Timing every station equally.** Time the two or three that could be the bottleneck.
-- **Averaging a watch that was never reset.** In continuous timing each reading is the total so far, so every time is a reading minus the one before it. Cut 41, sew 96, pack 127, cut 179 means 41, 55, 31 and 52 seconds. Paste the raw readings: the calculator sees that they keep rising and subtracts. If one is missing it says so.
+- **Averaging a watch that was never reset.** In continuous timing each reading is the total so far, so every time is a reading minus the one before it. Cut 41, sew 96, pack 127, cut 179 means 41, 55, 31 and 52 seconds. Paste the raw readings: the calculator sees that they keep rising and subtracts. If one is missing it says so. If the watch was already running when you began, it leaves out the first reading and tells you.
 - **Forgetting stops.** A stopwatch does not see breakdowns, rework or a slow day.
 
 ## How it was checked
 
 On 2,400 made-up lines of 12 stations with known answers, the calculator said “95% sure” 550 times and was right 542 times.
+
+Two textbook tables, from [these work measurement notes](https://staff.emu.edu.tr:443/adhammackieh/Documents/courses/ieng301-mane301/Lecture-Notes/Lecture%20Notes-set-6.pdf), were pasted as printed. The gear case table (7 elements, 10 cycles, a missing reading and a rating column) gives the same averages. The hex nut table comes from a watch that already stood at 3.15 minutes: the calculator subtracts reading by reading and says that it left out the first one.
 
 Have real readings and are not sure what to fix first? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html#ask-gh)**. Free, no account.
 
