@@ -78,6 +78,17 @@ This is the cutting stock problem shown on [Wikipedia](https://en.wikipedia.org/
 
 A second program worked out the last column. The paper may have had site rules that are not in its table, so read the gap as what is worth checking on your own list, not as a mistake in the paper.
 
+## From a SolidWorks weldment cut list or an Inventor parts list
+
+Copy the table to Excel, then paste it as it is:
+
+| ITEM NO. | QTY. | DESCRIPTION | LENGTH | ANGLE1 | ANGLE2 |
+|---:|---:|---|---:|---:|---:|
+| 1 | 4 | TUBE 40 X 40 | 850 | 45° | 45° |
+| 2 | 2 | TUBE 40 X 40 | 1200 | 0° | 45° |
+
+The quantity and the length are found by their headings and the angle columns are left out. Lengths are taken as the longest side, so mitred ends are not nested into each other. An Inventor list with "850.000 mm" under G_L works too. The layouts here were typed from the usual templates: if yours is not read, [send Bin the heading row](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh).
+
 ## What people get wrong
 
 - **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
