@@ -1,0 +1,46 @@
+# How to quote a delivery date when the shop is busy
+
+A customer asks when a new order can ship. At the end of the queue the answer is 17 February. With the same machine and the same orders, it can also be 25 January, with nobody late.
+
+**[Paste your queue and see the earliest date](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html)**. Free, nothing is uploaded.
+
+## Worked example
+
+One machine runs 8 hours a day and really works 80% of that time, so 6.4 hours a day. Start on Monday 18 January 2027. No weekends. The shop is closed 4 to 10 February.
+
+| Waiting order | Hours | Promised |
+|---|---:|---|
+| A101 | 16 | 22 Jan |
+| A102 | 22 | 29 Jan |
+| A103 | 18 | 19 Feb |
+| A104 | 20 | 3 Feb |
+| A105 | 14 | no date |
+
+The new order needs 20 hours.
+
+| Where you put it | New order done | Who becomes late |
+|---|---|---|
+| Last in the queue | 17 Feb | nobody |
+| As early as possible, other orders stay in sequence | 12 Feb | nobody |
+| **Other orders may move too** | **25 Jan** | **nobody** |
+| First | 21 Jan | A101 and A104 |
+
+The third row runs A101, new order, A102, A104, A103, A105. A103 is due late and A105 has no date, so they can give up their place.
+
+## Steps
+
+1. **Use real hours.** Eight hours of staff is not eight hours of work.
+2. **Take out holidays first.** Otherwise every date after the holiday is too early.
+3. **Move back the orders that are due last, or have no date.**
+4. **Check every promised date again.**
+5. **Call the customer of the order with no date** before you move it.
+
+## Limits
+
+- One machine or one line. If the order needs several steps, start with the busiest one.
+- Material has to be there.
+- 25 January is the day the work is done if all goes to plan. Add a few days if the machine stops often.
+
+Have a real queue, or several machines? Open the calculator and use the **Ask** link at the bottom.
+
+[More factory guides](README.md) · [中文：過年前交得出來嗎](過年前交得出來嗎-怎麼跟客人報交期.md)

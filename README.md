@@ -4,7 +4,7 @@ What the sheet plans. What the floor does.
 
 **[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
 
-**Worked examples to read:** [how many bars to buy](guides/how-many-bars-to-buy-linear-cut-list-saw-kerf.md) · [job order with the least changeover](guides/changeover-sequence-from-setup-time-matrix-example.md) · [how many stopwatch readings](guides/how-many-stopwatch-readings-for-a-time-study.md) · [鋼筋、鋁擠型怎麼切最省料](guides/切料計算-鋼筋鋁擠型怎麼切最省料.md)
+**Worked examples to read:** [how many bars to buy](guides/how-many-bars-to-buy-linear-cut-list-saw-kerf.md) · [job order with the least changeover](guides/changeover-sequence-from-setup-time-matrix-example.md) · [how many stopwatch readings](guides/how-many-stopwatch-readings-for-a-time-study.md) · [鋼筋、鋁擠型怎麼切最省料](guides/切料計算-鋼筋鋁擠型怎麼切最省料.md) · [how to quote a delivery date](guides/how-to-quote-a-delivery-date-when-the-shop-is-busy.md) · [過年前交得出來嗎](guides/過年前交得出來嗎-怎麼跟客人報交期.md)
 
 Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面右邊、有箭頭的那一句。
 
