@@ -64,6 +64,18 @@ With Red on the machine, going straight to White costs 1.5 hours. Through Yellow
 
 Copy the table from Excel with its title and headings and paste it. Write "hours" in the title or the corner, and the calculator turns the times into minutes.
 
+## No table yet? Use your changeover log
+
+Most shops have a log, not a matrix. Paste it as it is: one column such as "White - Black" or "White to Black", one with the minutes. A date column can stay.
+
+| Date | From - To | Duration (min) |
+|---|---|---:|
+| 2 Dec | White - Red | 20 |
+| 3 Dec | Red - White | 90 |
+| 5 Dec | White - Red | 26 |
+
+A change timed several times is averaged. A change that was never timed is named, so you know which one to time next.
+
 ## Rules of thumb, and where they fail
 
 - **Run all jobs of one mould together.** Three moulds need at least two mould changes. The listed order has five.
