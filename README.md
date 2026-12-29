@@ -27,7 +27,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
 | [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
 
-Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. A line that can mean two things is named, never guessed.
+Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. The cut list takes 3500 x 10 or 10 x 3500. A line that can mean two things is named, never guessed.
 
 ## 中文
 

@@ -2,7 +2,7 @@
 
 You have a cut list for steel tube, angle, rebar, aluminium extrusion or lumber, and stock bars of one length. Two numbers matter before you order: the fewest bars any plan could need, and a plan that reaches it.
 
-**[Paste your own list in the free calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html)**. It reads mm, or feet, inches and fractions such as 7' 6 1/2".
+**[Paste your own list in the free calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html)**. It reads mm, or feet, inches and fractions such as 7' 6 1/2". Length first or quantity first both work: 3500 x 10, 10 x 3500, 10 pcs @ 3500. If a line could mean two things, it asks.
 
 ## Worked example
 
