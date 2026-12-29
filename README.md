@@ -50,7 +50,7 @@ The same calculators as one file an agent can call: [agent/](agent/README.md). T
 - Pasted lists: 20,000 random order lists in mixed formats, 0 read wrong.
 - Cut list, one stock length: on 400 random lists of 2 to 12 lengths every plan used the lowest number of bars possible. A separate program worked out that number again. 0 differences.
 - Textbook cutting stock problem: the 13-width example on [Wikipedia](https://en.wikipedia.org/wiki/Cutting_stock_problem) (5600 mm rolls, 219 pieces, best possible 73). Pasted as it stands, the page gives 73 and says it is proven.
-- Job sequencing, textbook table: the five-job example in the [University of Kentucky notes](https://www.uky.edu/~dsianita/300/schedule.html) gives the same total lateness for first come first served (69), SPT (78) and EDD (42).
+- Job sequencing, textbook table: the five-job example in the [University of Kentucky notes](https://www.uky.edu/~dsianita/300/schedule.html) gives the same total lateness for first come first served (69), SPT (78) and EDD (42). The four-job example in [these machine scheduling notes](https://www.dcc.fc.up.pt/~jpp/mad/machine_scheduling.pdf) also matches: 16 days late in all as listed, 12 at best. Tables with the jobs across the top can be pasted as they are.
 - Mixed stock lengths: on 240 random lists of 2 to 12 lengths, 223 plans were proven to buy the least length. A separate program worked out the lowest total again: 0 differences. In 1 of the other 17 it found a shorter plan, by 0.1%.
 - Bolt torque: stress areas and proof loads match ISO 898-1 tables.
 - Material per pair: saved layouts were re-measured with a separate geometry library. No overlaps.
