@@ -46,6 +46,6 @@ One bar in eight is saved, on a list of only 33 pieces.
 
 **Is my list uploaded?** No.
 
-Have a real list that will not fit? Open the calculator and use the **Ask** link at the bottom.
+Have a real list that will not fit? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh)**. Free, no account.
 
 [More factory guides](README.md) · [中文：鋼筋、鋁擠型怎麼切最省料](切料計算-鋼筋鋁擠型怎麼切最省料.md)

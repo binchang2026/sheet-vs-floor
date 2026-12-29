@@ -6,7 +6,7 @@ What the sheet plans. What the floor does.
 
 **Worked examples to read:** [how many bars to buy](guides/how-many-bars-to-buy-linear-cut-list-saw-kerf.md) · [job order with the least changeover](guides/changeover-sequence-from-setup-time-matrix-example.md) · [how many stopwatch readings](guides/how-many-stopwatch-readings-for-a-time-study.md) · [鋼筋、鋁擠型怎麼切最省料](guides/切料計算-鋼筋鋁擠型怎麼切最省料.md) · [how to quote a delivery date](guides/how-to-quote-a-delivery-date-when-the-shop-is-busy.md) · [過年前交得出來嗎](guides/過年前交得出來嗎-怎麼跟客人報交期.md)
 
-Got a real case, like a queue of orders or a cutting list? Open any page and use the **Ask** link at the bottom: paste it, say what you want to know and how to reach you. 中文頁按最下面右邊、有箭頭的那一句。
+Got a real case, like a queue of orders or a cutting list? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/guides.html#ask-gh)**: paste it, say what you want to know and how to reach you. Free, no account. Bin Chang, in Taiwan. 有真的單子算不出來？**[留話給 Bin](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html#ask-gh)**。
 
 Free factory calculators that simulate the shop floor in the browser. Type or paste your own numbers on each calculator page and the answer changes at once. No sign-up, no upload, no library. English and Traditional Chinese.
 
@@ -52,4 +52,4 @@ The models are simple on purpose. Each guide page lists its limits. Check with y
 
 The site counts visits per day. It does not record who you are, and your files and numbers stay in your browser.
 
-Found a wrong number? Open an issue with the inputs you used.
+Found a wrong number? Open an issue with the inputs you used. Issues are public, so leave out customer names.

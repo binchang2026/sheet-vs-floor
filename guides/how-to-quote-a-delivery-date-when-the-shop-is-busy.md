@@ -41,6 +41,6 @@ The third row runs A101, new order, A102, A104, A103, A105. A103 is due late and
 - Material has to be there.
 - 25 January is the day the work is done if all goes to plan. Add a few days if the machine stops often.
 
-Have a real queue, or several machines? Open the calculator and use the **Ask** link at the bottom.
+Have a real queue, or several machines? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html#ask-gh)**. Free, no account.
 
 [More factory guides](README.md) · [中文：過年前交得出來嗎](過年前交得出來嗎-怎麼跟客人報交期.md)

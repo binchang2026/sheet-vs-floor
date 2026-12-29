@@ -40,6 +40,6 @@ Sew looks slowest. Before you spend money on it, time only **Sew and Press**, up
 
 On 2,400 made-up lines of 12 stations with known answers, the calculator said “95% sure” 550 times and was right 542 times.
 
-Have real readings and are not sure what to fix first? Open the calculator and use the **Ask** link at the bottom.
+Have real readings and are not sure what to fix first? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html#ask-gh)**. Free, no account.
 
 [More factory guides](README.md)

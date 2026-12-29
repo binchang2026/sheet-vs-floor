@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Ask Bin about your own numbers (private)"
+    url: "https://binchang2026.github.io/sheet-vs-floor/guides.html#ask-gh"
+    about: "Paste your orders, cut list or readings and say how to reach you. Free, no account, not public."
+  - name: "留話給 Bin（不公開）"
+    url: "https://binchang2026.github.io/sheet-vs-floor/zh/guides.html#ask-gh"
+    about: "貼上你的單子、切料清單或碼表數字，寫怎麼聯絡你。免費。"
