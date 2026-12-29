@@ -31,6 +31,19 @@ Stock bars of 6000 mm. The saw removes 3 mm per cut.
 
 One bar in eight is saved, on a list of only 33 pieces.
 
+## How many 12 m bars from a bar bending schedule
+
+A rebar schedule already has the two columns you need: **Total No.** and **Length of each bar**. Copy the rows from Excel with the headings, one bar size at a time, and paste them. Shape codes and the A, B, C sizes are skipped. The length on the schedule is taken as the cut length.
+
+| Bar mark | Size | Total no. | Length of each bar, mm |
+|---|---|---:|---:|
+| 01 | H12 | 24 | 3600 |
+| 02 | H12 | 40 | 2900 |
+| 03 | H12 | 60 | 1500 |
+| 04 | H12 | 36 | 1150 |
+
+Cut each mark from its own 12 m bars and you need 8 + 10 + 8 + 4 = **30 bars**. Mix the marks and **29** is enough. No plan can do it with 28 (checked with a second solver). Bars cut on a shear lose no kerf, so the saw cut is 0 here.
+
 ## What people get wrong
 
 - **Leaving out the kerf.** The third plan row uses 5980 mm of pieces. Six cuts between them take 18 mm, and the last piece is trimmed by 2 mm. With a 5 mm blade it no longer fits.
