@@ -47,7 +47,7 @@ The last column was simulated twice, by two programs written separately. They pu
 
 ## Getting the numbers out of Shopify
 
-- Use a sales report by **day** and **product**, with **Net items sold** or **Quantity ordered**. 30 to 90 days is enough. An orders export with Lineitem name and Lineitem quantity works too.
+- Use a sales report by **day** and **product**, with **Net items sold** or **Quantity ordered**. 30 to 90 days is enough. The orders export works too, all columns as they are: lines of one order are kept together, and cancelled, voided and refunded orders are left out and counted.
 - **Net sales** is money, not pieces. Do not average that column.
 - A day with no sale often has no line at all. Then the average comes out too high. With many products in one report, the calculator fills those days with 0. With one product, it tells you how many days are missing.
 - Zeros for 5 days or more in a row on something that normally sells are marked "may have sold out", with a second reorder point that leaves those days out.
