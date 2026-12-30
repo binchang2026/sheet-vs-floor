@@ -8,6 +8,7 @@ Each guide shows one real shop-floor question, solved by hand, with a free calcu
 - [How to calculate reorder points without an app (Shopify CSV or Excel)](how-to-calculate-reorder-points-without-an-app-shopify-csv-excel.md)
 - [How to quote a delivery date when the shop is busy](how-to-quote-a-delivery-date-when-the-shop-is-busy.md)
 - [過年前交得出來嗎？怎麼跟客人報交期](過年前交得出來嗎-怎麼跟客人報交期.md)
+- [補貨點怎麼算？剩幾個就要再訂（蝦皮、Shopify 訂單檔）](補貨點怎麼算-蝦皮Shopify訂單檔-剩幾個要再訂.md)
 - [鋼筋、鋁擠型怎麼切最省料？](切料計算-鋼筋鋁擠型怎麼切最省料.md)
 
 All calculators: https://binchang2026.github.io/sheet-vs-floor/ · Made by Bin Chang, about ten years in industrial engineering, quality and production.
