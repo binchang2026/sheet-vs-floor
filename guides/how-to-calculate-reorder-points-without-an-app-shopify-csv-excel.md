@@ -1,4 +1,4 @@
-# How to calculate reorder points without an app (Shopify CSV or Excel)
+# How to calculate reorder points without an app (Shopify, Etsy, Amazon CSV or Excel)
 
 Stocky is gone and you want to know one thing: at how many left should I order again? Here is one product worked out by hand. The same sales give a reorder point of **72** or **123**. With 72, about 9 orders in 10 arrive after you have run out.
 
@@ -62,6 +62,18 @@ If you place an order every week anyway, min and par level are the same number: 
 - A day with no sale often has no line at all. Then the average comes out too high. With many products in one report, the calculator fills those days with 0. With one product, it tells you how many days are missing.
 - Zeros for 5 days or more in a row on something that normally sells are marked "may have sold out", with a second reorder point that leaves those days out.
 
+## Etsy, Amazon, Shopee
+
+Paste the whole order file, all columns as they are.
+
+| Shop | File | What is read |
+|---|---|---|
+| Etsy | Sold order items (CSV) | Sale Date, Item Name, Variations, Quantity. The file does not say which orders were refunded, so take those out yourself |
+| Amazon | All Orders report (tab separated) | purchase-date, product-name, quantity. Cancelled orders are left out |
+| Shopee | Order export | Order Creation Date, Product Name, Variation Name, Quantity. Cancelled orders are left out and returned pieces are taken off |
+
+The column names come from files and programs people have published. The numbers they were tested with are made up. If yours is not read, tell me which column.
+
 ## Where this does not work
 
 - **Slow sellers.** At one sale a week, the formula means little. Look at the most you ever sold in 21 days in a row instead. The calculator lists it next to each reorder point.
@@ -72,6 +84,6 @@ If you place an order every week anyway, min and par level are the same number: 
 
 Still running out, or have a report it cannot read? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html#ask-gh)**. Free, no account.
 
-Shopify and Stocky are names of Shopify Inc. This page is not connected to them. The sales above are made up.
+Shopify and Stocky are names of Shopify Inc. Etsy, Amazon and Shopee belong to their owners. This page is not connected to any of them. The sales above are made up.
 
 [More factory guides](README.md)
