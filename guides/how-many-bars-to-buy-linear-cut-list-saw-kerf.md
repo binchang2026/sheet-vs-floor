@@ -44,6 +44,17 @@ A rebar schedule already has the two columns you need: **Total No.** and **Lengt
 
 Cut each mark from its own 12 m bars and you need 8 + 10 + 8 + 4 = **30 bars**. Mix the marks and **29** is enough. No plan can do it with 28 (checked with a second solver). Bars cut on a shear lose no kerf, so the saw cut is 0 here.
 
+## A big rebar order: 835 bars from 12 m stock
+
+A list someone [asked about on Microsoft Tech Community](https://techcommunity.microsoft.com/t5/excel/steel-rebars-cutting-list-optimization-using-excel-formulas-for/m-p/1219516), all 16 mm bar, no saw cut:
+
+```
+L (m)   3     5.6   7     2.4   8     6     10    3.5
+N       100   25    150   70    150   250   70    20
+```
+
+Cut in the listed order it takes 533 bars. Mixed, **508**. A second solver proves nobody can do it with 507. That is 25 bars, or 300 m of steel, on one order. Paste the two rows as they are: lengths across the top are read too.
+
 ## Two tube or angle sizes in one list
 
 A 2x2x1/4 piece and a 3x3x1/4 piece cannot come off the same bar. If they are added together the total looks fine and the order is wrong. Write the size in front of each line and the calculator checks it:
