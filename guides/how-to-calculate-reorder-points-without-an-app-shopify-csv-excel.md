@@ -74,6 +74,8 @@ Paste the whole order file, all columns as they are.
 | WooCommerce | Advanced Order Export plugin | Order Date, Item Name, Quantity (- Refund). Cancelled orders are left out |
 | Shopee | Order export | Order Creation Date, Product Name, Variation Name, Quantity. Cancelled orders are left out and returned pieces are taken off |
 
+On Etsy: Shop Manager → Settings → Options → Download Data → Orders. Pick the order items file, the month and the year. Leave the month empty to get the whole year ([Etsy help](https://help.etsy.com/hc/articles/360000343328)).
+
 The column names come from files and programs people have published. The numbers they were tested with are made up. If yours is not read, tell me which column.
 
 ## Where this does not work
