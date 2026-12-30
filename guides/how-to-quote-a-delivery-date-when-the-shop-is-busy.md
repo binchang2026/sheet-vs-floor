@@ -35,6 +35,19 @@ The third row runs A101, new order, A102, A104, A103, A105. A103 is due late and
 4. **Check every promised date again.**
 5. **Call the customer of the order with no date** before you move it.
 
+## The sheet has pieces per minute, not hours
+
+Packing, printing and stamping lines plan by speed. Paste the quantity and the speed, and the hours are worked out:
+
+| Batch | Qty | Pcs/min | Changeover | Due |
+|---|---|---|---|---|
+| B1 | 60000 | 100 | 01:00 | 1/20 |
+| B2 | 36000 | 60 | 02:00 | 1/22 |
+
+B1 is 60,000 / 100 = 600 minutes, 10 hours, plus 1 hour of changeover: 11. B2 is 10 + 2 = 12. A sheet with two speeds, rated and real, is asked about: keep the real one.
+
+Jobs that are already running count only for what is left: 12 hours at 50% complete is 6. Columns such as % complete, Completed or Remaining qty are read.
+
 ## Limits
 
 - One machine or one line. If the order needs several steps, start with the busiest one.

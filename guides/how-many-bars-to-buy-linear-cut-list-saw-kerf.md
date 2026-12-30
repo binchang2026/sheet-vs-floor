@@ -125,6 +125,16 @@ The quantity and the length are found by their headings and the angle columns ar
 
 **Can I buy two or three stock lengths?** Yes, up to four. Type 6000 5500 4000 and it says how many of each to buy, and whether that is proven to be the least.
 
+**Half the list is cut already. How many bars do I still need?** Keep the column and paste it: Already cut, Remaining, or a status such as Cut and Open. Only the rest is bought. Example, 6000 mm bars and a 3 mm cut:
+
+| Length | Qty | Already cut |
+|---|---|---|
+| 2100 | 28 | 12 |
+| 1450 | 36 | 0 |
+| 900 | 20 | 20 |
+
+The whole list takes 22 bars. What is left takes 15.
+
 **My list has lengths only, no quantities.** Paste the column as it is. Each length counts as one piece.
 
 **Can I paste the list the way I would write it in a message?** Yes. This one was asked on [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/a/9619122):
