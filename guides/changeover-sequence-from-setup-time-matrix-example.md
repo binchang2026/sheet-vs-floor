@@ -62,7 +62,7 @@ Many shops keep the times in a table: rows are what just ran, columns are what c
 
 With Red on the machine, going straight to White costs 1.5 hours. Through Yellow it is 1 + 0.75 = 1.75 hours, but Yellow is then done too. Every possible order was tried for both cases.
 
-Copy the table from Excel with its title and headings and paste it. Write "hours" in the title or the corner, and the calculator turns the times into minutes.
+Copy the table from Excel with its title and headings and paste it. Write "hours" in the title or the corner, and the calculator turns the times into minutes. A list works too: from, to, minutes, one change per line. The headings may also say origin and destination. Times in days are not read, because a day is 8 hours in one shop and 24 in another: write hours.
 
 ## No table yet? Use your changeover log
 
