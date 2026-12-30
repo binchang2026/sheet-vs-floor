@@ -45,6 +45,16 @@ In Excel, with the daily units in B2:B29 and the days to cover in E1:
 
 The last column was simulated twice, by two programs written separately. They put the middle row at 35% and 39%, so read it as "about".
 
+## Min, max and par level
+
+Many shops know these words from Stocky and other inventory apps.
+
+- **Min** is the reorder point: 123 here.
+- **Max**, or **par level**, is the level you fill back up to: min + what sells between two orders. Ordering about every 4 weeks: 5.14 × 28 = 144, so max is 123 + 144 = **267**.
+- **How many to order** = max − what is on the shelf − what is already on the way. With 118 left and nothing coming: 267 − 118 = **149**.
+
+If you place an order every week anyway, min and par level are the same number: fill back up to 123 each time. A low stock alert set at 10 for every product does not do this. It ignores how fast each one sells and how long the supplier takes.
+
 ## Getting the numbers out of Shopify
 
 - Use a sales report by **day** and **product**, with **Net items sold** or **Quantity ordered**. 30 to 90 days is enough. The orders export works too, all columns as they are: lines of one order are kept together, and cancelled, voided and refunded orders are left out and counted.
