@@ -62,7 +62,7 @@ If you place an order every week anyway, min and par level are the same number: 
 - A day with no sale often has no line at all. Then the average comes out too high. With many products in one report, the calculator fills those days with 0. With one product, it tells you how many days are missing.
 - Zeros for 5 days or more in a row on something that normally sells are marked "may have sold out", with a second reorder point that leaves those days out.
 
-## Etsy, Amazon, Shopee
+## Etsy, Amazon, TikTok Shop, WooCommerce, Shopee
 
 Paste the whole order file, all columns as they are.
 
@@ -70,6 +70,8 @@ Paste the whole order file, all columns as they are.
 |---|---|---|
 | Etsy | Sold order items (CSV) | Sale Date, Item Name, Variations, Quantity. The file does not say which orders were refunded, so take those out yourself |
 | Amazon | All Orders report (tab separated) | purchase-date, product-name, quantity. Cancelled orders are left out |
+| TikTok Shop | Order export | Created Time, Product Name, Variation, Quantity. The line that explains the columns is skipped. Cancelled orders are left out and returned pieces are taken off |
+| WooCommerce | Advanced Order Export plugin | Order Date, Item Name, Quantity (- Refund). Cancelled orders are left out |
 | Shopee | Order export | Order Creation Date, Product Name, Variation Name, Quantity. Cancelled orders are left out and returned pieces are taken off |
 
 The column names come from files and programs people have published. The numbers they were tested with are made up. If yours is not read, tell me which column.
@@ -84,6 +86,6 @@ The column names come from files and programs people have published. The numbers
 
 Still running out, or have a report it cannot read? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html#ask-gh)**. Free, no account.
 
-Shopify and Stocky are names of Shopify Inc. Etsy, Amazon and Shopee belong to their owners. This page is not connected to any of them. The sales above are made up.
+Shopify and Stocky are names of Shopify Inc. Etsy, Amazon, TikTok Shop, WooCommerce and Shopee belong to their owners. This page is not connected to any of them. The sales above are made up.
 
 [More factory guides](README.md)
