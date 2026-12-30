@@ -31,7 +31,7 @@ Paste straight from Excel: headings, totals, repeated lines, full-width digits a
 
 ## 中文
 
-新：[工廠 AI 診斷補助，自付 1 萬，先備好哪些數字](guides/工廠AI診斷補助-自付1萬-輔導員來之前先備好哪些數字.md)
+新：[最低工資調到 30,900，一件貨成本多多少](guides/最低工資調到30900-一件貨成本多多少-報價要不要改.md) · [工廠 AI 診斷補助，自付 1 萬，先備好哪些數字](guides/工廠AI診斷補助-自付1萬-輔導員來之前先備好哪些數字.md)
 
 [切料、排料計算：一支 6 米怎麼切最省，算進鋸片厚度](https://binchang2026.github.io/sheet-vs-floor/zh/bar-cutting-calculator.html) · [批量大小和一件流計算：交期差幾分鐘](https://binchang2026.github.io/sheet-vs-floor/zh/batch-size-vs-one-piece-flow-calculator.html) · [螺絲（螺栓）扭力計算：幾 N·m、幾公斤，實際夾多緊](https://binchang2026.github.io/sheet-vs-floor/zh/bolt-torque-calculator-clamp-force.html) · [換線順序計算：貼上換模、換色時間，排出最短的順序](https://binchang2026.github.io/sheet-vs-floor/zh/changeover-sequence-optimization.html) · [派工計算：貼今天的單，哪種排法遲最少](https://binchang2026.github.io/sheet-vs-floor/zh/dispatching-rules-fifo-spt-edd.html) · [射出冷卻時間計算：要看最厚的地方，不是圖面肉厚](https://binchang2026.github.io/sheet-vs-floor/zh/injection-molding-cooling-time-calculator.html) · [製造業 MCP 伺服器：給 AI 用的 12 個工廠計算工具](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html) · [交期計算：貼上排隊的單，算新單最快哪天能交](https://binchang2026.github.io/sheet-vs-floor/zh/production-lead-time-calculator-shop-load.html) · [安全庫存、補貨點計算：蝦皮、Shopify 訂單檔貼上就算](https://binchang2026.github.io/sheet-vs-floor/zh/safety-stock-periodic-review-calculator.html) · [每雙、每件用料計算：DXF 線上自動排版，看用布量和損耗](https://binchang2026.github.io/sheet-vs-floor/zh/shoe-material-consumption-per-pair-calculator.html) · [時間研究計算：碼表要量幾次、哪一站最慢](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html) · [倉庫撿貨路線計算：蛇形走法跟最短路線差多少](https://binchang2026.github.io/sheet-vs-floor/zh/warehouse-picking-route-calculator.html)
 

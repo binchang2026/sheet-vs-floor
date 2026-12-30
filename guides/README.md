@@ -10,6 +10,7 @@ Each guide shows one real shop-floor question, solved by hand, with a free calcu
 - [過年前交得出來嗎？怎麼跟客人報交期](過年前交得出來嗎-怎麼跟客人報交期.md)
 - [補貨點怎麼算？剩幾個就要再訂（蝦皮、露天、Shopify 訂單檔）](補貨點怎麼算-蝦皮Shopify訂單檔-剩幾個要再訂.md)
 - [工廠 AI 診斷補助：自付 1 萬，輔導員來之前先備好哪些數字](工廠AI診斷補助-自付1萬-輔導員來之前先備好哪些數字.md)
+- [最低工資調到 30,900，一件貨成本多多少？報價要不要改](最低工資調到30900-一件貨成本多多少-報價要不要改.md)
 - [鋼筋、鋁擠型怎麼切最省料？](切料計算-鋼筋鋁擠型怎麼切最省料.md)
 
 All calculators: https://binchang2026.github.io/sheet-vs-floor/ · Made by Bin Chang, about ten years in industrial engineering, quality and production.
