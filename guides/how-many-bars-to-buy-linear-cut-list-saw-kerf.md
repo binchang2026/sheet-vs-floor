@@ -44,6 +44,18 @@ A rebar schedule already has the two columns you need: **Total No.** and **Lengt
 
 Cut each mark from its own 12 m bars and you need 8 + 10 + 8 + 4 = **30 bars**. Mix the marks and **29** is enough. No plan can do it with 28 (checked with a second solver). Bars cut on a shear lose no kerf, so the saw cut is 0 here.
 
+## Two tube or angle sizes in one list
+
+A 2x2x1/4 piece and a 3x3x1/4 piece cannot come off the same bar. If they are added together the total looks fine and the order is wrong. Write the size in front of each line and the calculator checks it:
+
+```
+2x2x1/4 36" 7 pcs
+2x2x1/4 48" 3 pcs
+3x3x1/4 36" 4 pcs
+```
+
+With one size, the size is left out and the pieces are planned. With two, it stops and asks for one size at a time. The same goes for `100*100*7 2000 mm 20 qty` in millimetres.
+
 ## Should I buy 6 m, 9 m or 12 m bars?
 
 Same schedule, no kerf. Least length you have to buy:
