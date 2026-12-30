@@ -133,7 +133,7 @@ The quantity and the length are found by their headings and the angle columns ar
 | 1450 | 36 | 0 |
 | 900 | 20 | 20 |
 
-The whole list takes 22 bars. What is left takes 15.
+The whole list takes 23 bars. What is left takes 15.
 
 **My list has lengths only, no quantities.** Paste the column as it is. Each length counts as one piece.
 
