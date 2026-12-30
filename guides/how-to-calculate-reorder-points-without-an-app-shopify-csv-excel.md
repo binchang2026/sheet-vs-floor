@@ -1,0 +1,67 @@
+# How to calculate reorder points without an app (Shopify CSV or Excel)
+
+Stocky is gone and you want to know one thing: at how many left should I order again? Here is one product worked out by hand. The same sales give a reorder point of **72** or **123**. With 72, about 9 orders in 10 arrive after you have run out.
+
+**[Paste your sales report in the free calculator](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html)**: one product or all of them. It reads the CSV as it is, gives one reorder point per product, and copies back to Excel. No app, no account. The file stays in your browser.
+
+## The sales
+
+Units sold per day, 28 days. The supplier takes 14 days. You look at stock once a week.
+
+| | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Week 1 | 3 | 5 | 2 | 6 | 4 | 8 | 7 |
+| Week 2 | 4 | 3 | 5 | 5 | 6 | 9 | 6 |
+| Week 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Week 4 | 2 | 6 | 4 | 3 | 7 | 8 | 5 |
+
+Week 3 was not a quiet week. The item was sold out.
+
+## The formula
+
+Reorder point = average per day × days to cover + safety stock
+
+Safety stock = 1.645 × daily swing × √(days to cover), for a 95% target
+
+In Excel, with the daily units in B2:B29 and the days to cover in E1:
+
+```
+=ROUNDUP(AVERAGE(B2:B29)*E1 + NORM.S.INV(0.95)*STDEV.S(B2:B29)*SQRT(E1), 0)
+```
+
+## Two mistakes that make it too low
+
+| | Average per day | Days to cover | Reorder at | Orders that arrive before you run out |
+|---|---:|---:|---:|---:|
+| Everything as exported | 3.86 | 14 | 72 | about 1 in 10 |
+| Sold-out days taken out | 5.14 | 14 | 85 | about 4 in 10 |
+| And the week between checks added | 5.14 | 21 | 123 | more than 99 in 100 |
+
+**1. Days with nothing on the shelf count as days nobody wanted it.** 108 sold in 28 days is 3.86 a day. But it was only for sale on 21 of them: 5.14 a day.
+
+**2. The usual formula assumes you watch stock all day.** If you look once a week, stock can fall below the line the day after you looked. You find out 6 days later, and the 14 days only start then. So cover 14 + 7 = 21 days.
+
+123 is on the safe side. The lowest number that still reaches 95% here is 113. The calculator finds that one too when you paste a single product.
+
+The last column was simulated twice, by two programs written separately. They put the middle row at 35% and 39%, so read it as "about".
+
+## Getting the numbers out of Shopify
+
+- Use a sales report by **day** and **product**, with **Net items sold** or **Quantity ordered**. 30 to 90 days is enough. An orders export with Lineitem name and Lineitem quantity works too.
+- **Net sales** is money, not pieces. Do not average that column.
+- A day with no sale often has no line at all. Then the average comes out too high. With many products in one report, the calculator fills those days with 0. With one product, it tells you how many days are missing.
+- Zeros for 5 days or more in a row on something that normally sells are marked "may have sold out", with a second reorder point that leaves those days out.
+
+## Where this does not work
+
+- **Slow sellers.** At one sale a week, the formula means little. Look at the most you ever sold in 21 days in a row instead. The calculator lists it next to each reorder point.
+- **Seasons and promotions.** Last month does not know about next month's sale.
+- **A supplier who says 14 and delivers in 14 to 30.** Use the slow deliveries, not the promise.
+- **Stock already on the way.** Compare the reorder point with what is on the shelf plus what is on order.
+- **Bundles.** Add the pieces sold inside bundles to each item first.
+
+Still running out, or have a report it cannot read? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html#ask-gh)**. Free, no account.
+
+Shopify and Stocky are names of Shopify Inc. This page is not connected to them. The sales above are made up.
+
+[More factory guides](README.md)

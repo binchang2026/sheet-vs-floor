@@ -6,7 +6,7 @@
 
 **[Open the calculators](https://binchang2026.github.io/sheet-vs-floor/)** · **[All guides](https://binchang2026.github.io/sheet-vs-floor/guides.html)** · **[中文說明](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html)**
 
-**Worked examples to read:** [how many bars to buy](guides/how-many-bars-to-buy-linear-cut-list-saw-kerf.md) · [job order with the least changeover](guides/changeover-sequence-from-setup-time-matrix-example.md) · [how many stopwatch readings](guides/how-many-stopwatch-readings-for-a-time-study.md) · [鋼筋、鋁擠型怎麼切最省料](guides/切料計算-鋼筋鋁擠型怎麼切最省料.md) · [how to quote a delivery date](guides/how-to-quote-a-delivery-date-when-the-shop-is-busy.md) · [過年前交得出來嗎](guides/過年前交得出來嗎-怎麼跟客人報交期.md)
+**Worked examples to read:** [how many bars to buy](guides/how-many-bars-to-buy-linear-cut-list-saw-kerf.md) · [job order with the least changeover](guides/changeover-sequence-from-setup-time-matrix-example.md) · [how many stopwatch readings](guides/how-many-stopwatch-readings-for-a-time-study.md) · [鋼筋、鋁擠型怎麼切最省料](guides/切料計算-鋼筋鋁擠型怎麼切最省料.md) · [reorder points without an app](guides/how-to-calculate-reorder-points-without-an-app-shopify-csv-excel.md) · [how to quote a delivery date](guides/how-to-quote-a-delivery-date-when-the-shop-is-busy.md) · [過年前交得出來嗎](guides/過年前交得出來嗎-怎麼跟客人報交期.md)
 
 Got a real case, like a queue of orders or a cutting list? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/guides.html#ask-gh)**: paste it, say what you want to know and how to reach you. Free, no account. Bin Chang, in Taiwan. 有真的單子算不出來？**[留話給 Bin](https://binchang2026.github.io/sheet-vs-floor/zh/guides.html#ask-gh)**。
 
