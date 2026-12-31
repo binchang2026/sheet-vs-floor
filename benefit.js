@@ -10,12 +10,39 @@
     MONEY = /\d[\d.,]*\s*(?:億|萬|千)?\s*元|營收|毛利|成本|營業額|產值/, CALC = /÷|[)）]\s*[/／]|\d\s*元?\s*[/／]\s*\d[\d,.]*\s*[=＝]|[×xX*＊乘]\s*\d|\d\s*[^，。；\d]{0,6}\s*[×xX*＊乘]/,
     FRESH = /(?:專利|商標|新產品|新服務|衍生服務|論文|著作權)[^，。；\d]{0,6}\d/,
     VAGUE = /大幅|顯著|有效(?:提升|降低|改善)|優化|強化|提升(?:效率|品質|競爭力|形象|滿意度)|增加營收|創造(?:商機|價值)|數位轉型|更(?:好|快|方便)|改善(?:效率|品質|流程)/g;
+  // 從 PDF 複製，一句話斷成好幾行：接回來。只在看得出沒講完時接，一行一個的清單不動
+  function joinLines(t) {
+    if (t.indexOf('\t') >= 0) return t; var dot = /[。；;]/.test(t), out = [], end = /[。；;！!？?]$/,
+      Z = t.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean), W = function (l) { return l.replace(/[^\x00-\xff]/g, 'xx').length; }, mx = Math.max.apply(null, Z.map(W)),
+      // 沒有句號的每一行都差不多一樣長、最後一行有句號：是同一段被切開的，不是一行一個
+      full = Z.length > 1 && mx > 27 && end.test(Z[Z.length - 1]) && Z.every(function (l) { return end.test(l) || /[：:]$/.test(l) || W(l) >= mx * .8 || W(l) >= mx - 8; });
+    t.split(/\r?\n/).forEach(function (l) {
+      var x = l.trim(), p = out.length ? out[out.length - 1] : '', bul = /^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十\d]{1,2}[、.．)）])/.test(l);
+      if (x && p.trim() && !bul && !/[。；;：:！!？?]$/.test(p.trim()) && (full || /[，、,由從至到為以於及與並的之和前]$/.test(p.trim()) || /^[，、。；為到至%％元]/.test(x) || dot && /^[以並及與之的件個]/.test(x))) out[out.length - 1] = p.trim() + (/\d$/.test(p) && /^\d/.test(x) ? ' ' : '') + x; else out.push(l);
+    });
+    return out.join('\n');
+  }
+  // 計畫書的表：抬頭有「現況、目標」或年度，照欄位看，不照句子看
+  var H = { base: /現況|現在|目前|現行|基準|原本|(?:計畫|改善|導入|執行|實施)前|before/i, tgt: /目標|(?:計畫|改善|導入|執行|實施)後|預期|預計|達成|做到|after/i, date: /期限|時程|日期|(?:完成|達成|查核)(?:時間|點)|哪一天|何時/, how: /驗證|驗收|量測|衡量|怎麼量|佐證|資料來源|查核(?:方式|方法)|計算(?:方式|基礎|式)/, year: /^(?:1\d\d|20\d\d)\s*年度?$|^第\s*[一二三1-3]\s*年$|結案/ };
+  function table(t) {
+    var L = t.split(/\r?\n/), k = L.findIndex(function (l) { return l.trim(); }); if (k < 0 || L[k].indexOf('\t') < 0) return null;
+    var h = L[k].split('\t').map(function (x) { return x.normalize('NFKC').trim(); }), c = {}; h.forEach(function (x, i) { if (!i) return; for (var n in H) if (H[n].test(x) && (n === 'date' || n === 'how' || !(H.date.test(x) || H.how.test(x)))) { if (n === 'year') (c.year = c.year || []).push(i); else if (c[n] == null) c[n] = i; break; } });
+    if (c.base == null && c.tgt == null && !c.year) return null;
+    var R = L.slice(k + 1).filter(function (l) { return l.trim(); }); if (!R.length) return null;
+    return R.map(function (l) {
+      var d = l.split('\t').map(function (x) { return x.trim(); }), f = one(d.filter(Boolean).join(' ')), num = function (i) { return i != null && /\d/.test((d[i] || '').normalize('NFKC')); }, some = function (i) { return i != null && /[^\s\-—–]/.test(d[i] || ''); };
+      f.base = f.base || num(c.base); f.tgt = f.tgt || num(c.tgt) || !!c.year && c.year.some(num); f.rel = false; f.date = f.date || some(c.date) || !!c.year && c.year.some(num); f.how = f.how || some(c.how); f.many = false;
+      if (f.money === null && MONEY.test(h.join(' ').normalize('NFKC')) && !/%/.test(d[c.tgt] || '') && /元/.test(h.join(''))) f.money = CALC.test(l.normalize('NFKC')); return f;
+    });
+  }
   g.benefitRead = function (text) {
-    return String(text).replace(/([。；;:：\s])\s*(?=(?:[(（]\d{1,2}[)）]|[(（][一二三四五六七八九十][)）]|[一二三四五六七八九十]、|[①-⑩]|\d{1,2}[、.．](?![\d\s]*\d)\s*[^\d\s]))/g, '$1\n').split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3 && !(/^[^\d\uFF10-\uFF19]{1,14}[:：]?$/.test(s) && /[:：]$|^(?:預期|量化|質化|計畫)?(?:效益|成果|指標|目標)/.test(s)); }).map(function (raw) {
+    text = String(text); var tb = table(text); if (tb) return tb; text = joinLines(text);
+    return String(text).replace(/([。；;:：\s])\s*(?=(?:[(（]\d{1,2}[)）]|[(（][一二三四五六七八九十][)）]|[一二三四五六七八九十]、|[①-⑩]|\d{1,2}[、.．](?![\d\s]*\d)\s*[^\d\s]))/g, '$1\n').split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3 && !(/^[^\d\uFF10-\uFF19]{1,14}[:：]?$/.test(s) && /[:：]$|^(?:預期|量化|質化|計畫)?(?:效益|成果|指標|目標)/.test(s)); }).map(one);
+  };
+  function one(raw) {
       var s = raw.normalize('NFKC');
       var pair = PAIR.some(function (r) { return r.test(s); }), money = MONEY.test(s), v = s.match(VAGUE) || [];
       return { s: raw, many: (s.match(/[。;；](?=.*\S)/g) || []).length + 1 >= 3, base: pair || BASE.test(s) || FRESH.test(s), zero: !pair && !BASE.test(s) && FRESH.test(s), tgt: pair || TGT.test(s) || REL.test(s), rel: !pair && REL.test(s), date: DATE.test(s), how: HOW.test(s), money: money ? CALC.test(s) : null, vague: v.filter(function (x, i) { return v.indexOf(x) === i; }) };
-    });
-  };
+  }
   g.benefitMiss = function (r) { return (r.base ? 0 : 1) + (r.tgt ? 0 : 1) + (r.date ? 0 : 1) + (r.how ? 0 : 1) + (r.money === false ? 1 : 0); };
 })(typeof window === 'undefined' ? globalThis : window);
