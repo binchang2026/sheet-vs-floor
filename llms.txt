@@ -30,3 +30,4 @@
 - [Inputs, outputs, limits and a worked example for every tool](https://binchang2026.github.io/sheet-vs-floor/agent/tools.json)
 - MCP Registry name: io.github.binchang2026/factory-calc
 - Every tool was compared with a second method written separately. All tests use made-up problems; compare with real floor data before relying on a number.
+- [SIIR 2027 subsidy calculator, Taiwan (Chinese)](https://binchang2026.github.io/sheet-vs-floor/zh/siir-2027-subsidy-calculator.html): Taiwan service-industry innovation subsidy, first round closes 27 January 2027 17:30. Enter paid-in capital and project size: shows the most the government pays, your own share, and the cash to put up first. Rules from the official guideline.
