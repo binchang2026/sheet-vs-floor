@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/factory-calc",
  "title": "Factory calculators",
  "description": "Line balance, changeovers, rosters, time study, safety stock, promise dates, OEE. Offline.",
- "version": "1.4.5",
+ "version": "1.4.6",
  "websiteUrl": "https://binchang2026.github.io/sheet-vs-floor/",
  "repository": {
   "url": "https://github.com/binchang2026/sheet-vs-floor",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/sheet-vs-floor/releases/download/factory-calc-v1.4.5/factory-calc.mcpb",
-   "fileSha256": "1331024fb4258511c51193ff7fef4cba6281ee3e327cee019227f46dba16e84a",
+   "identifier": "https://github.com/binchang2026/sheet-vs-floor/releases/download/factory-calc-v1.4.6/factory-calc.mcpb",
+   "fileSha256": "88384c98d6a2f6edf61ad1c6bde8b1c6cae37af88be919cabfba17f7ae7cf512",
    "transport": {
     "type": "stdio"
    }

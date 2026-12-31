@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.4.5",
+ "version": "1.4.6",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -69,6 +69,13 @@
        "type": "string"
       },
       "description": "Only there when an input was left out and a value was assumed. Tell the user"
+     },
+     "please_check": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when the input looks wrong, such as a holiday list for another year or mixed units. Ask the user before using the answer"
      }
     },
     "required": [
@@ -693,6 +700,13 @@
      },
      "recommended_safety_stock": {
       "type": "number"
+     },
+     "please_check": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when the input looks wrong, such as a holiday list for another year or mixed units. Ask the user before using the answer"
      }
     },
     "required": [
@@ -2382,6 +2396,13 @@
      },
      "warning": {
       "type": "string"
+     },
+     "please_check": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when the input looks wrong, such as a holiday list for another year or mixed units. Ask the user before using the answer"
      }
     },
     "required": [

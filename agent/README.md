@@ -45,7 +45,7 @@ node factory-calc.js --call oee '{"planned_minutes":480,"downtime_minutes":60,"i
 
 If you leave out a number that decides the answer, such as `efficiency_percent` or `days_off`, the result has an `assumed` list that says what was used instead. Pass it on to the person who asked.
 
-If the numbers you send do not fit together, the result has a `please_check` list: a holiday list for another year, a due date in the wrong year, millimetres mixed with metres, stopwatch readings that were never reset. The answer is still there, but ask before you use it.
+If the numbers you send do not fit together, the result has a `please_check` list: a holiday list for another year, a due date in the wrong year, millimetres mixed with metres, hours sent as minutes, stopwatch readings that were never reset. The answer is still there, but ask before you use it.
 
 Every tool's inputs, outputs, limits and a worked example: `https://binchang2026.github.io/sheet-vs-floor/agent/tools.json`
 
