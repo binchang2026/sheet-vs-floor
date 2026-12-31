@@ -22,7 +22,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Job shop lead time calculator](https://binchang2026.github.io/sheet-vs-floor/production-lead-time-calculator-shop-load.html) | When can this new order ship without making another one late? |
 | [Injection molding cooling time calculator](https://binchang2026.github.io/sheet-vs-floor/injection-molding-cooling-time-calculator.html) | How long should a moulded part cool? |
 | [Warehouse picking route calculator](https://binchang2026.github.io/sheet-vs-floor/warehouse-picking-route-calculator.html) | How far does a picker really walk? |
-| [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? |
+| [Bolt torque calculator](https://binchang2026.github.io/sheet-vs-floor/bolt-torque-calculator-clamp-force.html) | What clamp force does this torque really give? Dry or oiled, M5 to M30. Can stainless A2-70 be torqued like class 8.8? |
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
 | [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
