@@ -88,6 +88,6 @@ A change timed several times is averaged. A change that was never timed is named
 - Setup times are often different each way. White to black is quick, black to white is not. A setup time matrix handles that: rows are what just ran, columns are what comes next.
 - SMED makes each change shorter. Sequencing makes fewer long ones. Use both.
 
-Have a real list with due dates or several machines? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html#ask-gh)**. Free, no account.
+Have a real list with due dates or several machines? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/changeover-sequence-optimization.html#ask-ghsetup)**. Free, no account.
 
 [More factory guides](README.md)

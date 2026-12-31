@@ -96,7 +96,7 @@
 最想先解決的一件事：
 ```
 
-不知道哪一個數字最該先看，**[把這張紙的內容留話給 Bin](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html#ask-gh)**，我幫你看先改哪裡。免費，不用帳號。
+不知道哪一個數字最該先看，**[把這張紙的內容留話給 Bin](https://binchang2026.github.io/sheet-vs-floor/zh/time-study-sample-size-calculator.html#ask-ghdiag)**，我幫你看先改哪裡。免費，不用帳號。
 
 我不是輔導團的單位，也不代辦申請。能不能申請、補多少，以輔導團回覆為準。例子的數字是自己編的。
 

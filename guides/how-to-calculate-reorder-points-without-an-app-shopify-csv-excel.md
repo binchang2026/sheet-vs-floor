@@ -105,7 +105,7 @@ The column names come from files and programs people have published. The numbers
 - **Stock already on the way.** Compare the reorder point with what is on the shelf plus what is on order.
 - **Bundles.** Add the pieces sold inside bundles to each item first.
 
-Still running out, or have a report it cannot read? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html#ask-gh)**. Free, no account.
+Still running out, or have a report it cannot read? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/safety-stock-periodic-review-calculator.html#ask-ghreorder)**. Free, no account.
 
 Shopify and Stocky are names of Shopify Inc. Etsy, Amazon, TikTok Shop, WooCommerce and Shopee belong to their owners. This page is not connected to any of them. The sales above are made up.
 

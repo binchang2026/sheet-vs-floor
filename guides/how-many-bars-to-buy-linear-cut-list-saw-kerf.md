@@ -110,7 +110,7 @@ Copy the table to Excel, then paste it as it is:
 | 1 | 4 | TUBE 40 X 40 | 850 | 45° | 45° |
 | 2 | 2 | TUBE 40 X 40 | 1200 | 0° | 45° |
 
-The quantity and the length are found by their headings and the angle columns are left out. Lengths are taken as the longest side, so mitred ends are not nested into each other. An Inventor list with "850.000 mm" under G_L works too. The layouts here were typed from the usual templates: if yours is not read, [send Bin the heading row](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh).
+The quantity and the length are found by their headings and the angle columns are left out. Lengths are taken as the longest side, so mitred ends are not nested into each other. An Inventor list with "850.000 mm" under G_L works too. The layouts here were typed from the usual templates: if yours is not read, [send Bin the heading row](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-ghbars).
 
 ## What people get wrong
 
@@ -153,6 +153,6 @@ The stock length goes into its own box. With a 3 mm saw cut it takes **22 bars**
 
 **Is my list uploaded?** No.
 
-Have a real list that will not fit? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-gh)**. Free, no account.
+Have a real list that will not fit? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html#ask-ghbars)**. Free, no account.
 
 [More factory guides](README.md) · [中文：鋼筋、鋁擠型怎麼切最省料](切料計算-鋼筋鋁擠型怎麼切最省料.md)

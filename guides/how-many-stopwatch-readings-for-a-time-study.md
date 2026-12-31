@@ -45,6 +45,6 @@ On 2,400 made-up lines of 12 stations with known answers, the calculator said â€
 
 Two textbook tables, from [these work measurement notes](https://staff.emu.edu.tr:443/adhammackieh/Documents/courses/ieng301-mane301/Lecture-Notes/Lecture%20Notes-set-6.pdf), were pasted as printed. The gear case table (7 elements, 10 cycles, a missing reading and a rating column) gives the same averages. The hex nut table comes from a watch that already stood at 3.15 minutes: the calculator subtracts reading by reading and says that it left out the first one.
 
-Have real readings and are not sure what to fix first? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html#ask-gh)**. Free, no account.
+Have real readings and are not sure what to fix first? **[Ask Bin](https://binchang2026.github.io/sheet-vs-floor/time-study-sample-size-calculator.html#ask-ghwatch)**. Free, no account.
 
 [More factory guides](README.md)
