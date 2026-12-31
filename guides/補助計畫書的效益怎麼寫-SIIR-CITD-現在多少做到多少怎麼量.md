@@ -6,6 +6,8 @@ SIIR 的評分，預期效益占 **20 分**，計畫內容 30 分。CITD 的審�
 
 這一頁給一個可以直接照填的格式，再用一家洗衣店、一家螺絲廠各算一次。**例子裡的數字都是編的，要換成你自己量到的。**
 
+**[貼上你寫的那一段，看少了哪一樣](https://binchang2026.github.io/sheet-vs-floor/zh/subsidy-plan-benefit-check.html)**（免費，貼的字不會傳出去）
+
 ## 一個效益，填五格
 
 | 格子 | 要寫什麼 | 寫錯的樣子 |
@@ -76,4 +78,4 @@ SIIR 的評分，預期效益占 **20 分**，計畫內容 30 分。CITD 的審�
 
 查閱日 2026-12-31。相關：[SIIR 要先墊多少錢](SIIR-2027補助-資本額多少政府最多出多少-要先墊多少錢.md) · [CITD 要先墊多少錢](CITD-2027補助-工廠開發新產品-政府最多出多少-要先墊多少錢.md)
 
-寫好了「現在多少」，想找人看一眼？**[留話給 Bin：量什麼、現在多少、想做到多少](https://binchang2026.github.io/sheet-vs-floor/zh/citd-2027-subsidy-calculator.html#ask-ghplan)**。免費，不用帳號。
+寫好了「現在多少」，想找人看一眼？**[留話給 Bin：量什麼、現在多少、想做到多少](https://binchang2026.github.io/sheet-vs-floor/zh/subsidy-plan-benefit-check.html#ask-ghplan)**。免費，不用帳號。
