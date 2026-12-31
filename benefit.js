@@ -10,10 +10,10 @@
     MONEY = /\d[\d.,]*\s*(?:億|萬|千)?\s*元|營收|毛利|成本|營業額|產值/, CALC = /[×xX*＊乘]\s*\d|\d\s*[^，。；\d]{0,6}\s*[×xX*＊乘]/,
     VAGUE = /大幅|顯著|有效(?:提升|降低|改善)|優化|強化|提升(?:效率|品質|競爭力|形象|滿意度)|增加營收|創造(?:商機|價值)|數位轉型|更(?:好|快|方便)|改善(?:效率|品質|流程)/g;
   g.benefitRead = function (text) {
-    return String(text).split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3; }).map(function (raw) {
+    return String(text).replace(/([。；;:：\s])\s*(?=(?:[(（]\d{1,2}[)）]|[(（][一二三四五六七八九十][)）]|[一二三四五六七八九十]、|[①-⑩]|\d{1,2}[、.．](?![\d\s]*\d)\s*[^\d\s]))/g, '$1\n').split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3 && !(/^[^\d\uFF10-\uFF19]{1,14}[:：]?$/.test(s) && /[:：]$|^(?:預期|量化|質化|計畫)?(?:效益|成果|指標|目標)/.test(s)); }).map(function (raw) {
       var s = raw.normalize('NFKC');
       var pair = PAIR.some(function (r) { return r.test(s); }), money = MONEY.test(s), v = s.match(VAGUE) || [];
-      return { s: raw, base: pair || BASE.test(s), tgt: pair || TGT.test(s) || REL.test(s), rel: !pair && REL.test(s), date: DATE.test(s), how: HOW.test(s), money: money ? CALC.test(s) : null, vague: v.filter(function (x, i) { return v.indexOf(x) === i; }) };
+      return { s: raw, many: (s.match(/[。;；](?=.*\S)/g) || []).length + 1 >= 3, base: pair || BASE.test(s), tgt: pair || TGT.test(s) || REL.test(s), rel: !pair && REL.test(s), date: DATE.test(s), how: HOW.test(s), money: money ? CALC.test(s) : null, vague: v.filter(function (x, i) { return v.indexOf(x) === i; }) };
     });
   };
   g.benefitMiss = function (r) { return (r.base ? 0 : 1) + (r.tgt ? 0 : 1) + (r.date ? 0 : 1) + (r.how ? 0 : 1) + (r.money === false ? 1 : 0); };
