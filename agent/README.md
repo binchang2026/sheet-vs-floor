@@ -61,6 +61,8 @@ Published examples with printed answers, run through the tools on 30 December 20
 
 - `oee`: the worked example on [oee.com](https://www.oee.com/calculating-oee/) (420 planned minutes, 47 down, 1.0 second ideal, 19,271 made, 423 rejected). Printed 74.79%, tool 74.8%.
 - `line_balance`: the six-task call centre example from [East Carolina University](https://myweb.ecu.edu/krosj/LineBalancingOMGT6213Ex1.pdf). Printed 3 stations, 87.5%; same here, same tasks in each station.
+- `line_balance`: the twelve-task valve actuator line from [IoT Digital Twin PLM](https://iotdigitaltwinplm.com/how-to-balance-an-assembly-line-step-by-step-takt-time-cycle-time-precedence-diagram-ranked-positional-weight-2026/). At 54 seconds the ranked weight method printed there needs 6 stations, the exact method 5 with the slowest at 52 seconds, 96.9%. Same 5 stations here, same tasks in each. At 48 seconds both say 7. Run on 31 December 2026.
+- `line_balance`: the eight-task example from [plccode.ai](https://plccode.ai/line-balancing-methods-and-examples). Printed 4 stations, 81.8% after smoothing; same here, and the tool adds that 3 stations cannot be done.
 - `takt_and_people`: the work cell example in this [open operations textbook](https://ecampusontario.pressbooks.pub/opsmgmt/?p=1689). Printed takt 5 minutes, 3.8, so 4 people; same here.
 - `line_balance`, one that does not match: the ten-task example in the same book prints 5 stations. With the order of tasks in its own table (D after B) the tool says 6, and a second program that tries every order also says 6. If D only waits for A, both say 5, with the printed 90.7%. The table and the drawing in the book seem to disagree.
 
