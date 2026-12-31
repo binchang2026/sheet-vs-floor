@@ -14,6 +14,6 @@ const go=()=>{const L=benefitRead($('t').value),V=$('v-r');V.replaceChildren();V
 if(!L.length){$('v-e').textContent='貼上計畫書裡「預期效益」那一段，一行一個。';document.body.dataset.fill='';return}
 const i=M.indexOf(Math.max(...M)),r=L[i];$('v-e').textContent=(L.length>1?(bad?'先改這一個：':'看第 1 個：'):'')+(r.many?'（這一行有好幾句，分成一行一個比較準）':'')+r.s;
 const row=(k,ok,no,yes)=>{const d=el('div','');d.append(el('span',k),el('b',ok?yes||'有':no,ok?'ok':'no'));V.append(d)};
-row('現在多少',r.base,'沒看到');row('做到多少',r.tgt,r.vague.length?'「'+r.vague[0]+'」不是數字':'沒看到',r.rel&&!r.base?'有，但沒寫從多少變的':'有');row('哪一天以前',r.date,'沒看到');row('怎麼量',r.how,'沒看到');row('錢怎麼算',r.money!==false,'只有金額，沒寫乘法',r.money===null?'沒寫到錢':'有');
+row('現在多少',r.base,'沒看到',r.zero?'從 0 算起':'有');row('做到多少',r.tgt,r.vague.length?'「'+r.vague[0]+'」不是數字':'沒看到',r.rel&&!r.base?'有，但沒寫從多少變的':'有');row('哪一天以前',r.date,'沒看到');row('怎麼量',r.how,'沒看到');row('錢怎麼算',r.money!==false,'只有金額，沒寫乘法',r.money===null?'沒寫到錢':'有');
 document.body.dataset.fill='我寫的效益：'+L.map(x=>x.s).join(' ／ ').slice(0,900)+'。我想問：'};
 $('t').addEventListener('input',go);go()})()</script><script src="../talk.js"></script><script src="../visit.js?v=70a0c877" data-s="sheetfloor" defer></script></body></html>
