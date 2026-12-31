@@ -4,7 +4,9 @@
   var SKIP = /合計|總計|小計|平均|總和|total|sum|average/i;
   function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
   // 考核寫 110% 就是 1.1；沒有 % 的 90 不猜
-  function score(s) { var m = /^(\d+(?:\.\d+)?)\s*%$/.exec(String(s).normalize('NFKC').trim()); return m ? Math.round(+m[1] * 100) / 1e4 : num(s); }
+  // 甲乙丙（A B C）照頁面上建議的 1.1、1.0、0.9，畫面會說；優、丁每家不一樣，不猜
+  var GR = { '甲': 1.1, '乙': 1, '丙': 0.9, A: 1.1, B: 1, C: 0.9 }, graded = 0;
+  function score(s) { var q = /^([甲乙丙ABC])[等級]?$/i.exec(String(s).normalize('NFKC').trim()); if (q) { graded++; return GR[q[1].toUpperCase()]; } var m = /^(\d+(?:\.\d+)?)\s*%$/.exec(String(s).normalize('NFKC').trim()); return m ? Math.round(+m[1] * 100) / 1e4 : num(s); }
   // 到職日：2026/8/16、115/08/16、115.8.16、2026年8月16日、Excel 的 46250（只在有「到職日」那一欄時）
   function hire(s, col) {
     var t = String(s).normalize('NFKC').trim(), m = /^(?:民國)?\s*(\d{2,4})\s*[\/.年-]\s*(\d{1,2})\s*[\/.月-]\s*(\d{1,2})\s*日?(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/.exec(t), y, d;
@@ -12,13 +14,13 @@
     if (col && (m = /^(?:19[5-9]\d|20\d\d)(?:0[1-9]|1[0-2])(?:[0-2]\d|3[01])$/.exec(t))) return hire(t.slice(0, 4) + '/' + t.slice(4, 6) + '/' + t.slice(6), 0);
     return col && /^\d{5}$/.test(t) && +t > 20000 && +t < 60000 ? new Date(Date.UTC(1899, 11, 30) + t * 864e5) : null;
   }
-  function worked(d, Y) { // 那一年做了幾個月，不滿一個月的照天數，小數一位；還沒到職是 0
-    if (d.getUTCFullYear() < Y) return 12; if (d.getUTCFullYear() > Y) return 0;
+  function worked(d, Y) { // 那一年做了幾個月，不滿一個月的照天數，小數一位；還沒到職是 -1
+    if (d.getUTCFullYear() < Y) return 12; if (d.getUTCFullYear() > Y) return -1;
     var mo = d.getUTCMonth(), dim = new Date(Date.UTC(Y, mo + 1, 0)).getUTCDate();
-    return Math.round((11 - mo + (dim - d.getUTCDate() + 1) / dim) * 10) / 10;
+    return Math.round((11 - mo + (dim - d.getUTCDate() + 1) / dim) * 10) / 10 || 0.03; // 12/31 到職也算一天
   }
   g.bonusRead = function (text, now) {
-    now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '';
+    graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '';
     var P = [], bad = [], order = null;
     String(text).split(/\r?\n/).forEach(function (l, li) {
       var L = l.normalize('NFKC').replace(/["“”]/g, '').trim(); if (!L) return;
@@ -37,14 +39,14 @@
         var hd = null, a = c.filter(function (x) { if (x === '') return false; var h = hire(x); if (h && !hd) { hd = h; return false; } return true; }), i = a.findIndex(function (x) { return num(x) !== null && num(x) >= 1000; });
         if (i < 0) { bad.push(L); return; } n = a.slice(0, i).join(' ') || '第 ' + (P.length + 1) + ' 位'; w = num(a[i]);
         var r = a.slice(i + 1); if (r.length > 2) { bad.push(L); return; }
-        m = 12; k = 1; if (r.length === 2) { m = num(r[0]); k = score(r[1]); } else if (r.length === 1) { var v = /%/.test(r[0]) ? null : num(r[0]); if (/%/.test(r[0])) { k = score(r[0]); v = 1; r[0] = '.'; } if (v === null) m = null; else if (/月/.test(r[0]) || v > 2) m = v; else if (r[0] === '.') ; else if (v === 1 || /\./.test(r[0])) k = v; else m = null; }
+        m = 12; k = 1; if (r.length === 2) { m = num(r[0]); k = score(r[1]); } else if (r.length === 1) { var G = /%|^[甲乙丙ABC][等級]?$/i.test(r[0]), v = G ? null : num(r[0]); if (G) { k = score(r[0]); v = 1; r[0] = '.'; } if (v === null) m = null; else if (/月/.test(r[0]) || v > 2) m = v; else if (r[0] === '.') ; else if (v === 1 || /\./.test(r[0])) k = v; else m = null; }
         if (hd) { if (r.length === 2) { bad.push(L); return; } if (m === 12) { m = worked(hd, Y); byDate++; } }
       }
-      if (m === 0 && w >= 1000) { late.push(n); return; }
+      if (m === -1 && w >= 1000) { late.push(n); return; }
       if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !(k > 0 && k <= 3)) { bad.push(L); return; }
       P.push({ n: n || '第 ' + (P.length + 1) + ' 位', w: w, m: m, k: k });
     });
-    return { p: P, bad: bad, year: Y, late: late, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
+    return { p: P, bad: bad, graded: graded, year: Y, late: late, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
   };
   g.bonusSplit = function (P, pool) {
     var pt = P.map(function (x) { return x.w * x.m / 12 * x.k; }), T = pt.reduce(function (a, b) { return a + b; }, 0);
