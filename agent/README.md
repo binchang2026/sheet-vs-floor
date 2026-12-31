@@ -39,6 +39,8 @@ node factory-calc.js --example oee
 node factory-calc.js --call oee '{"planned_minutes":480,"downtime_minutes":60,"ideal_seconds_per_piece":24,"total_pieces":900,"defect_pieces":18}'
 ```
 
+If you leave out a number that decides the answer, such as `efficiency_percent` or `days_off`, the result has an `assumed` list that says what was used instead. Pass it on to the person who asked.
+
 Every tool's inputs, outputs, limits and a worked example: `https://binchang2026.github.io/sheet-vs-floor/agent/tools.json`
 
 ## How it was checked

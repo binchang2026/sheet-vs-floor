@@ -1,6 +1,6 @@
 {
  "name": "factory-calc",
- "version": "1.4.3",
+ "version": "1.4.4",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/sheet-vs-floor/",
  "run": {
@@ -62,6 +62,13 @@
      },
      "people_needed": {
       "type": "integer"
+     },
+     "assumed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when an input was left out and a value was assumed. Tell the user"
      }
     },
     "required": [
@@ -886,6 +893,13 @@
      },
      "real_hours_per_day": {
       "type": "number"
+     },
+     "assumed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when an input was left out and a value was assumed. Tell the user"
      }
     },
     "required": [
@@ -949,7 +963,10 @@
      },
      "already_late_before_this_order": [],
      "hours_in_queue": 37.1,
-     "real_hours_per_day": 6.8
+     "real_hours_per_day": 6.8,
+     "assumed": [
+      "days_off was not given, so every public holiday on a weekday was counted as a working day. The dates can be too early. Ask which days the plant is shut."
+     ]
     }
    }
   },
@@ -1182,6 +1199,13 @@
       "items": {
        "type": "string"
       }
+     },
+     "assumed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when an input was left out and a value was assumed. Tell the user"
      }
     },
     "required": [
@@ -1321,6 +1345,9 @@
       "2027-01-08",
       "2027-01-09",
       "2027-01-10"
+     ],
+     "assumed": [
+      "days_off_for_all was not given, so people may be scheduled on public holidays."
      ]
     }
    }
@@ -1402,6 +1429,13 @@
      },
      "thermal_diffusivity_mm2_per_s": {
       "type": "number"
+     },
+     "assumed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only there when an input was left out and a value was assumed. Tell the user"
      }
     },
     "required": [
