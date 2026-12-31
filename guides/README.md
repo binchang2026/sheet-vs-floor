@@ -8,6 +8,7 @@ Each guide shows one real shop-floor question, solved by hand, with a free calcu
 - [How to calculate reorder points without an app (Shopify, Etsy, Amazon CSV or Excel)](how-to-calculate-reorder-points-without-an-app-shopify-csv-excel.md)
 - [How to quote a delivery date when the shop is busy](how-to-quote-a-delivery-date-when-the-shop-is-busy.md)
 - [年終獎金 2027：公司實際多付多少？一條產線怎麼分才公平？](年終獎金2027-公司多付多少-一條產線怎麼分才公平.md)
+- [補助計畫書的「效益」怎麼寫？現在多少、做到多少、怎麼量（SIIR、CITD）](補助計畫書的效益怎麼寫-SIIR-CITD-現在多少做到多少怎麼量.md)
 - [CITD 2027 補助：工廠開發新產品，政府最多出多少？要先墊多少錢？（1/22 截止）](CITD-2027補助-工廠開發新產品-政府最多出多少-要先墊多少錢.md)
 - [SIIR 2027 補助：資本額多少，政府最多出多少？要先墊多少錢？（1/27 截止）](SIIR-2027補助-資本額多少政府最多出多少-要先墊多少錢.md)
 - [2027 元旦起，堆高機不能再載人：小工廠的新規定和一年日期表](2027元旦起堆高機不能載人-小工廠新規定和一年日期表.md)
