@@ -55,6 +55,25 @@ Many shops know these words from Stocky and other inventory apps.
 
 If you place an order every week anyway, min and par level are the same number: fill back up to 123 each time. A low stock alert set at 10 for every product does not do this. It ignores how fast each one sells and how long the supplier takes.
 
+## How much stock is normal for a shop?
+
+Divide the stock you hold by one month of sales. US stores, August 2026:
+
+| Kind of store | Months of sales in stock |
+|---|---:|
+| All retail except cars | 1.19 |
+| Food and beverage | 0.82 |
+| General merchandise | 1.39 |
+| Furniture, home, electronics, appliances | 1.80 |
+| Clothing and accessories | 2.02 |
+| Building materials and garden | 2.53 |
+
+Source: [US Census Bureau, Manufacturing and Trade Inventories and Sales](https://www2.census.gov/mtis/historical/mtis2608.pdf), seasonally adjusted, preliminary. These are averages of all US stores, big chains included.
+
+Example: a clothing shop sells $40,000 a month and holds $120,000 of stock. That is 3.0 months, against 2.02 on average. The extra month or so is about $39,000 sitting on the shelf. Look first at the items that have not sold in 90 days. The reorder point keeps the good sellers in stock. It does not clear the slow ones.
+
+For factories the numbers are different: [days of inventory, with months of stock by industry](https://binchang2026.github.io/factory-abacus/en/inventory-days.html).
+
 ## Getting the numbers out of Shopify
 
 - Use a sales report by **day** and **product**, with **Net items sold** or **Quantity ordered**. 30 to 90 days is enough. The orders export works too, all columns as they are: lines of one order are kept together, and cancelled, voided and refunded orders are left out and counted.
