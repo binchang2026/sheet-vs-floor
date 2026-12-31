@@ -21,6 +21,10 @@ Twelve factory floor calculators that an AI agent can call. One file, Node 18 or
 
 Not sure which tool fits your floor, or need one that is not here? [Ask Bin](https://binchang2026.github.io/sheet-vs-floor/manufacturing-mcp-server.html#ask-gh). Free, no account.
 
+## Holidays to pass in
+
+Taiwan 2027: [taiwan-holidays-2027.json](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.json). Its `days_off` list goes straight into `promise_date`. It also has the working days of each month, five and six day weeks. For a phone or Outlook calendar: [the .ics file](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.ics).
+
 ## Use it
 
 Get the file: `https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js`

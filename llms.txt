@@ -23,6 +23,7 @@
 - [Free online nesting: material per pair or set, from DXF or SVG](https://binchang2026.github.io/sheet-vs-floor/nest.html)
 
 ## For AI agents
+- [Taiwan public holidays and working days 2027, JSON](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.json): when factories in Taiwan are shut (Lunar New Year 4 to 10 February 2027), working days per month. days_off fits the promise_date tool. [Calendar file](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.ics)
 - [factory-calc: twelve calculators an agent can call](https://binchang2026.github.io/sheet-vs-floor/agent/README.md): One Node file (18 or newer), no packages, no network. Runs as an MCP server over stdio, or one call at a time with `node factory-calc.js --call <tool> '<json>'`. Tools: takt_and_people, line_balance, changeover_order, batch_lead_time, safety_stock, promise_date, shift_roster, injection_cooling_time, picking_route, bar_cutting, time_study, oee. Free to use.
 - [About the pack, for people](https://binchang2026.github.io/sheet-vs-floor/manufacturing-mcp-server.html) ([中文](https://binchang2026.github.io/sheet-vs-floor/zh/manufacturing-mcp-server.html))
 - [The file](https://binchang2026.github.io/sheet-vs-floor/agent/factory-calc.js)

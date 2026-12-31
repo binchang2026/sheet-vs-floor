@@ -1,0 +1,142 @@
+{
+ "title": "Public holidays and working days in Taiwan, 2027, for planning factory orders",
+ "updated": "2026-12-31",
+ "use": "days_off goes straight into promise_date in factory-calc.js. A factory can close earlier or longer: ask it.",
+ "days_off": [
+  "2027-01-01",
+  "2027-02-04",
+  "2027-02-05",
+  "2027-02-06",
+  "2027-02-07",
+  "2027-02-08",
+  "2027-02-09",
+  "2027-02-10",
+  "2027-02-28",
+  "2027-03-01",
+  "2027-04-04",
+  "2027-04-05",
+  "2027-04-06",
+  "2027-04-30",
+  "2027-05-01",
+  "2027-06-09",
+  "2027-09-15",
+  "2027-09-28",
+  "2027-10-10",
+  "2027-10-11",
+  "2027-10-25",
+  "2027-12-24",
+  "2027-12-25",
+  "2027-12-31"
+ ],
+ "holidays": [
+  {
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "en": "New Year",
+   "zh": "元旦"
+  },
+  {
+   "first": "2027-02-04",
+   "last": "2027-02-10",
+   "en": "Lunar New Year",
+   "zh": "過年"
+  },
+  {
+   "first": "2027-02-28",
+   "last": "2027-03-01",
+   "en": "Peace Memorial Day",
+   "zh": "228 紀念日"
+  },
+  {
+   "first": "2027-04-04",
+   "last": "2027-04-06",
+   "en": "Children's Day and Tomb Sweeping",
+   "zh": "兒童節、清明"
+  },
+  {
+   "first": "2027-04-30",
+   "last": "2027-05-01",
+   "en": "Labour Day",
+   "zh": "勞動節"
+  },
+  {
+   "first": "2027-06-09",
+   "last": "2027-06-09",
+   "en": "Dragon Boat Festival",
+   "zh": "端午節"
+  },
+  {
+   "first": "2027-09-15",
+   "last": "2027-09-15",
+   "en": "Mid-Autumn Festival",
+   "zh": "中秋節"
+  },
+  {
+   "first": "2027-09-28",
+   "last": "2027-09-28",
+   "en": "Teachers' Day",
+   "zh": "教師節"
+  },
+  {
+   "first": "2027-10-10",
+   "last": "2027-10-11",
+   "en": "National Day",
+   "zh": "國慶日"
+  },
+  {
+   "first": "2027-10-25",
+   "last": "2027-10-25",
+   "en": "Retrocession Day",
+   "zh": "光復節"
+  },
+  {
+   "first": "2027-12-24",
+   "last": "2027-12-25",
+   "en": "Constitution Day",
+   "zh": "行憲紀念日"
+  },
+  {
+   "first": "2027-12-31",
+   "last": "2028-01-01",
+   "en": "New Year 2028",
+   "zh": "元旦"
+  }
+ ],
+ "make_up_workdays": [],
+ "working_days_mon_fri": [
+  20,
+  15,
+  22,
+  19,
+  21,
+  21,
+  22,
+  22,
+  20,
+  19,
+  22,
+  21
+ ],
+ "working_days_mon_sat": [
+  25,
+  18,
+  26,
+  23,
+  25,
+  25,
+  27,
+  26,
+  24,
+  24,
+  26,
+  24
+ ],
+ "fields": {
+  "days_off": "Every date that is a public holiday or its day in lieu, weekends inside them included",
+  "last": "Last day off, itself included",
+  "working_days_mon_fri": "January to December, public holidays taken out",
+  "working_days_mon_sat": "Same, with Saturdays worked"
+ },
+ "source": "Taiwan government office calendar for 2027 (Directorate-General of Personnel Administration), read on two sites that publish it, 2026-12-28 and 2026-12-31. Working days are counted from it.",
+ "terms": "Free to use. Compiled by Bin Chang, https://binchang2026.github.io/sheet-vs-floor/"
+}

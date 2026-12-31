@@ -30,7 +30,7 @@ The third row runs A101, new order, A102, A104, A103, A105. A103 is due late and
 ## Steps
 
 1. **Use real hours.** Eight hours of staff is not eight hours of work.
-2. **Take out holidays first.** Otherwise every date after the holiday is too early.
+2. **Take out holidays first.** Otherwise every date after the holiday is too early. For Taiwan in 2027: [calendar file](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.ics) or [JSON](https://binchang2026.github.io/sheet-vs-floor/agent/taiwan-holidays-2027.json).
 3. **Move back the orders that are due last, or have no date.**
 4. **Check every promised date again.**
 5. **Call the customer of the order with no date** before you move it.
