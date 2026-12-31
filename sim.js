@@ -77,7 +77,7 @@ function best(P,H,wantPath){const G=byA(P),last=G.length?G[G.length-1][0]:0,A=Ar
 const mkOrder=(r,A,H,n,hot)=>[...Array(n)].map(()=>{const k=hot&&r()<.8?Math.max(1,Math.round(A*.2)):0;return[k?(r()*k|0):(r()*A|0),Math.round((r()*(H-2)+1)*2)/2]});
 function walk({A,H,n,day,mix},N=700){const r=R(21),s=[0,0,0,0,0];for(let k=0;k<N;k++){const P=mkOrder(r,A,H,n),Q=mkOrder(r,A,H,n,1);s[0]+=lenOf(P,H);s[1]+=snakeLen(P,H);s[2]+=gapLen(P,H);s[3]+=best(P,H).len;s[4]+=snakeLen(Q,H)}const m=s.map(x=>x/N);const P=mkOrder(R(100+mix),A,H,n);const b=best(P,H,1);return{m,h:m.map(x=>x*day/3600),P,sn:snake(P,H),one:[lenOf(P,H),snakeLen(P,H),b.len],E:b.E}}
 /* 8 cooling in the mould. a in mm2/s, temperatures: Lucyshyn et al. 2021, doi 10.3390/polym13183196, Table 2; a: published guide values, ABS 0.08 from Covestro */
-const PL=[['ABS',.08,226,86],['PP',.08,240,111],['PC',.13,285,128],['PE-HD',.12,234,80],['PA 6.6',.095,280,220]];
+const PL=[['ABS',.08,226,86,50],['PP',.08,240,111,40],['PC',.13,285,128,85],['PE-HD',.12,234,80,27],['PA 6.6',.095,280,220,70]]/* last: mould temperature to start from, same Table 2 (ABS there 44, kept at 50) */;
 const cool=(s,a,TM,TW,TE)=>s*s/(Math.PI**2*a)*Math.log(4/Math.PI*(TM-TW)/(TE-TW));
 /* the same wall, solved step by step instead of by formula: centre temperature every step */
 function heat(s,a,TM,TW,TE,end){const n=40,dx=s/n,dt=.4*dx*dx/a,T=new Float64Array(n+1).fill(TM);T[0]=T[n]=TW;let t=0,hit=0;const tr=[[0,TM]];const st=Math.max(1,Math.floor(end/dt/120));let k=0;while(t<end){const o=T.slice();for(let i=1;i<n;i++)T[i]=o[i]+a*dt/dx/dx*(o[i-1]-2*o[i]+o[i+1]);t+=dt;if(!hit&&T[n/2]<=TE)hit=t;if(++k%st===0)tr.push([t,T[n/2]])}return{hit,tr}}
