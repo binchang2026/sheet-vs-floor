@@ -71,6 +71,21 @@ SIIR 的評分，預期效益占 **20 分**，計畫內容 30 分。CITD 的審�
 - 錢是毛利還是營收？乘法有沒有寫出來？
 - 計畫的規模付得起嗎？自己出的錢不能超過實收資本額：[SIIR 試算](https://binchang2026.github.io/sheet-vs-floor/zh/siir-2027-subsidy-calculator.html)、[CITD 試算](https://binchang2026.github.io/sheet-vs-floor/zh/citd-2027-subsidy-calculator.html)。
 
+## 官方表格常見的那幾格，怎麼填
+
+表格常有「增加產值、新產品幾項、專利幾件、增加就業幾人」。只填數字，看不出怎麼來的：
+
+| 只填數字 | 補上 |
+|---|---|
+| 增加產值 6,000 千元 | 結案後第一年，單價 1,200 元 × 5,000 件；5,000 件是哪幾個客人、現在一年買幾件 |
+| 產出新產品 1 項 | 哪一天以前、什麼算做出來（例：檢測報告通過） |
+| 專利 1 件 | 寫清楚是「申請」還是「拿到證書」 |
+| 據點累積到 8 家 | 現在幾家、哪一天前、用什麼看（合約、開店照片） |
+
+- 千元、萬元別填錯格：6,000 千元是 600 萬元。
+- [104 年度 SIIR 撰寫說明](https://startup.sme.gov.tw/home/upload/downloads/20150320103553xjb.pdf)要求寫結案那年和後面兩年的效益，每一個都附估計的算法。那是舊的，今年的表格要自己對一次。
+- 這幾種寫法，[貼上檢查](https://binchang2026.github.io/sheet-vs-floor/zh/subsidy-plan-benefit-check.html)都讀得懂。表裡的數字是例子。
+
 ## 哪些是官方說的，哪些是我的建議
 
 - **官方**：SIIR 預期效益 20 分、計畫內容 30 分、創新 25 分、過去的成績 15 分、風險 10 分（[116 年度申請須知](https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=129277)第 12 頁）。CITD 期中、期末都要審查，也要會計師查核（[受理公告](https://assist.nat.gov.tw/wSite/ct?ctNode=232&mp=2&xItem=295120)的申請須知第 12 頁）。
