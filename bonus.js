@@ -6,11 +6,11 @@
   g.bonusRead = function (text) {
     var P = [], bad = [], order = null;
     String(text).split(/\r?\n/).forEach(function (l, li) {
-      var L = l.normalize('NFKC').trim(); if (!L) return;
+      var L = l.normalize('NFKC').replace(/["“”]/g, '').trim(); if (!L) return;
       var c = L.indexOf('\t') >= 0 ? L.split('\t') : /[,，、;]/.test(L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')) ? L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').split(/[,，、;]/) : L.split(/\s+/);
       c = c.map(function (x) { return x.trim(); });
       if (!P.length && !order && !c.some(function (x) { return num(x) !== null && num(x) >= 1000; })) {
-        var o = {}; c.forEach(function (x, i) { if (/薪|底薪|salary|pay/i.test(x) && o.w == null) o.w = i; else if (/月數|幾個月|年資|在職|months?/i.test(x) && o.m == null) o.m = i; else if (/考核|考績|係數|評|score|rating/i.test(x) && o.k == null) o.k = i; else if (/姓名|誰|人員|名字|員工|name/i.test(x) && o.n == null) o.n = i; });
+        var o = {}; c.forEach(function (x, i) { if (/薪|底薪|salary|pay/i.test(x) && o.w == null) o.w = i; else if (/月數|幾個月|幾月|months?/i.test(x) && o.m == null) o.m = i; else if (/考核|考績|係數|評|score|rating/i.test(x) && o.k == null) o.k = i; else if (/姓名|誰|人員|名字|員工|name/i.test(x) && o.n == null) o.n = i; });
         if (o.w != null) { order = o; return; } bad.push(L); return;
       }
       if (SKIP.test(c[0]) || (c[0] === '' && SKIP.test(c.join('')))) return;
@@ -25,7 +25,7 @@
       if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !(k > 0 && k <= 3)) { bad.push(L); return; }
       P.push({ n: n || '第 ' + (P.length + 1) + ' 位', w: w, m: m, k: k });
     });
-    return { p: P, bad: bad };
+    return { p: P, bad: bad, noM: !!(order && order.m == null), noK: !!(order && order.k == null) };
   };
   g.bonusSplit = function (P, pool) {
     var pt = P.map(function (x) { return x.w * x.m / 12 * x.k; }), T = pt.reduce(function (a, b) { return a + b; }, 0);
