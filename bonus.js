@@ -2,6 +2,14 @@
    Company supplementary NHI premium = (pay total of the month - insured total) x 2.11%; when normal pay = insured amount that is pool x 2.11% */
 (function (g) {
   var SKIP = /合計|總計|小計|平均|總和|total|sum|average/i;
+  // 年資寫「5年」「3年2個月」：那一年做滿 12 個月；「8個月」照寫的。有「年資」那一欄、每一格都寫幾年或幾個月才當成做幾個月，只寫 5 的不猜
+  function tenure(t) {
+    var L = t.split('\n'), Y = /(^|[\t ,、])(\d{1,2})\s*年(?:\s*\d{1,2}\s*個月)?(?=$|[\t ,、\r])/, h = L.findIndex(function (l) { return /(^|\t)年資(?=\t|\r|$)/.test(l); });
+    if (h >= 0) { var j = L[h].split('\t').map(function (x) { return x.trim(); }).indexOf('年資'), D = L.slice(h + 1).filter(function (l) { return /\d/.test(l) && !SKIP.test(l); });
+      if (!D.length || !D.every(function (l) { return /^\d{1,2}\s*(?:年(?:\s*\d{1,2}\s*個月)?|個月)$/.test((l.split('\t')[j] || '').trim()); })) return t;
+      L[h] = L[h].replace('年資', '在職月數'); }
+    return L.map(function (l) { return l.replace(Y, function (_, a, n) { return +n > 0 ? a + '12' : _; }); }).join('\n');
+  }
   function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
   // 考核寫 110% 就是 1.1；沒有 % 的 90 不猜
   // 甲乙丙（A B C）照頁面上建議的 1.1、1.0、0.9，畫面會說；優、丁每家不一樣，不猜
@@ -36,7 +44,7 @@
     if (o.w == null && c.some(function (x) { return pay.test(x); })) o.none = c.filter(function (x) { return pay.test(x); })[0];
     return o;
   }
-  g.bonusRead = function (text, now) {
+  g.bonusRead = function (text, now) { text = tenure(String(text));
     graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '', used = '', none = '', left = [];
     var P = [], bad = [], order = null, own = null, rows = String(text).split(/\r?\n/).filter(function (l) {
       var o = gradeLine(l.normalize('NFKC').replace(/["“”]/g, '').trim()); if (!o) return true; own = own || {}; for (var k in o) own[k] = o[k]; return false; });
