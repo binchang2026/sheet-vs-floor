@@ -22,8 +22,22 @@
     var mo = d.getUTCMonth(), dim = new Date(Date.UTC(Y, mo + 1, 0)).getUTCDate();
     return Math.round((11 - mo + (dim - d.getUTCDate() + 1) / dim) * 10) / 10 || 0.03; // 12/31 到職也算一天
   }
+  // 抬頭：像的欄很多（投保薪資、日薪、年終月數、留停月數），拿錯會默默算錯；每一種先挑最準的字，沒用到的欄說出來
+  function pick(c, list, no) { for (var k = 0; k < list.length; k++) for (var i = 0; i < c.length; i++) if (list[k].test(c[i]) && !(no && no.test(c[i]))) return i; return null; }
+  function head(c) {
+    var o = {}, pay = /薪|salary|\bpay\b|wage/i, noP = /投保|勞保|健保|日薪|時薪|年薪|等級|職等|級距|級別|實領|實發|加給|津貼|去年|上次|調薪|insured|hour|daily|annual|year/i;
+    o.w = pick(c, [/月薪|monthly/i, /本薪|底薪|基本薪|base/i, pay], noP);
+    o.d = pick(c, [/到職|入職|報到|到任|hired?\b|start date|join/i]); o.q = pick(c, [/離職|退職|termination|leave date/i]);
+    o.m = pick(c, [/(在職|服務|工作|任職|做).*月|worked/i, /月數|幾個月|幾月|months?/i], /年終|獎|留停|留職|請假|缺勤|去年|基數|bonus/i);
+    o.k = pick(c, [/(考核|考績|績效).*(係數|倍)|係數|multiplier/i, /考核|考績|評等|評分|score|rating/i, /評/], /評語|評論|備註|去年|獎金|comment/i);
+    o.n = pick(c, [/姓名|名字|\bname\b/i, /^誰|人員|員工|name/i], /編號|工號|代號|部門|公司|department|\bid\b/i);
+    o.un = c.filter(function (x, i) { return i !== o.w && i !== o.m && i !== o.k && /加給|津貼|全勤|allowance|留停|留職|請假|缺勤|事假|出勤|年終|基數|bonus/i.test(x) && !/去年/.test(x); }).join('、');
+    if (o.w != null && c.filter(function (x) { return pay.test(x) && !/加給|津貼|等級|職等|級/.test(x); }).length > 1) o.used = c[o.w];
+    if (o.w == null && c.some(function (x) { return pay.test(x); })) o.none = c.filter(function (x) { return pay.test(x); })[0];
+    return o;
+  }
   g.bonusRead = function (text, now) {
-    graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '';
+    graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '', used = '', none = '', left = [];
     var P = [], bad = [], order = null, own = null, rows = String(text).split(/\r?\n/).filter(function (l) {
       var o = gradeLine(l.normalize('NFKC').replace(/["“”]/g, '').trim()); if (!o) return true; own = own || {}; for (var k in o) own[k] = o[k]; return false; });
     GR = own || GR0; // 自己訂了就只用自己訂的，少寫一等會問，不拿預設的混
@@ -32,10 +46,11 @@
       var c = L.indexOf('\t') >= 0 ? L.split('\t') : /[,，、;]/.test(L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')) ? L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').split(/[,，、;]/) : L.split(/\s+/);
       c = c.map(function (x) { return x.trim(); });
       if (!P.length && !order && !c.some(function (x) { return num(x) !== null && num(x) >= 1000; })) {
-        var o = {}; c.forEach(function (x, i) { if (/到職|入職|報到|到任|hired?\b|start date|join/i.test(x) && o.d == null) o.d = i; else if (/加給|津貼|全勤|allowance/i.test(x)) extra = extra || x; else if (/薪|底薪|salary|pay/i.test(x) && o.w == null) o.w = i; else if (/月數|幾個月|幾月|months?/i.test(x) && o.m == null) o.m = i; else if (/考核|考績|係數|評|score|rating/i.test(x) && o.k == null) o.k = i; else if (/姓名|誰|人員|名字|員工|name/i.test(x) && o.n == null) o.n = i; });
-        if (o.w != null) { order = o; return; } bad.push(L); return;
+        var o = head(c); if (o.none) none = o.none;
+        if (o.w == null && !o.none && c.filter(Boolean).length === 1 && /年終|獎金|名單|清冊|公司|年度/.test(L)) return; // 表上面的標題
+        if (o.w != null) { order = o; extra = o.un; used = o.used; return; } bad.push(L); return;
       }
-      if (SKIP.test(c[0]) || (c[0] === '' && SKIP.test(c.join('')))) return;
+      if (/^備註/.test(c[0]) || SKIP.test(c[0]) || (order && order.n != null && SKIP.test(c[order.n] || '')) || c.some(function (x) { return /^(合計|總計|小計|sub-?total|total)$/i.test(x); }) || (c[0] === '' && SKIP.test(c.join('')))) return;
       var n, w, m, k;
       if (order) { n = order.n != null ? c[order.n] : c[0]; w = num(c[order.w] || ''); k = order.k != null && c[order.k] ? score(c[order.k]) : 1;
         m = order.m != null && c[order.m] ? num(c[order.m]) : null;
@@ -47,11 +62,12 @@
         m = 12; k = 1; if (r.length === 2) { m = num(r[0]); k = score(r[1]); } else if (r.length === 1) { var G = /%|^[特優甲乙丙丁戊良可ABCDS][等級]?$/i.test(r[0]), v = G ? null : num(r[0]); if (G) { k = score(r[0]); v = 1; r[0] = '.'; } if (v === null) m = null; else if (/月/.test(r[0]) || v > 2) m = v; else if (r[0] === '.') ; else if (v === 1 || /\./.test(r[0])) k = v; else m = null; }
         if (hd) { if (r.length === 2) { bad.push(L); return; } if (m === 12) { m = worked(hd, Y); byDate++; } }
       }
+      if (order && order.q != null && /\d/.test(c[order.q] || '')) { var lv = hire(c[order.q], 1); if (!lv) { bad.push(L); return; } if (+lv < +now) { left.push(n); return; } }
       if (m === -1 && w >= 1000) { late.push(n); return; }
       if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !((k > 0 || (k === 0 && own)) && k <= 3)) { bad.push(L); return; }
       P.push({ n: n || '第 ' + (P.length + 1) + ' 位', w: w, m: m, k: k });
     });
-    return { p: P, bad: bad, graded: graded, own: own, year: Y, late: late, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
+    return { p: P, bad: bad, graded: graded, own: own, year: Y, late: late, left: left, used: used, none: none, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
   };
   g.bonusSplit = function (P, pool) {
     var pt = P.map(function (x) { return x.w * x.m / 12 * x.k; }), T = pt.reduce(function (a, b) { return a + b; }, 0);
