@@ -29,7 +29,7 @@
     return out.join('\n');
   }
   // 計畫書的表：抬頭有「現況、目標」或年度，照欄位看，不照句子看
-  var H = { base: /現況|現在|目前|現行|基準|原本|(?:計畫|改善|導入|執行|實施)前|before/i, tgt: /目標|(?:計畫|改善|導入|執行|實施)後|預期|預計|達成|做到|after/i, date: /期限|時程|日期|(?:完成|達成|查核)(?:時間|點)|哪一天|何時/, how: /驗證|驗收|量測|衡量|怎麼量|佐證|資料來源|查核(?:方式|方法)|計算(?:方式|基礎|式)/, year: /^(?:1\d\d|20\d\d)\s*年度?$|^第\s*[一二三1-3]\s*年$|結案/ };
+  var H = { base: /現況|現在|目前|現行|基準|原本|(?:計畫|改善|導入|執行|實施)前|before/i, tgt: /目標|KPI|數值|(?:計畫|改善|導入|執行|實施)後|預期|預計|達成|做到|after/i, date: /期限|時程|日期|(?:完成|達成|查核)(?:時間|點)|哪一天|何時/, how: /驗證|驗收|量測|衡量|怎麼量|佐證|資料來源|查核(?:方式|方法)|計算(?:方式|基礎|式)|怎麼算|算法/, year: /^(?:1\d\d|20\d\d)\s*年度?$|^第\s*[一二三1-3]\s*年$|結案/ };
   function table(t) {
     var L = t.split(/\r?\n/), k = L.findIndex(function (l) { return l.trim(); }); if (k < 0 || L[k].indexOf('\t') < 0) return null;
     var h = L[k].split('\t').map(function (x) { return x.normalize('NFKC').trim(); }), c = {}; h.forEach(function (x, i) { if (!i) return; for (var n in H) if (H[n].test(x) && (n === 'date' || n === 'how' || !(H.date.test(x) || H.how.test(x)))) { if (n === 'year') (c.year = c.year || []).push(i); else if (c[n] == null) c[n] = i; break; } });
@@ -41,9 +41,21 @@
       if (f.money === null && MONEY.test(h.join(' ').normalize('NFKC')) && !/%/.test(d[c.tgt] || '') && /元/.test(h.join(''))) f.money = CALC.test(l.normalize('NFKC')); return f;
     });
   }
+  // AI 助理寫的計畫書：| 項目 | 現況 | 目標 |、**粗體**、## 標題。表換成定位字元的表，前後的文字分開讀
+  function md(t) {
+    if (!/^\s*\|.*\|\s*$/m.test(t) && !/\*\*|^\s*#{1,6}\s|^\s*>\s/m.test(t)) return null;
+    var out = [], cur = null;
+    t.split(/\r?\n/).forEach(function (l) {
+      var p = /^\s*\|(.*)\|\s*$/.exec(l), bare = l.replace(/\*\*|__|`/g, '').replace(/(^|[^*\d])\*([^*\s][^*]*)\*(?!\d)/g, '$1$2');
+      if (p) { if (/^[\s|:\-—]+$/.test(p[1])) return; if (!cur || !cur.tb) out.push(cur = { tb: 1, L: [] }); cur.L.push(p[1].replace(/\*\*|__|`/g, '').split('|').map(function (x) { return x.trim(); }).join('\t')); return; }
+      if (/^\s*#{1,6}\s/.test(l)) { cur = null; return; }
+      if (!cur || cur.tb) out.push(cur = { L: [] }); cur.L.push(bare.replace(/^\s*>\s?/, ''));
+    });
+    return out.map(function (b) { return b.L.join('\n'); }).filter(function (x) { return x.trim(); });
+  }
   g.benefitRead = function (text) {
-    text = String(text); var tb = table(text); if (tb) return tb; text = joinLines(text);
-    return String(text).replace(/([。；;:：\s])\s*(?=(?:[(（]\d{1,2}[)）]|[(（][一二三四五六七八九十][)）]|[一二三四五六七八九十]、|[①-⑩]|\d{1,2}[、.．](?![\d\s]*\d)\s*[^\d\s]))/g, '$1\n').split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3 && !(/^[^\d\uFF10-\uFF19]{1,14}[:：]?$/.test(s) && /[:：]$|^(?:預期|量化|質化|計畫)?(?:效益|成果|指標|目標)/.test(s)); }).map(one);
+    text = String(text); var bs = md(text); if (bs) return bs.reduce(function (a, b) { return a.concat(g.benefitRead(b)); }, []); var tb = table(text); if (tb) return tb; text = joinLines(text);
+    return String(text).replace(/([。；;:：\s])\s*(?=(?:[(（]\d{1,2}[)）]|[(（][一二三四五六七八九十][)）]|[一二三四五六七八九十]、|[①-⑩]|\d{1,2}[、.．](?![\d\s]*\d)\s*[^\d\s]))/g, '$1\n').split(/\r?\n/).map(function (s) { return s.replace(/^\s*(?:[-•●▪*①-⑩]|[(（]?[一二三四五六七八九十]{1,2}[、.)）]|[(（]?\d{1,2}[、)）]|\d{1,2}[.．](?!\d))\s*/, '').trim(); }).filter(function (s) { return s.length > 3 && !(/^[^\d\uFF10-\uFF19]{1,14}[:：]?$/.test(s) && /[:：]$|^(?:預期|量化|質化|計畫)?(?:效益|成果|指標|目標)|^[^，。；、]{0,8}效益$/.test(s)); }).map(one);
   };
   function one(raw) {
       var s = han(raw.normalize('NFKC'));
