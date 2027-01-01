@@ -16,6 +16,15 @@
     var step = function (t, k, s) { while (k > 0) { t += s * D; if (work(t)) k--; } return t; };
     return { from: a, to: b, last: last, ship: ship, back: back, order: step(ship, n + q, -1), after: step(back, n - 1, 1), make: n, queue: q };
   };
+  // 國外買家：下單日、工廠要幾個工作天、出問題修幾天。最晚驗貨日＝2/3 出貨往回（修幾天＋再看一天＋出貨前一天）
+  g.buyer = function (o) {
+    var a = Date.UTC(2027, 1, 4), b = Date.UTC(2027, 1, 10), d = P(o.order), n = +o.need, f = +o.fix, T = ['2027-04-05', '2027-04-06', '2027-04-30', '2027-06-09', '2027-09-15', '2027-09-28', '2027-10-11', '2027-10-25', '2027-12-24', '2027-12-31'];
+    if (!(d >= Date.UTC(2026, 11, 1) && d <= Date.UTC(2027, 7, 1))) return { err: 'Pick an order date between December 2026 and July 2027.' };
+    if (!(n >= 1 && n <= 90 && n % 1 === 0 && f >= 0 && f <= 20 && f % 1 === 0)) return { err: 'Use whole working days: 1 to 90 to make it, 0 to 20 to fix it.' };
+    var work = function (t) { var w = new Date(t).getUTCDay(); return !(t >= a && t <= b) && w !== 0 && w !== 6 && HOL.indexOf(iso(t)) < 0 && T.indexOf(iso(t)) < 0; }, step = function (t, k, s) { while (k > 0) { t += s * D; if (work(t)) k--; } return t; };
+    var ship = Date.UTC(2027, 1, 3), done = step(d, n, 1);
+    return { order: d, done: done, by: step(ship, n, -1), inspect: step(ship, f + 2, -1), before: done <= ship, after: d > ship, short: done <= ship && done > step(ship, f + 2, -1) };
+  };
   g.holidayText = function (r, co, cu) {
     var Y = new Date(r.from).getUTCFullYear(), me = co || '【公司名】', E = g.enDay, Z = g.zhDay, cn = r.back < Date.UTC(2027, 1, 14) && Y === 2027;
     return {
