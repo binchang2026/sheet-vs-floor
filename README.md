@@ -1,6 +1,6 @@
 # Free factory calculators: linear cut list optimizer (saw kerf), changeover order, delivery date, time study, safety stock, DXF nesting
 
-工廠計算：切料、裁切排料（鋼筋、角鐵、鋁擠型）、換線換模順序、報交期、碼表時間研究、安全庫存、DXF 排版。免費，中英文，不用登入。
+工廠計算：切料、裁切排料（鋼筋、角鐵、方管、鋁擠型，混在一張單也行）、換線換模順序、報交期、碼表時間研究、安全庫存、DXF 排版。免費，中英文，不用登入。
 
 **Sheet vs Floor**: what the sheet plans, and what the floor does. Paste your list from Excel or from a chat message, get the answer in the browser.
 
@@ -26,7 +26,7 @@ Free factory calculators that simulate the shop floor in the browser. Type or pa
 | [Material consumption per pair calculator](https://binchang2026.github.io/sheet-vs-floor/shoe-material-consumption-per-pair-calculator.html) | How much material does one pair really use? |
 | [Taiwan factory closing dates, Lunar New Year 2027](https://binchang2026.github.io/sheet-vs-floor/taiwan-lunar-new-year-2027-factory-closing.html) | Will my order be done before 4 February? Last day to order, last day to inspect, and a message for the supplier in English and Chinese |
 | [Free online nesting, DXF or SVG in and out](https://binchang2026.github.io/sheet-vs-floor/nest.html) | How much leather, fabric or sheet metal does one set need when the real shapes are nested? |
-| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Feet, inches and fractions or mm, one or several stock lengths, leftovers first |
+| [Linear cut list calculator](https://binchang2026.github.io/sheet-vs-floor/bar-cutting-calculator.html) | How many bars do you really need to buy? Paste a cut list from Excel, SolidWorks or Inventor: tube, angle, rebar or 2x4 and 2x6 in one list each get their own plan. Feet, inches and fractions or mm, saw kerf counted, leftovers first |
 
 Paste straight from Excel: headings, totals, repeated lines, full-width digits and “1,200” are read correctly. Copy the whole sheet if you like: a title above, a “To” row over a changeover matrix, a number column and notes below are skipped, and changeover times in hours become minutes. Safety stock takes daily, weekly or monthly usage: paste the column, or type 700/wk and 50/wk. Lines such as “Stock length: 6500mm” and “Kerf: 1/8"” above a cut list fill their own boxes. The cut list takes a SolidWorks weldment cut list or an Inventor parts list, 3500 x 10 or 10 x 3500, and messages like “7 @ 2100, 9 @ 1450”; the delivery date page takes “A101 12h due Jan 8”. LINE 上的單直接貼：「2100*7、1450*9」「長2100 要7支」「A101 12小時 1/8交」「白換黑 15分」都讀得懂。 Job lists, stopwatch tables and demand history can keep the column order of your ERP export: the headings are used. Finish date, Requested date, 預計完工 or 需求日 count as the due date when no column says due (SAP, JD Edwards, Odoo style exports), and 04:30 under Expected Duration is four and a half hours. 有抬頭的表，欄位順序不拘。 A line that can mean two things is named, never guessed.
 
