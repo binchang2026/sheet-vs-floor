@@ -86,6 +86,14 @@ SIIR 的評分，預期效益占 **20 分**，計畫內容 30 分。CITD 的審�
 - [104 年度 SIIR 撰寫說明](https://startup.sme.gov.tw/home/upload/downloads/20150320103553xjb.pdf)要求寫結案那年和後面兩年的效益，每一個都附估計的算法。那是舊的，今年的表格要自己對一次。
 - 這幾種寫法，[貼上檢查](https://binchang2026.github.io/sheet-vs-floor/zh/subsidy-plan-benefit-check.html)都讀得懂。表裡的數字是例子。
 
+## 用 ChatGPT 這類 AI 寫的，送出去以前看三件事
+
+1. **「現在多少」是不是你量的**：AI 不知道你家一天接幾通電話，它會編一個。把每個「現在」換成自己量的數字，寫哪幾天量的。
+2. **每個效益拿得出證明嗎**：SIIR 結案時每一項都要附證明文件。拿不出來的，刪掉或填 0。
+3. **錢的算式自己再乘一次**：人數 × 金額 × 月數，用計算機按一遍。
+
+AI 給的表可以整張貼進[效益檢查](https://binchang2026.github.io/sheet-vs-floor/zh/subsidy-plan-benefit-check.html)，馬上看到哪一列少了日期、少了量法。貼的字不會傳出去。
+
 ## 哪些是官方說的，哪些是我的建議
 
 - **官方**：SIIR 預期效益 20 分、計畫內容 30 分、創新 25 分、過去的成績 15 分、風險 10 分（[116 年度申請須知](https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=129277)第 12 頁）。CITD 的量化效益裡「增加產值」「促成投資額」必填（申請須知第 28 頁），期中、期末都要審查，也要會計師查核（[受理公告](https://assist.nat.gov.tw/wSite/ct?ctNode=232&mp=2&xItem=295120)的申請須知第 12 頁）。
