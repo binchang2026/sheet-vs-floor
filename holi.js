@@ -16,6 +16,18 @@
     var step = function (t, k, s) { while (k > 0) { t += s * D; if (work(t)) k--; } return t; };
     return { from: a, to: b, last: last, ship: ship, back: back, order: step(ship, n + q, -1), after: step(back, n - 1, 1), make: n, queue: q };
   };
+  // 「4 weeks、4-6 weeks、30 calendar days、兩週、10-15天」換成工作天；換算過的寫在 say，讀不懂回 NaN
+  g.workDays = function (s, week, zh) {
+    var t = String(s).normalize('NFKC').toLowerCase().replace(/,/g, '').trim(), C = { '半': .5, '一': 1, '二': 2, '兩': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+    if (t === '') return { n: NaN };
+    t = t.replace(/^(?:about|around|approx\.?|approximately|up to|within|max\.?|大約|大概|約|最多|~|≈)\s*/, '').replace(/\s*(?:左右|以內|內)$/, '').replace(/^(one|two|three|four|five|six|seven|eight|nine|ten)(?=[\s-])/, function (w) { return C[w]; }).replace(/^[一二兩两三四五六七八九十](?=個|个|週|周|星期|禮拜|天|日|工作)/, function (w) { return C[w]; });
+    var m = /^(\d+(?:\.\d+)?)(?:\s*(?:-|–|—|~|to|到|至)\s*(\d+(?:\.\d+)?))?[\s-]*(.*)$/.exec(t); if (!m) return { n: NaN };
+    var a = +m[1], b = m[2] ? +m[2] : a, u = m[3], n = b, x = b; if (b < a) return { n: NaN };
+    if (/^(?:個|个)?\s*(?:週|周|星期|禮拜)$|^(?:weeks?|wks?|w)\.?$/.test(u)) n = Math.ceil(b * week);
+    else if (/^calendar\s*days?$|^(?:個|个)?日曆天$/.test(u)) n = Math.ceil(b * week / 7);
+    else if (!/^$|^(?:working|work|business)?[\s-]*(?:days?|d)\.?$|^(?:個|个)?(?:工作)?[天日]$/.test(u)) return { n: NaN };
+    return { n: n, say: n !== x ? (zh ? '「' + String(s).trim().slice(0, 12) + '」算成 ' + n + ' 個工作天。' : String(s).trim().slice(0, 18) + ' counted as ' + n + ' working days.') : b !== a ? (zh ? '用比較久的 ' + n + ' 天算。' : 'Used the longer one, ' + n + ' days.') : '' };
+  };
   // 國外買家：下單日、工廠要幾個工作天、出問題修幾天。最晚驗貨日＝2/3 出貨往回（修幾天＋再看一天＋出貨前一天）
   g.buyer = function (o) {
     var a = Date.UTC(2027, 1, 4), b = Date.UTC(2027, 1, 10), d = P(o.order), n = +o.need, f = +o.fix, T = ['2027-04-05', '2027-04-06', '2027-04-30', '2027-06-09', '2027-09-15', '2027-09-28', '2027-10-11', '2027-10-25', '2027-12-24', '2027-12-31'];

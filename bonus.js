@@ -10,7 +10,7 @@
       L[h] = L[h].replace('年資', '在職月數'); }
     return L.map(function (l) { return l.replace(Y, function (_, a, n) { return +n > 0 ? a + '12' : _; }); }).join('\n');
   }
-  function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
+  function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); if (!m && g.zhNum && /^\d[\d.]*[萬万千]\d/.test(t)) m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(g.zhNum(t)); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
   // 考核寫 110% 就是 1.1；沒有 % 的 90 不猜
   // 甲乙丙（A B C）照頁面上建議的 1.1、1.0、0.9，畫面會說；優、丁每家不一樣，不猜
   var GR0 = { '甲': 1.1, '乙': 1, '丙': 0.9, A: 1.1, B: 1, C: 0.9 }, GR = GR0, graded = 0;
