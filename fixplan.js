@@ -43,7 +43,7 @@
     P('□ 按過啟動，不會動'); if (run) P('□ 緊急停止按過一次，有用');
     P('做之後'); P('□ 工具數量一樣'); P('□ 護罩裝回去了'); P('□ 鎖和牌子都拿掉了'); P('□ 空車跑過，正常'); P('');
     P('講給大家聽過了，日期：＿＿＿＿'); P('聽的人簽名：＿＿＿＿　＿＿＿＿　＿＿＿＿');
-    var tag = ['危險，有人在修，不要開', '', '機台：' + n, '工作：' + o.j, '誰在修：＿＿＿＿', '電話：＿＿＿＿', '幾點開始：＿＿＿＿', '大概幾點好：＿＿＿＿', '', '只有掛牌的人可以拿下來'].join('\n');
+    var tag = ['危險，有人在修，不要開', '', '機台：' + n, '工作：' + o.j, '誰在修：＿＿＿＿', '電話：＿＿＿＿', '幾點開始：＿＿＿＿', '大概幾點好：＿＿＿＿', '', '只有掛牌的人可以拿下來', '', '（外文是 AI 翻的，貼之前請外籍同事看過，再刪掉這一行）', 'English: DANGER. Machine under repair. Do not switch on. Only the person who hung this tag may remove it.', 'Tiếng Việt: NGUY HIỂM. Máy đang sửa chữa. Không được bật máy. Chỉ người treo biển này mới được tháo xuống.', 'Indonesia: BAHAYA. Mesin sedang diperbaiki. Jangan dinyalakan. Hanya orang yang memasang tanda ini yang boleh melepasnya.', 'ไทย: อันตราย กำลังซ่อมเครื่อง ห้ามเปิดเครื่อง เฉพาะผู้ที่แขวนป้ายนี้เท่านั้นที่ถอดป้ายได้'].join('\n');
     return { text: L.join('\n'), tag: tag, locks: lock.length, risks: ks.length, name: n, lockNames: lock.map(function (k) { return H[k][0] }) };
   }
   g.fixPlan = plan; g.FIX_H = H; g.FIX_M = M; if (typeof module !== 'undefined') module.exports = { plan: plan, H: H, M: M };
