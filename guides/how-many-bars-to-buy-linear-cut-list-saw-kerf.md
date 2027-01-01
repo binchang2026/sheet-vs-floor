@@ -149,7 +149,9 @@ Cut sizes:    2100mm x 25
 
 The stock length goes into its own box. With a 3 mm saw cut it takes **22 bars**, and no plan can need fewer. Cut in the order of the list it takes 24. "Kerf: 1/8"" and several pieces on one line, such as "2100mm 7 pcs, 1450mm 9 pcs", are read too.
 
-**My list is lumber: 2x4 83" x 7.** Paste it like that, or as 7 - 2x4 x 83". The size is taken off when every line has the same one. Two sizes in one list cannot share a board, so plan them one at a time.
+**My list is lumber: 2x4 83" x 7.** Paste it like that, or as 7 - 2x4 x 83". The size is taken off when every line has the same one. Two sizes cannot share a board, so each size gets its own plan: paste 2x4 and 2x6 in one list and it tells you how many of each to buy.
+
+**My frame uses several profiles.** Paste the cut list as it comes out of SolidWorks, Inventor or Onshape, headings included. The size in the Description, Profile or Size column decides which pieces go together. Angle, tube and #4, #5 rebar can be in one list too. Use one stock length for all of them; with one size you can try several.
 
 **Is my list uploaded?** No.
 
