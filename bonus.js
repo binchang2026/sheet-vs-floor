@@ -5,8 +5,11 @@
   function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
   // 考核寫 110% 就是 1.1；沒有 % 的 90 不猜
   // 甲乙丙（A B C）照頁面上建議的 1.1、1.0、0.9，畫面會說；優、丁每家不一樣，不猜
-  var GR = { '甲': 1.1, '乙': 1, '丙': 0.9, A: 1.1, B: 1, C: 0.9 }, graded = 0;
-  function score(s) { var q = /^([甲乙丙ABC])[等級]?$/i.exec(String(s).normalize('NFKC').trim()); if (q) { graded++; return GR[q[1].toUpperCase()]; } var m = /^(\d+(?:\.\d+)?)\s*%$/.exec(String(s).normalize('NFKC').trim()); return m ? Math.round(+m[1] * 100) / 1e4 : num(s); }
+  var GR0 = { '甲': 1.1, '乙': 1, '丙': 0.9, A: 1.1, B: 1, C: 0.9 }, GR = GR0, graded = 0;
+  // 自己訂每一等幾倍：名單裡加一行「優=1.3 甲=1.1 乙=1 丙=0.8」。寫「甲=2個月」的不收：總額是固定的，照倍數分不會剛好 2 個月
+  var G1 = '([特優甲乙丙丁戊良可ABCDS])等?\\s*[=:]\\s*(\\d+(?:\\.\\d+)?)\\s*(倍|%)?', GL = new RegExp('^(?:考[核績])?\\s*' + G1 + '(?:[\\s,、;]+' + G1 + ')*$', 'i');
+  function gradeLine(L) { if (!GL.test(L)) return null; var o = {}, m, re = new RegExp(G1, 'ig'), ok = 1; while ((m = re.exec(L))) { var v = m[3] === '%' ? Math.round(+m[2] * 100) / 1e4 : +m[2], k = m[1].toUpperCase(); if (v > 3 || (k in o && o[k] !== v)) ok = 0; o[k] = v; } return ok ? o : null; }
+  function score(s) { var q = /^([特優甲乙丙丁戊良可ABCDS])[等級]?$/i.exec(String(s).normalize('NFKC').trim()); if (q && q[1].toUpperCase() in GR) { graded++; return GR[q[1].toUpperCase()]; } var m = /^(\d+(?:\.\d+)?)\s*%$/.exec(String(s).normalize('NFKC').trim()); return m ? Math.round(+m[1] * 100) / 1e4 : num(s); }
   // 到職日：2026/8/16、115/08/16、115.8.16、2026年8月16日、Excel 的 46250（只在有「到職日」那一欄時）
   function hire(s, col) {
     var t = String(s).normalize('NFKC').trim(), m = /^(?:民國)?\s*(\d{2,4})\s*[\/.年-]\s*(\d{1,2})\s*[\/.月-]\s*(\d{1,2})\s*日?(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$/.exec(t), y, d;
@@ -21,8 +24,10 @@
   }
   g.bonusRead = function (text, now) {
     graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '';
-    var P = [], bad = [], order = null;
-    String(text).split(/\r?\n/).forEach(function (l, li) {
+    var P = [], bad = [], order = null, own = null, rows = String(text).split(/\r?\n/).filter(function (l) {
+      var o = gradeLine(l.normalize('NFKC').replace(/["“”]/g, '').trim()); if (!o) return true; own = own || {}; for (var k in o) own[k] = o[k]; return false; });
+    GR = own || GR0; // 自己訂了就只用自己訂的，少寫一等會問，不拿預設的混
+    rows.forEach(function (l, li) {
       var L = l.normalize('NFKC').replace(/["“”]/g, '').trim(); if (!L) return;
       var c = L.indexOf('\t') >= 0 ? L.split('\t') : /[,，、;]/.test(L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1')) ? L.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').split(/[,，、;]/) : L.split(/\s+/);
       c = c.map(function (x) { return x.trim(); });
@@ -39,19 +44,21 @@
         var hd = null, a = c.filter(function (x) { if (x === '') return false; var h = hire(x); if (h && !hd) { hd = h; return false; } return true; }), i = a.findIndex(function (x) { return num(x) !== null && num(x) >= 1000; });
         if (i < 0) { bad.push(L); return; } n = a.slice(0, i).join(' ') || '第 ' + (P.length + 1) + ' 位'; w = num(a[i]);
         var r = a.slice(i + 1); if (r.length > 2) { bad.push(L); return; }
-        m = 12; k = 1; if (r.length === 2) { m = num(r[0]); k = score(r[1]); } else if (r.length === 1) { var G = /%|^[甲乙丙ABC][等級]?$/i.test(r[0]), v = G ? null : num(r[0]); if (G) { k = score(r[0]); v = 1; r[0] = '.'; } if (v === null) m = null; else if (/月/.test(r[0]) || v > 2) m = v; else if (r[0] === '.') ; else if (v === 1 || /\./.test(r[0])) k = v; else m = null; }
+        m = 12; k = 1; if (r.length === 2) { m = num(r[0]); k = score(r[1]); } else if (r.length === 1) { var G = /%|^[特優甲乙丙丁戊良可ABCDS][等級]?$/i.test(r[0]), v = G ? null : num(r[0]); if (G) { k = score(r[0]); v = 1; r[0] = '.'; } if (v === null) m = null; else if (/月/.test(r[0]) || v > 2) m = v; else if (r[0] === '.') ; else if (v === 1 || /\./.test(r[0])) k = v; else m = null; }
         if (hd) { if (r.length === 2) { bad.push(L); return; } if (m === 12) { m = worked(hd, Y); byDate++; } }
       }
       if (m === -1 && w >= 1000) { late.push(n); return; }
-      if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !(k > 0 && k <= 3)) { bad.push(L); return; }
+      if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !((k > 0 || (k === 0 && own)) && k <= 3)) { bad.push(L); return; }
       P.push({ n: n || '第 ' + (P.length + 1) + ' 位', w: w, m: m, k: k });
     });
-    return { p: P, bad: bad, graded: graded, year: Y, late: late, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
+    return { p: P, bad: bad, graded: graded, own: own, year: Y, late: late, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
   };
   g.bonusSplit = function (P, pool) {
     var pt = P.map(function (x) { return x.w * x.m / 12 * x.k; }), T = pt.reduce(function (a, b) { return a + b; }, 0);
     var e = pt.map(function (x) { return pool * x / T; }), f = e.map(Math.floor), left = pool - f.reduce(function (a, b) { return a + b; }, 0);
     e.map(function (x, i) { return [x - f[i], i]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).slice(0, left).forEach(function (x) { f[x[1]]++; });
-    return { b: f, pt: pt, T: T, extra: Math.round(pool * 0.0211) };
+    return { b: f, pt: pt, T: T, tax: f.map(g.bonusTax), extra: Math.round(pool * 0.0211) };
   };
+  // 非每月給付的薪資：一次給付未達 90,501 元（116 年度扣繳稅額表，扶養 0 人的起扣標準）免扣；達到的，整筆 × 5%。每年換年度要重查
+  g.bonusTax = function (b) { return b >= 90501 ? Math.floor(b * 5 / 100) : 0; };
 })(typeof window === 'undefined' ? globalThis : window);
