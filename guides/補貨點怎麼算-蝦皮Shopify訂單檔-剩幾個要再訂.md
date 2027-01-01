@@ -91,6 +91,8 @@ Excel 寫法，每天賣的數量在 B2:B29，要撐幾天在 E1：
 - **廠商說 14 天，常常 25 天才到**：用慢的那幾次算。
 - **已經訂了還在路上的**：要和架上的加起來，再跟補貨點比。
 
+同一份訂單檔還能再用一次：自己開發票的賣家，報營業稅前跟發票清單一起放進[電子發票對帳](https://binchang2026.github.io/work-samples/zh-einvoice-match.html)，漏開、開兩張、退貨沒作廢的會列出來。檔案不會上傳。
+
 還是常缺貨，或檔案讀不懂？**[留話給 Bin](https://binchang2026.github.io/sheet-vs-floor/zh/safety-stock-periodic-review-calculator.html#ask-ghstock)**。免費，不用帳號。
 
 例子的銷售數字是自己編的。蝦皮、momo、SHOPLINE、91APP、Yahoo、Shopify 是各公司的名稱，和這一頁沒有關係。
