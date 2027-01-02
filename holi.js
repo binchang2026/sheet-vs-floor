@@ -66,14 +66,19 @@
       no: '# 年前做不完（英文）\nOrder [PO number] cannot be finished before our holiday. The new shipping date is [date]. We can ship [300 of 500] pieces by ' + E(r.ship) + ' if that helps. Please tell us which you prefer by [date].\n\n# 年前做不完（中文）\n【單號】年前做不完，新的出貨日是【日期】。' + Z(r.ship) + '以前可以先出【300】個，其他年後補。這樣可以嗎？麻煩【日期】前回我。\n\n# 放假自動回覆（英文）\n' + 'Thank you for your email. ' + (co ? co + ' is' : 'Our factory is') + ' closed for Lunar New Year from ' + E(r.from) + ' to ' + E(r.to) + ' ' + Y + '. We will reply from ' + E(r.back) + '. For urgent matters, please contact [name, phone].\n\n# 放假自動回覆（中文）\n您好，我們過年休息，' + Z(r.back) + '開工後回覆您。急事請找【姓名、電話】。'
     };
   };
-  // 店家公休公告：k 怎麼休（full 全部休息、part 有幾天縮短、book 只接預約、deli 外送照常、net 網店照常下單）；today 過了最後一天就只給開工那幾句
+  // 店家公休公告：k 怎麼休（full 全部休息、part 有幾天縮短、book 只接預約、deli 外送照常、net 網店照常下單、staff 公司內部給員工）；today 過了最後一天就只給開工那幾句
   var LN = { '2027-02-04': '小年夜', '2027-02-05': '除夕' }; '一二三四五六七八九十'.split('').forEach(function (c, i) { LN[iso(Date.UTC(2027, 1, 6 + i))] = '初' + c; });
   g.lunarDay = function (t) { return g.zhDay(t) + (LN[iso(t)] || ''); };
   g.shopText = function (o) {
     var a = P(o.from), b = P(o.to), L = g.lunarDay, me = o.name || '【店名】', n = (b - a) / D + 1;
     if (!(a <= b) || n > 31) return { err: '公休的頭尾日期，請再看一次。' };
+    var staff = o.k === 'staff'; if (staff && !o.name) me = '【公司名】';
     var back = b + D, span = n === 1 ? L(a) : L(a) + ' 到 ' + L(b), last = a - D; while (new Date(last).getUTCDay() % 6 === 0 || HOL.indexOf(iso(last)) >= 0 || (last >= Date.UTC(2027, 1, 4) && last <= Date.UTC(2027, 1, 10))) last -= D;
     var open = '# 開工第一天，貼公告\n' + me + '開工了，新年快樂！\n' + (o.k === 'net' ? '過年期間的訂單，今天起照順序寄出。' : '今天起照平常時間營業。') + '\n\n# 開工第一天，回訊息\n新年快樂！我們開工了，訊息照順序回，【今天下班前】會回到您。';
+    if (staff) {
+      var eve = '# 上班前一天，群組提醒\n各位同仁，' + L(back) + '開始上班，照平常時間。新年快樂，明天見！';
+      return { back: back, text: o.today > b ? '# 上班第一天，群組\n各位同仁，新年快樂！今天起照平常時間上班。先看機台、水電有沒有正常，有問題馬上跟主管說。' : ('# 公司內部公告\n主旨：' + new Date(a).getUTCFullYear() + ' 年春節放假\n各位同仁：\n\n一、放假：' + span + '\n二、上班：' + L(back) + '，照平常時間\n三、放假前一天下班前：機台、電燈、冷氣關好，門窗鎖好，冰箱的食物帶走。\n四、放假中要上班的：【姓名、日期】。主管先問過本人，薪水照勞動基準法算。\n五、急事找：【姓名、電話】\n\n祝大家新年快樂！\n' + me + '\n\n# LINE 群組，短的\n各位同仁，過年 ' + span + ' 放假，' + L(back) + '上班。下班前請關機台、電燈、冷氣，鎖好門窗。急事找【姓名、電話】。\n\n' + eve) };
+    }
     if (o.today > b) return { back: back, text: open + '\n\n# 要改時間的客人\n【客人】您好，您的【預約或訂單】碰到過年，改到【日期】可以嗎？麻煩【日期】前回我。' };
     var head, auto = '您好，我們 ' + span + ' 休息，' + L(back) + '開工後照順序回您。急事請打【電話】。';
     if (o.k === 'part') {
