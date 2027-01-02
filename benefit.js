@@ -72,5 +72,12 @@
       var pair = PAIR.some(function (r) { return r.test(s); }), money = MONEY.test(s), v = s.match(VAGUE) || [];
       return { s: raw, many: (s.match(/[。;；](?=.*\S)/g) || []).length + 1 >= 3, base: pair || BASE.test(s) || FRESH.test(s), zero: !pair && !BASE.test(s) && FRESH.test(s), tgt: pair || TGT.test(s) || REL.test(s), rel: !pair && REL.test(s), date: DATE.test(s), how: HOW.test(s), money: money ? CALC.test(s) : null, vague: v.filter(function (x, i) { return v.indexOf(x) === i; }) };
   }
+  // 官方一定要填的：增加產值（SIIR、CITD）、促成投資額（CITD）、至少一個不是錢的指標（SIIR）。看整段，不看單一句；回傳沒看到的
+  g.benefitMust = function (text) {
+    var s = han(String(text).normalize('NFKC').replace(/\*\*|\|/g, ' ')), L = s.split(/[。；;\n]/), any = function (f) { return L.some(f); };
+    return { out: !any(function (x) { return /(?:產值|營業額|營收)[^\d]{0,24}\d|\d[\d.,]*\s*[億萬千仟]?\s*元[^\d]{0,8}(?:產值|營業額|營收)/.test(x); }),
+      inv: !any(function (x) { return /投資(?!報酬|回收|人|效益|組合)[^\d]{0,16}\d|\d[\d.,]*\s*[億萬千仟]?\s*元[^\d]{0,6}投資(?!報酬|回收|人)/.test(x); }),
+      kpi: !s.split(/[。；;\n]|[，,](?!\d{3})/).some(function (x) { return /\d\s*(?:人次|人時|工時|人|位|名|分鐘|小時|秒|天|家|間|處|筆|個(?!月)|件|通|張|次|%|公噸|公斤|度|場|店|組|項|台|支|MPa|步)/i.test(x) && !/投資|就業|產值|營收|營業額|毛利|元/.test(x); }) };
+  };
   g.benefitMiss = function (r) { return (r.base ? 0 : 1) + (r.tgt ? 0 : 1) + (r.date ? 0 : 1) + (r.how ? 0 : 1) + (r.money === false ? 1 : 0); };
 })(typeof window === 'undefined' ? globalThis : window);
