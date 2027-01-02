@@ -10,6 +10,19 @@
       L[h] = L[h].replace('年資', '在職月數'); }
     return L.map(function (l) { return l.replace(Y, function (_, a, n) { return +n > 0 ? a + '12' : _; }); }).join('\n');
   }
+  // 時薪的人：時薪 × 一個月幾小時，換成一個月的薪水再分。「200×80」「時薪200 80小時」，或表裡有「時薪」「每月時數」兩欄；只有時薪、沒有小時的不猜
+  var hr = 0;
+  function hourly(t) {
+    hr = 0; var L = t.split('\n'), H = /^(?:平均)?(?:每個?月|一個?月|月)?(?:平均)?(?:工作|上班)?(?:時數|工時|小時|小時數)$/, V = function (s) { var m = /^(?:時薪)?\s*(\d{1,3}(?:\.\d+)?)\s*(?:元|小時|時|h|hrs?)?$/i.exec(String(s || '').normalize('NFKC').trim()); return m ? +m[1] : NaN; };
+    var at = L.findIndex(function (l) { var c = l.split('\t').map(function (x) { return x.trim(); }); return c.indexOf('時薪') >= 0 && c.some(function (x) { return H.test(x); }); });
+    if (at >= 0) {
+      var c = L[at].split('\t').map(function (x) { return x.trim(); }), a = c.indexOf('時薪'), b = c.findIndex(function (x) { return H.test(x); }), w = c.findIndex(function (x) { return /月薪|本薪|底薪/.test(x) && !/投保/.test(x); });
+      if (w < 0) { w = a; c[a] = '月薪'; } c[b] = '工時'; L[at] = c.join('\t');
+      for (var i = at + 1; i < L.length; i++) { var d = L[i].split('\t'), p = V(d[a]), q = V(d[b]); if (p >= 150 && p < 1000 && q > 0 && q <= 300 && (w === a || !String(d[w] || '').trim())) { d[w] = String(Math.round(p * q)); hr++; L[i] = d.join('\t'); } }
+    }
+    var R = /(^|[^\d.,]|[^\d.,],)(?:時薪\s*)?(\d{3}(?:\.\d+)?)\s*(?:元)?\s*(?:[\/每一]?\s*(?:小時|時|h|hr)(?![\u4e00-\u9fff\w]))?(?:\s*[x×*＊Ｘ乘]\s*(\d{1,3}(?:\.\d+)?)\s*(?:個?小時|時|h|hrs?)?|[\s,，、]+(?:每個?月|一個?月|月)?\s*(?:約|做)?\s*(\d{1,3}(?:\.\d+)?)\s*(?:個?小時|時|h|hrs?))(?![\d.\w\u4e00-\u9fff])/i;
+    return L.map(function (l) { return l.replace(R, function (all, s, p, x, y) { var q = +(x || y); if (!(+p >= 150 && q > 0 && q <= 300)) return all; hr++; return s + (/[\s,，、;]$|^$/.test(s) ? '' : l.indexOf('\t') >= 0 ? '\t' : ' ') + Math.round(p * q); }); }).join('\n');
+  }
   function num(s) { var t = String(s).normalize('NFKC').replace(/[,\s$]|NT|元|個月|月|分/gi, ''), m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(t); if (!m && g.zhNum && /^\d[\d.]*[萬万千]\d/.test(t)) m = /^(\d+(?:\.\d+)?)(萬|k)?$/i.exec(g.zhNum(t)); return m ? +m[1] * (m[2] ? (m[2] === '萬' ? 1e4 : 1e3) : 1) : null; }
   // 考核寫 110% 就是 1.1；沒有 % 的 90 不猜
   // 甲乙丙（A B C）照頁面上建議的 1.1、1.0、0.9，畫面會說；優、丁每家不一樣，不猜
@@ -44,7 +57,7 @@
     if (o.w == null && c.some(function (x) { return pay.test(x); })) o.none = c.filter(function (x) { return pay.test(x); })[0];
     return o;
   }
-  g.bonusRead = function (text, now) { text = tenure(String(text));
+  g.bonusRead = function (text, now) { text = tenure(hourly(String(text)));
     graded = 0; now = now || new Date(); var Y = now.getMonth() < 6 ? now.getFullYear() - 1 : now.getFullYear(), late = [], byDate = 0, extra = '', used = '', none = '', left = [];
     var P = [], bad = [], order = null, own = null, rows = String(text).split(/\r?\n/).filter(function (l) {
       var o = gradeLine(l.normalize('NFKC').replace(/["“”]/g, '').trim()); if (!o) return true; own = own || {}; for (var k in o) own[k] = o[k]; return false; });
@@ -75,7 +88,7 @@
       if (!(w >= 1000 && w <= 1e6) || !(m > 0 && m <= 12) || !((k > 0 || (k === 0 && own)) && k <= 3)) { bad.push(L); return; }
       P.push({ n: n || '第 ' + (P.length + 1) + ' 位', w: w, m: m, k: k });
     });
-    return { p: P, bad: bad, graded: graded, own: own, year: Y, late: late, left: left, used: used, none: none, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
+    return { p: P, hourly: hr, bad: bad, graded: graded, own: own, year: Y, late: late, left: left, used: used, none: none, byDate: byDate, extra: extra, noM: !!(order && order.m == null && order.d == null), noK: !!(order && order.k == null) };
   };
   g.bonusSplit = function (P, pool) {
     var pt = P.map(function (x) { return x.w * x.m / 12 * x.k; }), T = pt.reduce(function (a, b) { return a + b; }, 0);
