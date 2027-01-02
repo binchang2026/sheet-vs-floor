@@ -16,7 +16,7 @@ async function copy(x,el){let ok=true;try{await navigator.clipboard.writeText(x)
 const SUBS=[L('Try','試算'),L('Why','原因'),L('Fix','改法')];
 const FK='<svg class="fk" id="fk" viewBox="0 0 44 22" aria-hidden="true"><path d="M34 0v19h9" fill="none" stroke="#f4f6f5" stroke-width="3"/><path d="M4 8h9l4-7h9l3 9v7H4z" fill="#ff7a1f"/><path d="M18 3h7l2 7h-12z" fill="#17191b"/><circle cx="10" cy="18" r="4" fill="#fff" stroke="#17191b" stroke-width="2"/><circle cx="25" cy="18" r="4" fill="#fff" stroke="#17191b" stroke-width="2"/></svg>';
 const url=(x,y)=>TOOLS[x-1].page?`${TOOLS[x-1].page}#r${y}`:`tool.html#p${x}-${y}`;
-const small=()=>matchMedia('(max-width:820px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)').matches;
+const small=()=>matchMedia('(max-width:820px) and (orientation:portrait),(max-width:960px) and (min-height:501px),(max-height:500px) and (orientation:landscape)').matches;
 const navs=(a,b)=>{$('#nv').innerHTML=TOOLS.map((z,k)=>`<div class="st${k+1===a?' on':''}"><a href="${url(k+1,1)}">${esc(t(small()?z.sn:z.n))}</a><div class="sb">${(z.sub||SUBS).map((s,j)=>`<a href="${url(k+1,j+1)}" class="${k+1===a&&j+1===b?'on':''}" aria-label="${esc(t(z.n))} ${esc(t(s))}">${esc(t(s))}</a>`).join('')}</div></div>`).join('')+FK;const s=$('.st.on');const two=$$('.st').at(-1).offsetTop>$('.st').offsetTop+9;$('#fk').style.transform=`translateX(${two?(a-.5)/TOOLS.length*$('#nv').clientWidth-22:s.offsetLeft+s.offsetWidth/2-22}px)`};
 const step=(a,b,d)=>{const n=TOOLS.length*3,k=((a-1)*3+b-1+d+n)%n;location.href=url(Math.floor(k/3)+1,k%3+1)};
 /* Contact: the author page he already has online (e-mail is on it). Empty = the button stays hidden. */
