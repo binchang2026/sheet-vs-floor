@@ -4,7 +4,7 @@
   var P = function (s) { return /^\d{4}-\d\d-\d\d$/.test(s) ? Date.parse(s) : NaN; }, iso = function (t) { return new Date(t).toISOString().slice(0, 10); };
   g.zhDay = function (t) { var d = new Date(t); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + W[d.getUTCDay()] + '）'; };
   g.enDay = function (t, w) { var d = new Date(t); return (w ? EW[d.getUTCDay()] + ' ' : '') + d.getUTCDate() + ' ' + EM[d.getUTCMonth()]; };
-  // o.today 今天（給了才看）：最晚收單日過了就 late，now＝今天收的單最快哪天出
+  // o.today 今天（給了才看）：最晚收單日過了就 late，now＝今天收的單最快哪天出；st：full 年前排滿、closed 放假中、back 開工了
   // o: from, to 放假頭尾；ship 最後出貨日（空白＝年前最後一個工作天）；make 做幾天；queue 前面還要幾天；sat 星期六上班
   g.holiday = function (o) {
     var a = P(o.from), b = P(o.to), n = +o.make, q = +(o.queue || 0);
@@ -15,8 +15,8 @@
     var ship = o.ship ? P(o.ship) : last, back = b + D; while (!work(back)) back += D;
     if (!(ship < a) || !work(ship)) return { err: '最後出貨日要是放假前的工作天，最晚 ' + g.zhDay(last) + '。' };
     var step = function (t, k, s) { while (k > 0) { t += s * D; if (work(t)) k--; } return t; };
-    var by = step(ship, n + q, -1), late = o.today > by && o.today <= b;
-    return { late: late, now: late ? step(o.today, n + q, 1) : 0, from: a, to: b, last: last, ship: ship, back: back, order: by, after: step(back, n - 1, 1), make: n, queue: q };
+    var by = step(ship, n + q, -1), late = o.today > by, st = !late ? '' : o.today <= ship ? 'full' : o.today < back ? 'closed' : 'back';
+    return { late: late, st: st, now: late ? step(o.today, n + q, 1) : 0, from: a, to: b, last: last, ship: ship, back: back, order: by, after: step(back, n - 1, 1), make: n, queue: q };
   };
   // 「4 weeks、4-6 weeks、30 calendar days、兩週、10-15天」換成工作天；換算過的寫在 say，讀不懂回 NaN
   g.workDays = function (s, week, zh) {
@@ -51,6 +51,15 @@
   };
   g.holidayText = function (r, co, cu) {
     var Y = new Date(r.from).getUTCFullYear(), me = co || '【公司名】', E = g.enDay, Z = g.zhDay, cn = r.back < Date.UTC(2027, 1, 14) && Y === 2027;
+    if (r.st === 'closed' || r.st === 'back') {
+      var k = r.st === 'back', po = '\n\nYour open orders: [PO number] will ship on [date].', bye = '\n\nBest regards,\n' + me;
+      return {
+        en: k ? 'Subject: We are back from Lunar New Year: shipping dates\n\nDear ' + (cu || 'customer') + ',\n\nOur factory in Taiwan reopened on ' + E(r.back, 1) + ' ' + Y + ' after the Lunar New Year holiday.\n\n- New orders confirmed today can ship from ' + E(r.now, 1) + '. We will confirm the date for each order.' + po + '\n\nIf you need parts in the next two months, please tell us the quantity now, so we can keep machine time for you.' + bye
+          : 'Subject: Closed for Lunar New Year, back on ' + E(r.back) + '\n\nDear ' + (cu || 'customer') + ',\n\nOur factory in Taiwan is closed for Lunar New Year until ' + E(r.to, 1) + ' ' + Y + '. We are back on ' + E(r.back, 1) + ', and shipping starts again from that day.\n\n- New orders confirmed today can ship from ' + E(r.now, 1) + '. We will confirm the date for each order.' + po + bye,
+        zh: (cu || '【客戶】') + '您好，' + (k ? '新年快樂！我們 ' + Z(r.back) + '已經開工。' : '新年快樂！我們休息到 ' + Z(r.to) + '，' + Z(r.back) + '開工，開工後照順序出貨。') + '\n\n今天新下的單，最快 ' + Z(r.now) + '出貨。\n\n目前您的【單號】會在【日期】出貨。接下來要用的，也可以先告訴我數量，我先排。\n\n' + me,
+        no: '# 要延期（英文）\nOrder [PO number] was delayed by the Lunar New Year holiday. The new shipping date is [date]. We can ship [300 of 500] pieces first on [date] if that helps. Please tell us which you prefer by [date].\n\n# 要延期（中文）\n【單號】碰到過年，要延到【日期】出貨。可以先出【300】個，其他【日期】補。這樣可以嗎？麻煩【日期】前回我。' + (k ? '' : '\n\n# 放假自動回覆（英文）\nThank you for your email. ' + (co ? co + ' is' : 'Our factory is') + ' closed for Lunar New Year until ' + E(r.to) + ' ' + Y + '. We will reply from ' + E(r.back) + '. For urgent matters, please contact [name, phone].\n\n# 放假自動回覆（中文）\n您好，我們過年休息，' + Z(r.back) + '開工後回覆您。急事請找【姓名、電話】。')
+      };
+    }
     return {
       en: 'Subject: Lunar New Year ' + Y + ': ' + (r.late ? 'holiday dates and shipping after the holiday' : 'last order date and shipping date') + '\n\nDear ' + (cu || 'customer') + ',\n\nOur factory in Taiwan will be closed for Lunar New Year from ' + E(r.from, 1) + ' to ' + E(r.to, 1) + ' ' + Y + '. We are back on ' + E(r.back, 1) + '.\n\n' + (r.late ? '- Our last shipping date before the holiday is ' + E(r.ship, 1) + '. Production before the holiday is now full.\n- New orders confirmed today can ship from ' + E(r.now, 1) + '. We will confirm the date for each order.\n' : '- To ship before the holiday, please confirm your order by ' + E(r.order, 1) + '.\n- Our last shipping date before the holiday is ' + E(r.ship, 1) + '.\n- Orders confirmed after ' + E(r.order) + ' will ship after the holiday. We will confirm the date for each order.\n') + (cn ? '\nPlease note that Taiwan\'s holiday is shorter than China\'s this year. We reopen on ' + E(r.back) + '; the official holiday in China runs to 13 February.\n' : '') + '\nYour open orders: [PO number] will ship on [date].\n\nIf you need parts in February or March, please tell us the quantity now, so we can keep machine time for you.\n\nBest regards,\n' + me,
       zh: (cu || '【客戶】') + '您好，我們過年 ' + Z(r.from) + '到 ' + Z(r.to) + '休息，' + Z(r.back) + '開工。\n\n' + (r.late ? '年前的單已經排滿，年前最後出貨日是 ' + Z(r.ship) + '。今天新下的單，最快 ' + Z(r.now) + '出貨。' : '年前要交的單，請在 ' + Z(r.order) + '以前給我們。年前最後出貨日是 ' + Z(r.ship) + '。') + '\n\n目前您的【單號】會在【日期】出貨。年後要用的，也可以先告訴我數量，我先排。\n\n' + me,

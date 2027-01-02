@@ -68,7 +68,7 @@
 
 例：2026 年花 300 萬元買符合條件的設備，選當年抵，300 萬 × 5% ＝ 15 萬元。當年的營所稅要有 50 萬元以上，才抵得滿。
 
-一般機台、中古機不一定算。先拿規格問會計師，或打產發署 0800-000-256。申請要先上「設備投資抵減申辦系統」填投資計畫，不要等到 5 月。期限和門檻跟正式條文（2025-11-27 發布，第 9、12、14 條）對過，一樣。
+一般機台、中古機不一定算。先拿規格問會計師，或打產發署 0800-000-256。申請要先上「設備投資抵減申辦系統」填投資計畫，不要等到 5 月。全國法規資料庫 2026-12-31 把抵減辦法標成廢止，但母法還寫著做到 2029 年底，新的辦法還沒查到。送件前先打上面那支電話問用哪一份。期限和門檻跟正式條文（2025-11-27 發布，第 9、12、14 條）對過，一樣。
 
 **送件前一定先打產發署問一句。** 全國法規資料庫 2026-12-31 把這個辦法標成「廢止」，經濟部自己的法規網還列著，我們沒看到廢止或換新辦法的公告。行政院公報登的條文（第 21 條）寫施行到 2029 年 12 月 31 日，產發署 2026 年也是元旦起受理。所以多半還能申請，但以產發署的回答為準。
 
@@ -106,5 +106,5 @@
 - 《114 年產業競爭力輔導團診斷輔導申請須知》：[ODT](https://eii.nat.gov.tw/moeai-plus/download/114%E5%B9%B4%E7%94%A2%E6%A5%AD%E7%AB%B6%E7%88%AD%E5%8A%9B%E8%BC%94%E5%B0%8E%E5%9C%98%E8%A8%BA%E6%96%B7%E8%BC%94%E5%B0%8E%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.odt)
 - 簡報「協助國內產業強化韌性與競爭力」（寫自付 2 萬的那一份）：[PDF](https://eii.nat.gov.tw/moeai-plus/uploads/downloads/01KXHVG2BBBWKXBZ991F4NEFQD.pdf)
 - 經濟部產業發展署，產創條例子法發布，2025-11-27：[新聞稿](https://www.ida.gov.tw/ctlr?PRO=news.rwdNewsView&id=43018)
-- 投資抵減辦法正式條文，第 9、12、14 條：[經濟部法規網](https://law.moea.gov.tw/LawContent.aspx?id=GL000865)、[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0040062)（2026-12-31 標「廢」）；[行政院公報 2025-11-27](https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type1/gov31/num8/Eg.pdf)（第 14、21 條）；[產發署 2026-01-27](https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43076)
+- 投資抵減辦法正式條文，第 9、12、14 條：[經濟部法規網](https://law.moea.gov.tw/LawContent.aspx?id=GL000865)、[全國法規資料庫](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0040062)（2026-12-31 標「廢」）；母法[產業創新條例第 10 條之 1](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0040051)沒有廢，寫到 2029-12-31（2027-01-01 的頁面）；[行政院公報 2025-11-27](https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type1/gov31/num8/Eg.pdf)（第 14、21 條）；[產發署 2026-01-27](https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43076)
 - 抵減率和 30% 上限：[財政部 2026-03-30](https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=2a26f7a6395645e4807e5a921a4f930f)
