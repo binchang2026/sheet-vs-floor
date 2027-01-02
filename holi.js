@@ -66,4 +66,31 @@
       no: '# 年前做不完（英文）\nOrder [PO number] cannot be finished before our holiday. The new shipping date is [date]. We can ship [300 of 500] pieces by ' + E(r.ship) + ' if that helps. Please tell us which you prefer by [date].\n\n# 年前做不完（中文）\n【單號】年前做不完，新的出貨日是【日期】。' + Z(r.ship) + '以前可以先出【300】個，其他年後補。這樣可以嗎？麻煩【日期】前回我。\n\n# 放假自動回覆（英文）\n' + 'Thank you for your email. ' + (co ? co + ' is' : 'Our factory is') + ' closed for Lunar New Year from ' + E(r.from) + ' to ' + E(r.to) + ' ' + Y + '. We will reply from ' + E(r.back) + '. For urgent matters, please contact [name, phone].\n\n# 放假自動回覆（中文）\n您好，我們過年休息，' + Z(r.back) + '開工後回覆您。急事請找【姓名、電話】。'
     };
   };
+  // 店家公休公告：k 怎麼休（full 全部休息、part 有幾天縮短、book 只接預約、deli 外送照常、net 網店照常下單）；today 過了最後一天就只給開工那幾句
+  var LN = { '2027-02-04': '小年夜', '2027-02-05': '除夕' }; '一二三四五六七八九十'.split('').forEach(function (c, i) { LN[iso(Date.UTC(2027, 1, 6 + i))] = '初' + c; });
+  g.lunarDay = function (t) { return g.zhDay(t) + (LN[iso(t)] || ''); };
+  g.shopText = function (o) {
+    var a = P(o.from), b = P(o.to), L = g.lunarDay, me = o.name || '【店名】', n = (b - a) / D + 1;
+    if (!(a <= b) || n > 31) return { err: '公休的頭尾日期，請再看一次。' };
+    var back = b + D, span = n === 1 ? L(a) : L(a) + ' 到 ' + L(b), last = a - D; while (new Date(last).getUTCDay() % 6 === 0 || HOL.indexOf(iso(last)) >= 0 || (last >= Date.UTC(2027, 1, 4) && last <= Date.UTC(2027, 1, 10))) last -= D;
+    var open = '# 開工第一天，貼公告\n' + me + '開工了，新年快樂！\n' + (o.k === 'net' ? '過年期間的訂單，今天起照順序寄出。' : '今天起照平常時間營業。') + '\n\n# 開工第一天，回訊息\n新年快樂！我們開工了，訊息照順序回，【今天下班前】會回到您。';
+    if (o.today > b) return { back: back, text: open + '\n\n# 要改時間的客人\n【客人】您好，您的【預約或訂單】碰到過年，改到【日期】可以嗎？麻煩【日期】前回我。' };
+    var head, auto = '您好，我們 ' + span + ' 休息，' + L(back) + '開工後照順序回您。急事請打【電話】。';
+    if (o.k === 'part') {
+      if (n > 12) return { err: '一天寫一行，最多 12 天。日期請縮短一點。' };
+      var d = []; for (var t = a; t <= b; t += D) d.push(L(t) + '：' + (LN[iso(t)] === '除夕' || LN[iso(t)] === '初一' ? '【休息】' : '【11:00 到 15:00】'));
+      head = me + '春節營業時間\n\n' + d.join('\n') + '\n' + L(back) + '起，照平常時間。';
+      auto = '您好，我們 ' + span + ' 營業時間和平常不一樣，' + L(back) + '恢復正常。每天幾點開，請看公告【連結】。';
+    } else if (o.k === 'book') {
+      head = me + '春節只接預約\n\n' + span + '，沒有預約請不要直接過來。\n預約請傳：姓名、電話、哪天幾點、要做什麼。\n收到我們回「約好了」才算數。\n\n' + L(back) + '恢復平常營業。';
+      auto = '您好，' + span + ' 只接預約。請傳：姓名、電話、哪天幾點、要做什麼。我們回「約好了」才算數。';
+    } else if (o.k === 'deli') {
+      head = me + '春節外送照常，店裡休息\n\n店裡休息、不能自取：' + span + '\n外送：【平台名稱】照常，能不能點以平台上看到的為準。\n店裡開門：' + L(back);
+      auto = '您好，' + span + ' 店裡休息，外送請從【平台名稱】點。' + L(back) + '店裡開門，訊息那天起照順序回。';
+    } else if (o.k === 'net') {
+      head = me + '春節出貨公告\n\n年前寄出：【' + g.zhDay(last) + '中午 12:00】以前付款的訂單\n休息不出貨：' + span + '\n過年期間照常可以下單，' + L(back) + '起照順序寄出。\n過年前後宅配比較慢，急用的請提早下單。';
+      auto = '您好，' + span + ' 休息不出貨，網站照常可以下單，' + L(back) + '起照順序寄出、回訊息。';
+    } else head = me + '春節公休\n\n休息：' + span + '\n開工：' + L(back) + '，照平常時間營業\n\n放假中的訊息，開工後照順序回。\n祝大家新年快樂！';
+    return { back: back, text: '# 貼門口、臉書、LINE\n' + head + '\n\n# 放假自動回覆\n' + auto + '\n\n# 已經預約或下單的客人\n【客人】您好，您的【預約或訂單】碰到過年，改到【日期】可以嗎？麻煩【日期】前回我。\n\n' + open };
+  };
 })(typeof window === 'undefined' ? globalThis : window);
