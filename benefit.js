@@ -77,7 +77,11 @@
     var s = han(String(text).normalize('NFKC').replace(/\*\*|\|/g, ' ')), L = s.split(/[。；;\n]/), any = function (f) { return L.some(f); };
     return { out: !any(function (x) { return /(?:產值|營業額|營收)[^\d]{0,24}\d|\d[\d.,]*\s*[億萬千仟]?\s*元[^\d]{0,8}(?:產值|營業額|營收)/.test(x); }),
       inv: !any(function (x) { return /投資(?!報酬|回收|人|效益|組合)[^\d]{0,16}\d|\d[\d.,]*\s*[億萬千仟]?\s*元[^\d]{0,6}投資(?!報酬|回收|人)/.test(x); }),
-      kpi: !s.split(/[。；;\n]|[，,](?!\d{3})/).some(function (x) { return /\d\s*(?:人次|人時|工時|人|位|名|分鐘|小時|秒|天|家|間|處|筆|個(?!月)|件|通|張|次|%|公噸|公斤|度|場|店|組|項|台|支|MPa|步)/i.test(x) && !/投資|就業|產值|營收|營業額|毛利|元/.test(x); }) };
+      kpi: !s.split(/[。；;\n]|[，,](?!\d{3})/).some(function (x) { return /\d\s*(?:人次|人時|工時|人|位|名|分鐘|小時|秒|天|家|間|處|筆|個(?!月)|件|通|張|次|%|公噸|公斤|度|場|店|組|項|台|支|MPa|步)/i.test(x) && !/投資|就業|產值|營收|營業額|毛利|元/.test(x); }),
+      // SIIR 兩種另外要填的：國際化進階創新要有國外產值、國外的通路／據點／客戶；低碳永續要有減碳量（須知第 12、32 頁）
+      sea: /國外|海外|跨境|國際化/.test(s) && !any(function (x) { return /(?:國外|海外|跨境|國際)[^。；;，,\n\d]{0,24}\d[\d.,]*\s*(?:[億萬千仟]?\s*元|%)/.test(x); }),
+      seaK: /國外|海外|跨境|國際化/.test(s) && !any(function (x) { return /(?:國外|海外|跨境|國際)[^。；;，,\n\d]{0,24}\d[\d.,]*\s*(?:個|家|處|位|名|人|間)/.test(x); }),
+      co2: /低碳|減碳|淨零/.test(s) && !any(function (x) { return /碳[^。；;，,\n\d]{0,24}\d[\d.,]*\s*(?:公噸|噸|公斤|kg|t)/i.test(x); }) };
   };
   g.benefitMiss = function (r) { return (r.base ? 0 : 1) + (r.tgt ? 0 : 1) + (r.date ? 0 : 1) + (r.how ? 0 : 1) + (r.money === false ? 1 : 0); };
 })(typeof window === 'undefined' ? globalThis : window);
